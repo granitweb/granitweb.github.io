@@ -3,542 +3,239 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GRANIT Agency — сайты, чат-боты и SEO-продвижение</title>
-  <meta name="description" content="Разработка лендингов, сайтов и чат-ботов для Telegram и ВКонтакте, SEO-продвижение в Яндексе и Google, продвижение бизнеса в картах 2ГИС. Под ключ: от структуры и дизайна до запуска.">
-  <meta name="theme-color" content="#000000">
-  <meta name="color-scheme" content="dark">
-  <link rel="icon" href="favicon.ico?v=3" sizes="16x16 32x32 48x48">
-  <link rel="icon" href="favicon-32.png?v=3" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+  <title>GRANIT — сайты, Telegram-боты и автоматизация для бизнеса</title>
+  <meta name="description" content="GRANIT — digital-студия: лендинги, многостраничные сайты, Telegram-боты и автоматизация бизнес-процессов. Под ключ: от структуры и дизайна до запуска.">
+  <meta name="theme-color" content="#e5e5e5">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="ru_RU">
-  <meta property="og:site_name" content="GRANIT Agency">
-  <meta property="og:title" content="GRANIT Agency — сайты, чат-боты и SEO-продвижение">
-  <meta property="og:description" content="Под ключ: от структуры и дизайна до запуска и продвижения.">
-
-  <link rel="preload" href="img/hero-laptop-1200.webp?v=2" imagesrcset="img/hero-laptop-1200.webp?v=2 1200w, img/hero-laptop-2000.webp?v=2 2000w" imagesizes="(max-width: 639px) 135vw, (max-width: 1023px) 104vw, 1110px" as="image" type="image/webp" fetchpriority="high">
-  <link rel="preload" href="fonts/archivo-800-caps.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=108">
-  <noscript><style>dialog.win { display: block; position: static; height: auto; max-height: none; margin: 24px auto; } .win-close { display: none; }</style></noscript>
-  <script src="script.js?v=45" defer></script>
+  <meta property="og:site_name" content="GRANIT">
+  <meta property="og:title" content="GRANIT — сайты, Telegram-боты и автоматизация">
+  <meta property="og:description" content="Digital-студия: лендинги, многостраничные сайты, Telegram-боты и автоматизация бизнес-процессов.">
+  <link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/onest-latin-ext.woff2" as="font" type="font/woff2" crossorigin>   <!-- знак ₽ -->
+  <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- до отрисовки: motion — анимации; включены у всех, и при системном «уменьшить движение» (решение владельца).
+       ?motion=off — выключить в этом браузере, ?motion=on — включить обратно -->
+  <script>
+    (function () {
+      var d = document.documentElement, off = false;
+      try {
+        if (/[?&]motion=off/.test(location.search)) localStorage.setItem('granit:motion', 'off');
+        if (/[?&]motion=on/.test(location.search)) localStorage.removeItem('granit:motion');
+        off = localStorage.getItem('granit:motion') === 'off';
+      } catch (e) {}
+      if (!off) d.classList.add('motion');
+      d.classList.add('js');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/main.css?v=17">
+  <script src="data/content.js?v=4" defer></script>
+  <script src="assets/js/app.js?v=7" defer></script>
   <link rel="canonical" href="https://granitweb.github.io/">
   <meta property="og:url" content="https://granitweb.github.io/">
-  <meta property="og:image" content="https://granitweb.github.io/img/og.jpg?v=1">
-  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 
-<svg class="sprite" width="0" height="0" aria-hidden="true"><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol><symbol id="i-again" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="i-landing" viewBox="0 0 24 24"><rect width="18" height="7" x="3" y="3" rx="1"/><rect width="9" height="7" x="3" y="14" rx="1"/><rect width="5" height="7" x="16" y="14" rx="1"/></symbol><symbol id="i-site" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol><symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol><symbol id="i-seo" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol><symbol id="i-support" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></symbol><symbol id="i-brief" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol><symbol id="i-proto" viewBox="0 0 24 24"><path d="m18 13-.654-4.736a4 4 0 00-2.756-3.266l-9.163-2.9a2 2 0 00-2.017.493l-.82.819a2 2 0 00-.492 2.017l2.9 9.163a4 4 0 003.266 2.756L13 18"/><path d="M18.648 12.352a1.205 1.205 0 011.704 0l1.296 1.296a1.205 1.205 0 010 1.704l-6.296 6.296a1.205 1.205 0 01-1.704 0l-1.296-1.296a1.205 1.205 0 010-1.704z"/><path d="m3 3 6.586 6.586"/><circle cx="11" cy="11" r="2"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></symbol><symbol id="i-card" viewBox="0 0 24 24"><path d="M13 19a4 4 0 00-8 0"/><path d="M16 10h2"/><path d="M16 14h2"/><circle cx="9" cy="12" r="3"/><rect x="2" y="5" width="20" height="14" rx="2"/></symbol><symbol id="i-corporate" viewBox="0 0 24 24"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></symbol><symbol id="i-catalog" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol><symbol id="i-shop" viewBox="0 0 24 24"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></symbol><symbol id="i-custom" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></symbol></svg>
+<a class="skip" href="#main">К содержанию</a>
 
-<a class="skip-link" href="#sections">К содержанию</a>
+<!-- ============ ШАПКА ============ -->
+<header class="bar" id="bar">
+  <div class="bar__in">
+    <a class="mark" href="#top" aria-label="GRANIT — в начало">GRANIT<i aria-hidden="true"></i></a>
+    <nav class="bar__nav" id="nav" aria-label="Разделы">
+      <a href="#services">Услуги</a>
+      <a href="#pricing">Цены</a>
+      <a href="#work">Работы</a>
+      <a href="#process">Процесс</a>
+      <a href="#contact">Контакты</a>
+      <a class="btn btn--ink bar__cta" data-link="telegram" href="#contact" target="_blank" rel="noopener">Обсудить проект</a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-controls="nav" aria-expanded="false"><span class="sr">Меню</span><i></i><i></i></button>
+  </div>
+</header>
 
-<video class="bg-video" id="bgVideo" data-wide="media/scan-wide.mp4?v=3" data-tall="media/scan-tall.mp4?v=3" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+<main id="main">
 
-<main class="wrap">
-
-  <section class="slide hero" aria-labelledby="heroTitle">
-    <div class="hero-tools">
-      <span class="switch-note" id="bgNote" role="status"></span>
-      <button class="switch" id="bgToggle" type="button" role="switch" aria-checked="false" aria-label="Анимация фона" title="Анимация фона"><span class="switch-off"></span><span class="switch-knob"></span></button>
-    </div>
-
-    <ul class="slide-top" aria-label="Что делаем">
-      <li>Разработка</li><li>Дизайн</li><li>Запуск</li><li>Продвижение</li>
-    </ul>
-
-    <div class="hero-art">
-      <p class="hero-brand" aria-hidden="true">Granit</p>
-      <img class="hero-laptop" src="img/hero-laptop-1200.webp?v=2" srcset="img/hero-laptop-1200.webp?v=2 1200w, img/hero-laptop-2000.webp?v=2 2000w" sizes="(max-width: 639px) 135vw, (max-width: 1023px) 104vw, 1110px" width="1024" height="556" fetchpriority="high" alt="">
-    </div>
-
-    <div class="hero-body">
-      <h1 class="hero-title" id="heroTitle">Сайты, <span class="nw">чат-боты</span> и <br><span class="nw">SEO-продвижение</span></h1>
-      <div class="hero-row">
-        <p class="hero-lead">Делаем лендинги, сайты и ботов для бизнеса под ключ: структура, дизайн, разработка, заявки в&nbsp;Telegram, продвижение в&nbsp;Яндексе, Google и&nbsp;в&nbsp;картах&nbsp;2ГИС.</p>
-        <div class="hero-cta">
-          <a class="btn btn-black" data-contact="telegram" href="https://t.me/granitwebbot" target="_blank" rel="noopener"><span class="btn-t">Давайте обсудим ваш проект</span><span class="btn-go"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></span></a>
-          <a class="btn btn-ghost" data-contact="channel" href="https://t.me/granitweb" target="_blank" rel="noopener" aria-label="Канал в Telegram"><span class="btn-t">Канал</span><span class="btn-go"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></span></a>
+  <!-- ============ ПЕРВЫЙ ЭКРАН ============ -->
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="wrap">
+      <div class="hero__meta">
+        <p class="tag"><i></i>Digital-студия</p>
+        <p class="hero__list">Сайты <b>/</b> Telegram-боты <b>/</b> Автоматизация</p>
+      </div>
+      <!-- слово набрано широким Unbounded; буквы поднимаются по очереди, когда шрифт загрузился (initHero) -->
+      <p class="giant" aria-hidden="true"><span style="--i:0">G</span><span style="--i:1">R</span><span style="--i:2">A</span><span style="--i:3">N</span><span style="--i:4">I</span><span style="--i:5">T</span></p>
+      <div class="hero__grid">
+        <h1 class="hero__title" id="heroTitle" data-reveal>Сайты, <span class="nw">Telegram-боты</span> и&nbsp;автоматизация для&nbsp;бизнеса</h1>
+        <div class="hero__side" data-reveal>
+          <p class="lead">Проектируем, разрабатываем и&nbsp;запускаем под ключ — от&nbsp;структуры и&nbsp;дизайна до&nbsp;рабочего сайта или бота.</p>
+          <div class="actions">
+            <a class="btn btn--red" data-link="telegram" href="#contact" target="_blank" rel="noopener">Обсудить проект <span aria-hidden="true">→</span></a>
+            <a class="btn btn--line" href="#work">Смотреть работы</a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="tiles" id="sections" aria-label="Разделы">
-    <article class="tile tile-services">
-      <div class="tile-top"><h2 class="tile-title"><a class="tile-link" href="#services" aria-haspopup="dialog">Услуги</a></h2><span class="tile-mark">GRANIT Agency</span></div>
-      <ul class="pills">
-        <li class="is-on"><i>01</i>Лендинги</li><li><i>02</i>Сайты</li><li><i>03</i>Чат-боты</li><li><i>04</i>SEO</li><li><i>05</i>Поддержка</li>
-      </ul>
-      <p class="tile-more">Что входит <span aria-hidden="true">→</span></p>
-    </article>
+  <!-- бегущая строка: направления из content.js -->
+  <div class="ticker" aria-hidden="true"><div class="ticker__track" id="ticker"></div></div>
 
-    <article class="tile tile-case">
-      <div class="tile-top"><h2 class="tile-title"><a class="tile-link" href="#case" aria-haspopup="dialog">Кейсы</a></h2><span class="tile-mark">3 работы</span></div>
-      <div class="fan" aria-hidden="true">
-        <span class="fan-a"><img src="img/works/dental-tile.webp?v=1" width="320" height="672" alt="" loading="lazy" decoding="async"></span>
-        <span class="fan-b"><img src="img/works/vet-tile.webp?v=1" width="320" height="672" alt="" loading="lazy" decoding="async"></span>
-        <span class="fan-c"><img src="img/works/gym-tile.webp?v=1" width="320" height="672" alt="" loading="lazy" decoding="async"></span>
+  <!-- ============ 01 УСЛУГИ ============ -->
+  <section class="sec" id="services" aria-labelledby="servicesTitle">
+    <div class="wrap">
+      <header class="sec__head" data-reveal>
+        <p class="sec__num">Услуги</p>
+        <h2 class="sec__title" id="servicesTitle">Что мы делаем</h2>
+        <p class="sec__lead">Под ключ: от&nbsp;структуры и&nbsp;дизайна до&nbsp;запуска. Нажмите на&nbsp;услугу, чтобы увидеть, что входит.</p>
+      </header>
+      <div class="services" id="services-list"></div>
+    </div>
+  </section>
+
+  <!-- ============ ЦЕНЫ — пакеты и прайс из content.js (pricing) ============ -->
+  <section class="sec" id="pricing" aria-labelledby="pricingTitle">
+    <div class="wrap">
+      <header class="sec__head" data-reveal>
+        <p class="sec__num">Цены</p>
+        <h2 class="sec__title" id="pricingTitle">Стоимость</h2>
+        <p class="sec__lead" id="pricing-note"></p>
+      </header>
+      <div class="plans" id="plans"></div>
+      <div class="pricelist">
+        <div class="pricelist__head" data-reveal>
+          <h3 class="pricelist__title">Прайс</h3>
+          <p>Если нужен не пакет, а&nbsp;отдельная работа или функция. Скидка действует только на&nbsp;пакеты.</p>
+        </div>
+        <div class="pricelist__groups" id="pricelist"></div>
       </div>
-    </article>
+    </div>
+  </section>
 
-    <article class="tile tile-process">
-      <div class="tile-top"><h2 class="tile-title"><a class="tile-link" href="#process" aria-haspopup="dialog">Как работаем: <span class="nw">4 шага</span></a></h2><span class="tile-mark">Процесс</span></div>
-      <ol class="tile-steps">
-        <li style="--w: 34%"><i>01</i>Бриф</li><li style="--w: 52%"><i>02</i>Прототип</li><li style="--w: 74%"><i>03</i>Разработка</li><li><i>04</i>Запуск</li>
+  <!-- ============ МАНИФЕСТ ============ -->
+  <section class="manifest" aria-label="О студии">
+    <div class="wrap">
+      <p class="manifest__text" id="manifest">GRANIT — как камень, в&nbsp;честь которого мы назвались: <em>надёжно</em>, без&nbsp;лишнего и&nbsp;надолго. Делаем сайты и&nbsp;ботов, которые <em>работают на&nbsp;бизнес</em> каждый день.</p>
+    </div>
+  </section>
+
+  <!-- ============ 02 РАБОТЫ ============ -->
+  <section class="sec" id="work" aria-labelledby="workTitle">
+    <div class="wrap">
+      <header class="sec__head" data-reveal>
+        <p class="sec__num">Работы</p>
+        <h2 class="sec__title" id="workTitle">Проекты</h2>
+        <p class="sec__lead" id="work-note"></p>
+      </header>
+      <div class="works" id="work-list" role="region" aria-label="Проекты" tabindex="0"></div>
+    </div>
+  </section>
+
+  <!-- ============ 03 ПРОЦЕСС ============ -->
+  <section class="sec sec--dark" id="process" aria-labelledby="processTitle">
+    <div class="wrap">
+      <header class="sec__head" data-reveal>
+        <p class="sec__num">Процесс</p>
+        <h2 class="sec__title" id="processTitle">Как работаем</h2>
+        <p class="sec__lead">Четыре шага. Промежуточные версии показываем по&nbsp;ссылке.</p>
+      </header>
+      <ol class="steps">
+        <li class="step" data-reveal><span class="step__n">01</span><h3>Бриф</h3><p>Обсуждаем задачу, примеры и&nbsp;то, что уже есть. Называем стоимость и&nbsp;срок.</p></li>
+        <li class="step" data-reveal><span class="step__n">02</span><h3>Прототип и&nbsp;дизайн</h3><p>Собираем структуру и&nbsp;тексты, затем дизайн. Согласуем до&nbsp;разработки.</p></li>
+        <li class="step" data-reveal><span class="step__n">03</span><h3>Разработка</h3><p>Вёрстка под телефон и&nbsp;компьютер, формы, бот, интеграции.</p></li>
+        <li class="step" data-reveal><span class="step__n">04</span><h3>Запуск</h3><p>Домен, хостинг, проверка заявок. Передаём доступы и&nbsp;показываем, как всё устроено.</p></li>
       </ol>
-      <p class="tile-more">По шагам <span aria-hidden="true">→</span></p>
-    </article>
-  </section>
-
-  <section class="slide plans" id="plans" aria-labelledby="plansTitle">
-    <div class="sec-head">
-      <h2 class="h2" id="plansTitle">Пакеты <br><b>услуг</b></h2>
-      <p class="sec-lead">Три отправные точки. Любой пакет можно расширить или собрать свой в&nbsp;калькуляторе.</p>
-    </div>
-    <div class="plan-wrap">
-    <div class="plan-grid" id="planList" role="region" aria-label="Пакеты услуг">
-      <article class="plan" aria-labelledby="plan-start">
-        <div class="plan-top"><h3 class="plan-name" id="plan-start">START</h3></div>
-        <p class="plan-for">Сайты-визитки и&nbsp;лендинги для&nbsp;небольшого бизнеса.</p>
-        <p class="plan-price" data-plan-price="start">Цена по&nbsp;запросу</p>
-        <p class="plan-days" data-plan-days="start"></p>
-        <ul class="plan-list">
-          <li>Лендинг или сайт-визитка</li>
-          <li>Дизайн под ваш бренд</li>
-          <li>Адаптив под телефон</li>
-          <li>Заявки в&nbsp;Telegram</li>
-          <li>Подключение домена и&nbsp;хостинга</li>
-          <li>Яндекс.Метрика и&nbsp;цели</li>
-        </ul>
-        <div class="plan-act">
-          <a class="btn btn-ghost" href="#order" data-order="start" aria-label="Выбрать пакет START"><span class="btn-t">Выбрать пакет</span><span class="btn-go"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></span></a>
-          <a class="plan-calc" href="#calc" data-preset="start">Настроить в&nbsp;калькуляторе</a>
-        </div>
-      </article>
-
-      <article class="plan is-main" aria-labelledby="plan-business">
-        <div class="plan-top"><h3 class="plan-name" id="plan-business">BUSINESS</h3><span class="plan-tag">Рекомендуем</span></div>
-        <p class="plan-for">Многостраничные сайты и&nbsp;каталоги, которыми вы управляете сами.</p>
-        <p class="plan-price" data-plan-price="business">Цена по&nbsp;запросу</p>
-        <p class="plan-days" data-plan-days="business"></p>
-        <ul class="plan-list">
-          <li>Всё из&nbsp;START</li>
-          <li>Многостраничный сайт или каталог</li>
-          <li>Админ-панель: тексты, цены, фото</li>
-          <li>Интеграции с&nbsp;Telegram</li>
-          <li>Базовое SEO</li>
-          <li>Покажем, как работать с&nbsp;админкой</li>
-        </ul>
-        <div class="plan-act">
-          <a class="btn btn-accent" href="#order" data-order="business" aria-label="Выбрать пакет BUSINESS"><span class="btn-t">Выбрать пакет</span><span class="btn-go"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></span></a>
-          <a class="plan-calc" href="#calc" data-preset="business">Настроить в&nbsp;калькуляторе</a>
-        </div>
-      </article>
-
-      <article class="plan" aria-labelledby="plan-pro">
-        <div class="plan-top"><h3 class="plan-name" id="plan-pro">PRO</h3></div>
-        <p class="plan-for">Индивидуальная разработка и&nbsp;автоматизация под ваши процессы.</p>
-        <p class="plan-price" data-plan-price="pro">Цена по&nbsp;запросу</p>
-        <p class="plan-days" data-plan-days="pro"></p>
-        <ul class="plan-list">
-          <li>Всё из&nbsp;BUSINESS</li>
-          <li>Индивидуальная разработка</li>
-          <li>Telegram-бот под ваш сценарий</li>
-          <li>API-интеграции: CRM и&nbsp;сервисы</li>
-          <li>Автоматизация бизнес-процессов</li>
-          <li>Расширенное SEO</li>
-        </ul>
-        <div class="plan-act">
-          <a class="btn btn-ghost" href="#order" data-order="pro" aria-label="Выбрать пакет PRO"><span class="btn-t">Выбрать пакет</span><span class="btn-go"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></span></a>
-          <a class="plan-calc" href="#calc" data-preset="pro">Настроить в&nbsp;калькуляторе</a>
-        </div>
-      </article>
-    </div>
     </div>
   </section>
 
-  <section class="slide calc" id="calc" aria-labelledby="calcTitle">
-    <div class="sec-head">
-      <h2 class="h2" id="calcTitle">Калькулятор <br><b>стоимости</b></h2>
-      <p class="sec-lead">Отметьте, что нужно, и&nbsp;сразу увидите ориентир по&nbsp;цене и&nbsp;сроку.</p>
-    </div>
-    <noscript><p class="muted">Калькулятор работает с&nbsp;включённым JavaScript. Напишите нам в&nbsp;<a href="https://t.me/granitwebbot">Telegram</a> — посчитаем вручную.</p></noscript>
-    <form class="calc-grid" id="calcForm" hidden>
-      <div class="calc-main">
-        <fieldset class="calc-step">
-          <legend><i>01</i>Тип сайта</legend>
-          <div class="calc-types" id="calcTypes"></div>
-        </fieldset>
-        <fieldset class="calc-step">
-          <legend><i>02</i>Дополнительные функции</legend>
-          <a class="calc-open" href="#features" aria-haspopup="dialog"><span><b>Дополнительные функции</b><em data-picked="features"></em></span><strong data-count="features">0</strong></a>
-          <div class="calc-opts" id="calcFeatures"></div>
-        </fieldset>
-        <fieldset class="calc-step">
-          <legend><i>03</i>Дополнительные услуги</legend>
-          <a class="calc-open" href="#extras" aria-haspopup="dialog"><span><b>Дополнительные услуги</b><em data-picked="extras"></em></span><strong data-count="extras">0</strong></a>
-          <div class="calc-opts" id="calcServices"></div>
-        </fieldset>
-        <div class="calc-bar" aria-hidden="true">
-          <span><b data-calc="total"></b><i data-calc="days"></i></span>
-          <a class="btn btn-sm btn-accent" href="#order" data-order="calc" tabindex="-1">Расчёт</a>
+  <!-- ============ КОНТАКТЫ ============ -->
+  <section class="sec contact" id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="contact__box" data-reveal>
+        <h2 class="contact__title" id="contactTitle">Обсудим ваш <span>проект?</span></h2>
+        <div class="contact__side">
+          <p class="lead">Напишите в&nbsp;Telegram, что нужно сделать, — ответим и&nbsp;предложим решение.</p>
+          <div class="actions" id="contact-links">
+            <a class="btn btn--red" data-link="telegram" href="#contact" target="_blank" rel="noopener">Написать в&nbsp;Telegram <span aria-hidden="true">→</span></a>
+            <a class="btn btn--line-light" data-link="channel" href="#contact" target="_blank" rel="noopener">Наш канал</a>
+          </div>
+          <p class="contact__extra" id="contact-extra"></p>
         </div>
-      </div>
-
-      <aside class="calc-sum" aria-label="Предварительный расчёт">
-        <p class="calc-cap">Предварительный расчёт</p>
-        <ul class="calc-lines" id="calcLines"></ul>
-        <p class="calc-total" data-calc="total"></p>
-        <p class="calc-days"><span>Срок разработки</span><b data-calc="days"></b></p>
-        <p class="calc-days" id="calcMonthly" hidden><span>Поддержка</span><b data-calc="monthly"></b></p>
-        <a class="btn btn-accent" href="#order" data-order="calc"><span class="btn-t">Получить точный расчёт</span><span class="btn-go"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></span></a>
-        <p class="calc-note" id="calcOff" hidden>Скидка <b></b> действует на&nbsp;<a href="#plans">готовые пакеты</a> и&nbsp;сохраняется, если настраивать пакет здесь.</p>
-        <p class="calc-note">Ориентир, а&nbsp;не&nbsp;оферта. Точную стоимость и&nbsp;срок называем после брифа.</p>
-        <p class="sr-only" id="calcLive" role="status"></p>
-      </aside>
-    </form>
-  </section>
-
-  <section class="slide reviews" id="reviews" aria-labelledby="reviewsTitle">
-    <span class="rv-ring rv-ring-a" aria-hidden="true"></span><span class="rv-ring rv-ring-b" aria-hidden="true"></span><span class="rv-dots-bg" aria-hidden="true"></span>
-    <h2 class="h2" id="reviewsTitle">Отзывы <br><b>клиентов</b></h2>
-    <p class="rv-note" id="reviewsNote" hidden>Отзывы в&nbsp;этом блоке демонстрационные, не&nbsp;от&nbsp;реальных клиентов.</p>
-
-    <div class="rv-stage">
-      <div class="rv-phone" aria-hidden="true"></div>
-      <div class="rv-list" id="reviewsList" role="region" aria-label="Отзывы, листаются в сторону" tabindex="0" data-nosnippet></div>
-    </div>
-    <div class="rv-nav" id="reviewsNav">
-      <button class="rv-arrow" type="button" data-step="-1" aria-label="Предыдущий отзыв"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
-      <div class="rv-dots" id="reviewsDots"></div>
-      <button class="rv-arrow" type="button" data-step="1" aria-label="Следующий отзыв"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
-    </div>
-
-    <div class="rv-thanks">
-      <p>Спасибо, что доверяете нам проекты. Работали с&nbsp;нами? Оставьте честный отзыв — это помогает делать лучше.</p>
-      <button class="btn btn-accent" id="reviewOpen" type="button" aria-expanded="false" aria-controls="reviewForm"><span class="btn-t">Оставить отзыв</span><span class="btn-go"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></span></button>
-    </div>
-
-    <form class="rv-form" id="reviewForm" hidden>
-      <fieldset class="rate">
-        <legend>Оценка, если хотите</legend>
-        <div class="rate-row">
-              <label class="rate-star"><input type="radio" name="rating" value="1"><span aria-hidden="true">★</span><span class="sr-only">1 из 5</span></label>
-              <label class="rate-star"><input type="radio" name="rating" value="2"><span aria-hidden="true">★</span><span class="sr-only">2 из 5</span></label>
-              <label class="rate-star"><input type="radio" name="rating" value="3"><span aria-hidden="true">★</span><span class="sr-only">3 из 5</span></label>
-              <label class="rate-star"><input type="radio" name="rating" value="4"><span aria-hidden="true">★</span><span class="sr-only">4 из 5</span></label>
-              <label class="rate-star"><input type="radio" name="rating" value="5"><span aria-hidden="true">★</span><span class="sr-only">5 из 5</span></label>
-        </div>
-      </fieldset>
-      <label class="field">Отзыв<textarea name="text" rows="4" minlength="10" maxlength="400" required placeholder="Что делали и как прошла работа"></textarea></label>
-      <label class="field">Имя, можно не указывать<input name="name" type="text" maxlength="40" autocomplete="name"></label>
-      <label class="agree"><input name="agree" type="checkbox" required><span>Согласие на публикацию имени и&nbsp;текста отзыва на&nbsp;этом сайте</span></label>
-      <div class="rv-send">
-        <button class="btn btn-accent" type="submit"><span class="btn-t">Отправить отзыв</span><span class="btn-go"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></span></button>
-        <p class="rv-hint">Перед публикацией читаем каждый отзыв.</p>
-      </div>
-      <p class="rv-status" role="status"></p>
-    </form>
-  </section>
-
-  <section class="slide faq" id="faq" aria-labelledby="faqTitle">
-    <div class="faq-grid">
-      <div class="faq-head">
-        <h2 class="h2" id="faqTitle">Частые <br><b>вопросы</b></h2>
-        <p class="sec-lead">Коротко о&nbsp;сроках, оплате и&nbsp;работе над сайтом.</p>
-      </div>
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary><i>01</i><span>Сколько занимает разработка сайта?</span></summary>
-          <div class="faq-a"><p>Лендинг — <span data-days="landing">одну-две недели</span>, корпоративный сайт — <span data-days="corporate">несколько недель</span>, каталог — <span data-days="catalog">несколько недель</span>. Срок зависит от&nbsp;объёма и&nbsp;скорости согласований, точный называем после брифа.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary><i>02</i><span>Нужно ли отдельно оплачивать домен и&nbsp;хостинг?</span></summary>
-          <div class="faq-a"><p>Да, они оплачиваются напрямую регистратору и&nbsp;хостингу и&nbsp;в&nbsp;стоимость разработки не&nbsp;входят. Поможем выбрать и&nbsp;подключить; домен и&nbsp;хостинг оформляются на&nbsp;вас.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary><i>03</i><span>Смогу ли я&nbsp;самостоятельно редактировать сайт?</span></summary>
-          <div class="faq-a"><p>Да, если в&nbsp;проекте есть админ-панель: тексты, цены и&nbsp;фото вы меняете без&nbsp;программиста. На&nbsp;сайте без&nbsp;админки правки вносим мы.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary><i>04</i><span>Можно ли подключить Telegram-бота?</span></summary>
-          <div class="faq-a"><p>Да. Бот принимает заявки и&nbsp;записи, отвечает на&nbsp;частые вопросы и&nbsp;присылает уведомления. Его можно сделать вместе с&nbsp;сайтом или добавить позже.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary><i>05</i><span>Кто занимается SEO?</span></summary>
-          <div class="faq-a"><p>Мы: структура, метатеги, тексты, Яндекс Вебмастер и&nbsp;Search Console. Место в&nbsp;поиске не&nbsp;гарантируем — этого честно не&nbsp;может никто, — но&nbsp;показываем, что сделано.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary><i>06</i><span>Можно ли дорабатывать сайт после запуска?</span></summary>
-          <div class="faq-a"><p>Да: добавляем блоки, страницы, функции и&nbsp;интеграции. Каждую доработку оцениваем заранее, до&nbsp;начала работ.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary><i>07</i><span>Что входит в&nbsp;техническую поддержку?</span></summary>
-          <div class="faq-a"><p>Правки и&nbsp;новые блоки, резервные копии и&nbsp;перенос, ускорение загрузки, работа с&nbsp;доменом, SSL и&nbsp;хостингом. Объём на&nbsp;месяц согласуем заранее.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary><i>08</i><span>Как происходит передача готового проекта?</span></summary>
-          <div class="faq-a"><p>После финального согласования публикуем сайт, передаём доступы к&nbsp;хостингу, домену и&nbsp;админке и&nbsp;показываем, как с&nbsp;ними работать.</p></div>
-        </details>
       </div>
     </div>
   </section>
 
 </main>
 
-<dialog class="win" id="services" aria-labelledby="servicesTitle">
-  <div class="win-body">
-    <button class="win-close" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <header class="win-head">
-      <h2 class="win-title" id="servicesTitle">Услуги</h2>
-      <p>Делаем под ключ: от&nbsp;структуры и&nbsp;текстов до&nbsp;выкладки на&nbsp;хостинг. Ориентир по&nbsp;цене и&nbsp;сроку — в&nbsp;<a href="#calc">калькуляторе</a>, точную сумму называем после брифа.</p>
-    </header>
-    <div class="svc-grid">
-      <article class="svc">
-        <div class="ic-row"><span class="ic"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-landing"/></svg></span><span class="ic-num">01</span></div>
-        <h3 class="svc-title">Лендинги</h3>
-        <p class="svc-text">Одностраничный сайт под одну услугу, товар или&nbsp;акцию.</p>
-        <ul class="svc-list">
-          <li>Структура и тексты блоков</li>
-          <li>Адаптив под телефон</li>
-          <li>Заявки в Telegram и на почту</li>
-          <li>Яндекс.Метрика и цели</li>
-        </ul>
-      </article>
-
-      <article class="svc">
-        <div class="ic-row"><span class="ic"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-site"/></svg></span><span class="ic-num">02</span></div>
-        <h3 class="svc-title">Сайты</h3>
-        <p class="svc-text">Визитка, корпоративный сайт или каталог с&nbsp;админкой, где вы&nbsp;сами меняете цены и&nbsp;фото.</p>
-        <ul class="svc-list">
-          <li>Каталог товаров и услуг</li>
-          <li>Админ-панель</li>
-          <li>Хостинг, домен, HTTPS</li>
-          <li>Скорость и SEO-основа</li>
-        </ul>
-      </article>
-
-      <article class="svc">
-        <div class="ic-row"><span class="ic"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-bot"/></svg></span><span class="ic-num">03</span></div>
-        <h3 class="svc-title">Чат-боты</h3>
-        <p class="svc-text">Боты для Telegram и&nbsp;ВКонтакте: заявки, запись клиентов, ответы на&nbsp;частые вопросы.</p>
-        <ul class="svc-list">
-          <li>Приём заявок и запись</li>
-          <li>Ответы на частые вопросы</li>
-          <li>Уведомления сотрудникам</li>
-          <li>Связка с сайтом и CRM</li>
-        </ul>
-      </article>
-
-      <article class="svc">
-        <div class="ic-row"><span class="ic"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-seo"/></svg></span><span class="ic-num">04</span></div>
-        <h3 class="svc-title">SEO</h3>
-        <p class="svc-text">Продвижение в&nbsp;Яндексе, Google и&nbsp;в&nbsp;картах&nbsp;2ГИС: техническая основа, структура, тексты и&nbsp;метатеги.</p>
-        <ul class="svc-list">
-          <li>Аудит и исправление ошибок</li>
-          <li>Сбор семантики</li>
-          <li>Вебмастер и Search Console</li>
-          <li>Отчёт о работе каждый месяц</li>
-        </ul>
-      </article>
-
-      <article class="svc">
-        <div class="ic-row"><span class="ic"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-support"/></svg></span><span class="ic-num">05</span></div>
-        <h3 class="svc-title">Поддержка</h3>
-        <p class="svc-text">Доработки и&nbsp;обслуживание уже работающего сайта или бота.</p>
-        <ul class="svc-list">
-          <li>Правки и новые блоки</li>
-          <li>Перенос и резервные копии</li>
-          <li>Ускорение загрузки</li>
-          <li>Домен, SSL, хостинг</li>
-        </ul>
-      </article>
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__word" aria-hidden="true">GRANIT</p>
+    <div class="foot__row">
+      <span>© <span id="year">2026</span> GRANIT</span>
+      <nav aria-label="Разделы внизу"><a href="#services">Услуги</a><a href="#pricing">Цены</a><a href="#work">Работы</a><a href="#process">Процесс</a><a href="#contact">Контакты</a></nav>
+      <a href="#top">Наверх ↑</a>
     </div>
-  </div>
-</dialog>
-
-<dialog class="win win-show" id="case" aria-labelledby="caseTitle">
-  <div class="win-body">
-    <button class="win-close" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <header class="win-head">
-      <h2 class="win-title" id="caseTitle">Наши работы</h2>
-    </header>
-    <div class="show" id="show">
-      <div class="show-tabs"><button class="show-tab" type="button" aria-pressed="true"><i>01</i>Стоматология</button><button class="show-tab" type="button" aria-pressed="false"><i>02</i>Ветклиника</button><button class="show-tab" type="button" aria-pressed="false"><i>03</i>Фитнес</button><span class="show-arrows"><button class="rv-arrow" type="button" data-show="-1" aria-label="Предыдущая работа"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button class="rv-arrow" type="button" data-show="1" aria-label="Следующая работа"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></span></div>
-      <div class="show-track" id="showTrack">
-        <article class="show-slide" style="--tone: 14, 110, 120" aria-label="Стоматология">
-          <div class="show-stage">
-            <div class="mock-pc"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="mock-view"><picture><source media="(max-width: 639px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="img/works/dental-pc.webp?v=1" width="1000" height="2812" alt="Стоматология: сайт на компьютере" loading="lazy" decoding="async"></picture></div></div>
-            <div class="mock-phone"><div class="mock-view"><img src="img/works/dental-phone.webp?v=1" width="500" height="3385" alt="Стоматология: сайт на телефоне" loading="lazy" decoding="async"></div></div>
-          </div>
-          <div class="show-info">
-            <div class="show-text">
-              <p class="work-kind">Концепт для клиники</p>
-              <h3 class="show-title">Стоматология</h3>
-              <p class="svc-text">Спокойный сайт с&nbsp;услугами, ценами и&nbsp;записью: пациент понимает план лечения до&nbsp;визита.</p>
-              <ul class="show-points"><li>Услуги с&nbsp;ценами</li><li>Запись на&nbsp;приём</li><li>Версия для телефона</li></ul>
-            </div>
-            <div class="show-act">
-              <button class="btn btn-accent show-play" type="button"><span class="btn-t">Листать сайт</span><span class="btn-go"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></span></button>
-              <a class="show-calc" href="#calc">Рассчитать похожий</a>
-              <span class="show-pal" aria-hidden="true"><i style="background: #0e6e78"></i><i style="background: #0b3a40"></i><i style="background: #e8f1f1"></i></span>
-            </div>
-          </div>
-        </article>
-        <article class="show-slide" style="--tone: 79, 70, 229" aria-label="Ветеринарная клиника">
-          <div class="show-stage">
-            <div class="mock-pc"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="mock-view"><picture><source media="(max-width: 639px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="img/works/vet-pc.webp?v=1" width="1000" height="3172" alt="Ветеринарная клиника: сайт на компьютере" loading="lazy" decoding="async"></picture></div></div>
-            <div class="mock-phone"><div class="mock-view"><img src="img/works/vet-phone.webp?v=1" width="500" height="3233" alt="Ветеринарная клиника: сайт на телефоне" loading="lazy" decoding="async"></div></div>
-          </div>
-          <div class="show-info">
-            <div class="show-text">
-              <p class="work-kind">Концепт для клиники</p>
-              <h3 class="show-title">Ветеринарная клиника</h3>
-              <p class="svc-text">Светлый сайт, где нужное направление, цену и&nbsp;экстренную помощь видно сразу.</p>
-              <ul class="show-points"><li>Направления и&nbsp;цены</li><li>Экстренный вызов</li><li>Абонементы на&nbsp;год</li></ul>
-            </div>
-            <div class="show-act">
-              <button class="btn btn-accent show-play" type="button"><span class="btn-t">Листать сайт</span><span class="btn-go"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></span></button>
-              <a class="show-calc" href="#calc">Рассчитать похожий</a>
-              <span class="show-pal" aria-hidden="true"><i style="background: #4f46e5"></i><i style="background: #1d1f27"></i><i style="background: #ece9fd"></i></span>
-            </div>
-          </div>
-        </article>
-        <article class="show-slide" style="--tone: 214, 63, 8" aria-label="Фитнес-клуб">
-          <div class="show-stage">
-            <div class="mock-pc"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="mock-view"><picture><source media="(max-width: 639px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="img/works/gym-pc.webp?v=1" width="1000" height="3398" alt="Фитнес-клуб: сайт на компьютере" loading="lazy" decoding="async"></picture></div></div>
-            <div class="mock-phone"><div class="mock-view"><img src="img/works/gym-phone.webp?v=1" width="500" height="3853" alt="Фитнес-клуб: сайт на телефоне" loading="lazy" decoding="async"></div></div>
-          </div>
-          <div class="show-info">
-            <div class="show-text">
-              <p class="work-kind">Концепт для зала</p>
-              <h3 class="show-title">Фитнес-клуб</h3>
-              <p class="svc-text">Тёмный энергичный сайт: программы, расписание и&nbsp;абонементы в&nbsp;одном месте.</p>
-              <ul class="show-points"><li>Программы</li><li>Расписание по&nbsp;дням</li><li>Пробная тренировка</li></ul>
-            </div>
-            <div class="show-act">
-              <button class="btn btn-accent show-play" type="button"><span class="btn-t">Листать сайт</span><span class="btn-go"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></span></button>
-              <a class="show-calc" href="#calc">Рассчитать похожий</a>
-              <span class="show-pal" aria-hidden="true"><i style="background: #d63f08"></i><i style="background: #0b0b0b"></i><i style="background: #f2f2f3"></i></span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-    <p class="show-note">Концепты: названия, цены и&nbsp;контакты условные, фото стоковые. Четвёртая работа — этот сайт.</p>
-    <div class="win-cta"><a class="btn btn-ghost" href="#reviews"><span class="btn-t">Смотреть отзывы</span><span class="btn-go"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></span></a></div>
-  </div>
-</dialog>
-
-<dialog class="win" id="process" aria-labelledby="processTitle">
-  <div class="win-body">
-    <button class="win-close" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <header class="win-head">
-      <h2 class="win-title" id="processTitle">Как работаем</h2>
-    </header>
-    <ol class="steps">
-      <li class="step">
-        <div class="ic-row"><span class="ic"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-brief"/></svg></span><span class="ic-num">01</span></div>
-        <h3 class="step-title">Бриф</h3>
-        <p>Обсуждаем задачу, примеры и&nbsp;то, что уже есть. Называем точную стоимость и&nbsp;срок.</p>
-      </li>
-      <li class="step">
-        <div class="ic-row"><span class="ic"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-proto"/></svg></span><span class="ic-num">02</span></div>
-        <h3 class="step-title">Прототип</h3>
-        <p>Структура и&nbsp;тексты блоков, затем дизайн. Согласуем до&nbsp;разработки.</p>
-      </li>
-      <li class="step">
-        <div class="ic-row"><span class="ic"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-code"/></svg></span><span class="ic-num">03</span></div>
-        <h3 class="step-title">Разработка</h3>
-        <p>Вёрстка под телефон и&nbsp;компьютер, формы, бот, админка. Промежуточный результат — по&nbsp;ссылке.</p>
-      </li>
-      <li class="step">
-        <div class="ic-row"><span class="ic"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-rocket"/></svg></span><span class="ic-num">04</span></div>
-        <h3 class="step-title">Запуск</h3>
-        <p>Хостинг, домен, HTTPS, Метрика, Яндекс Вебмастер и&nbsp;Search Console. Дальше — поддержка по&nbsp;договорённости.</p>
-      </li>
-    </ol>
-  </div>
-</dialog>
-
-<dialog class="win win-pick" id="features" aria-labelledby="featuresTitle">
-  <div class="win-body">
-    <button class="win-close" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <header class="win-head">
-      <h2 class="win-title" id="featuresTitle">Функции</h2>
-    </header>
-    <div class="pick-slot" data-slot="features"></div>
-    <div class="pick-foot">
-      <span><b data-calc="total"></b><i data-calc="days"></i></span>
-      <button class="btn btn-sm btn-accent" type="button" data-win-close>Готово</button>
-    </div>
-  </div>
-</dialog>
-
-<dialog class="win win-pick" id="extras" aria-labelledby="extrasTitle">
-  <div class="win-body">
-    <button class="win-close" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <header class="win-head">
-      <h2 class="win-title" id="extrasTitle">Услуги</h2>
-    </header>
-    <div class="pick-slot" data-slot="extras"></div>
-    <div class="pick-foot">
-      <span><b data-calc="total"></b><i data-calc="days"></i></span>
-      <button class="btn btn-sm btn-accent" type="button" data-win-close>Готово</button>
-    </div>
-  </div>
-</dialog>
-
-<dialog class="win win-thanks" id="thanks" aria-labelledby="thanksTitle">
-  <div class="win-body">
-    <button class="win-close" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <header class="win-head">
-      <h2 class="win-title" id="thanksTitle">Спасибо за&nbsp;отзыв!</h2>
-      <p>Скоро он&nbsp;будет опубликован на&nbsp;сайте.</p>
-    </header>
-    <div class="win-cta"><button class="btn btn-accent btn-sm" type="button" data-win-close>Хорошо</button></div>
-  </div>
-</dialog>
-
-<dialog class="win win-order" id="order" aria-labelledby="orderTitle">
-  <div class="win-body">
-    <button class="win-close" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <header class="win-head">
-      <h2 class="win-title" id="orderTitle">Заявка</h2>
-      <p id="orderLead">Расскажите о&nbsp;задаче — ответим в&nbsp;Telegram.</p>
-    </header>
-    <dl class="order-sum" id="orderSum" hidden></dl>
-    <form class="order-form" id="orderForm">
-      <label class="field">Имя<input name="name" type="text" maxlength="40" autocomplete="name" required></label>
-      <label class="field">Telegram<input name="tg" type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@username или номер"></label>
-      <label class="field">Комментарий<textarea name="comment" rows="3" maxlength="250" placeholder="Чем занимаетесь, есть ли примеры, к&nbsp;какому сроку"></textarea></label>
-      <div class="rv-send">
-        <button class="btn btn-accent" type="submit"><span class="btn-t">Открыть Telegram</span><span class="btn-go"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></span></button>
-        <button class="btn btn-ghost" id="orderCopy" type="button"><span class="btn-t">Скопировать заявку</span></button>
-      </div>
-      <p class="rv-hint">Откроется наш бот: нажмите «Запустить» и&nbsp;отправьте заявку. Текст скопируется сам — если его нет в&nbsp;чате, вставьте. На&nbsp;сайте данные не&nbsp;сохраняются.</p>
-      <p class="rv-status" role="status"></p>
-    </form>
-  </div>
-</dialog>
-
-<footer class="site-footer">
-  <div class="wrap footer-row">
-    <span class="footer-brand"><img src="img/logo/tile-40.webp?v=1" srcset="img/logo/tile-80.webp?v=1 2x, img/logo/tile-120.webp?v=1 3x" width="40" height="40" alt="" loading="lazy"><span>© <span id="year">2026</span> GRANIT Agency</span></span>
-    <nav class="footer-nav" aria-label="Разделы">
-      <a href="#services">Услуги</a>
-      <a href="#case">Наши работы</a>
-      <a href="#process">Как работаем</a>
-      <a href="#plans">Пакеты</a>
-      <a href="#calc">Калькулятор</a>
-      <a href="#reviews">Отзывы</a>
-      <a href="#faq">Вопросы</a>
-    </nav>
-    <span class="muted">Сайты · Чат-боты · SEO</span>
   </div>
 </footer>
 
+<!-- ============ ШАБЛОНЫ: разметка карточек; данные подставляет app.js из content.js ============ -->
+<template id="tpl-service">
+  <article class="service" data-reveal>
+    <p class="service__n"></p>
+    <!-- только телефон: раскрывает описание, состав и кнопку; на ПК скрыта, всё видно сразу -->
+    <button class="service__toggle" type="button" aria-expanded="false"><span class="sr"></span></button>
+    <div class="service__main">
+      <h3 class="service__title"></h3>
+      <p class="service__text"></p>
+    </div>
+    <div class="service__inc">
+      <p class="label">Что входит</p>
+      <ul></ul>
+    </div>
+    <div class="service__buy">
+      <p class="label">Стоимость</p>
+      <p class="service__price"></p>
+      <p class="service__note"></p>
+      <a class="btn btn--ink service__btn" target="_blank" rel="noopener"></a>
+    </div>
+  </article>
+</template>
+
+<template id="tpl-plan">
+  <article class="plan" data-reveal>
+    <div class="plan__top"><h3 class="plan__name"></h3><span class="plan__badge" hidden>Рекомендуем</span></div>
+    <p class="plan__for"></p>
+    <p class="plan__price"><span>от</span> <b></b></p>
+    <p class="plan__deal"></p>
+    <p class="plan__days"></p>
+    <ul class="plan__list"></ul>
+    <button class="plan__more" type="button" aria-expanded="false">Показать всё</button>
+    <a class="btn plan__btn" target="_blank" rel="noopener"></a>
+  </article>
+</template>
+
+<template id="tpl-group">
+  <div class="group" data-reveal>
+    <h4 class="group__title"><span></span> <small></small></h4>
+    <!-- только телефон: группы прайса свёрнуты -->
+    <button class="group__toggle" type="button" aria-expanded="false"><span class="sr"></span></button>
+    <ul class="group__list"></ul>
+  </div>
+</template>
+
+<template id="tpl-work">
+  <article class="work" data-reveal>
+    <div class="work__media"><img alt="" loading="lazy" decoding="async" width="1200" height="800"></div>
+    <div class="work__cap">
+      <p class="work__type"></p>
+      <h3 class="work__title"></h3>
+      <p class="work__text"></p>
+      <ul class="work__tags"></ul>
+      <a class="work__link" target="_blank" rel="noopener"></a>
+    </div>
+  </article>
+</template>
+
+<noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style><p class="noscript">Включите JavaScript, чтобы увидеть услуги и работы. Связаться: <a href="https://t.me/granitwebbot">Telegram</a>.</p></noscript>
 </body>
 </html>
