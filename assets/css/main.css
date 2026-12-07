@@ -110,6 +110,18 @@ button { font: inherit; color: inherit; }
 .stage__title { font-weight: 400; letter-spacing: -.025em; }
 .stage__copy .label, .stage__offer, .top__tag, .top__nav a, .top__deal { font-weight: 400; }
 .stage__offer::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 10px 2px 0; background: var(--accent); }
+/* печать и «выделение» заголовка (app.js, initType): ненапечатанное — прозрачное (место держит), выделение — как ::selection */
+::highlight(type-hide) { color: transparent; }
+::highlight(type-sel) { background-color: var(--accent); color: var(--on-accent); }
+.stage__offer.is-wait::before { visibility: hidden; }   /* маркер цены — вместе с первой её буквой */
+.caret {   /* тонкий курсор как в ролике-примере: 2 px, мигает резко (530 мс есть / 530 нет); печатает — горит */
+  position: absolute; left: 0; top: 0; width: 2px; background: var(--accent); pointer-events: none;
+  animation: caret 1.06s steps(1, end) infinite;
+}
+.caret.is-solid { animation: none; }
+.caret.is-off { display: none; }
+.js.layer-open .caret { animation: none; }   /* под меню ничего не мигает */
+@keyframes caret { 50% { opacity: 0; } }
 @media (min-width: 900px) {
   .stage { padding-bottom: 20px; }
 }
@@ -146,6 +158,9 @@ html:not(.js) .dock { position: static; margin: 24px var(--pad); }
   transition: background-color .5s var(--ease), color .5s var(--ease);
 }
 .start::after { content: ""; position: absolute; inset: -9px -5px; }   /* палец не промахнётся мимо маленькой кнопки */
+/* iPhone: невидимый системный переключатель точно поверх START (app.js, initHaptics) — касание по нему даёт тактильный тик
+   (из скрипта iOS 26.5+ тик не даёт). Внешний вид переключателя не меняем (иначе тика нет) — только прозрачность и форма */
+.start-hx { position: absolute; right: 5px; top: calc(50% - 15px); z-index: 1; width: 112px; height: 30px; margin: 0; opacity: 0; clip-path: inset(0 round 999px); cursor: pointer; }
 .start__open, .start__close { grid-area: 1 / 1; transition: opacity .35s var(--ease), transform .45s var(--ease); }
 .start__close { opacity: 0; transform: translateY(6px); }
 .start[aria-expanded="true"] { background: #2b2b2e; color: var(--text); }
@@ -163,6 +178,9 @@ html:not(.js) .start { display: none; }
   visibility: hidden; opacity: 0; transition: opacity .3s, visibility 0s .3s;
 }
 .js.layer-open .layer { visibility: visible; opacity: 1; transition: opacity .3s; }
+/* под открытым слоем главный экран (полноэкранная монета WebGL, градиенты) не нужен — прячем, когда слой проявился:
+   телефон не тратит кадры на то, чего почти не видно (меню дёргалось на iPhone). Закрыли — виден сразу */
+.js.layer-open .app { visibility: hidden; transition: visibility 0s .3s; }
 .js .menu, .js .view {
   position: absolute; inset: 0 0 calc(var(--dock) + var(--dock-gap) + 8px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
   visibility: hidden; opacity: 0; transform: translateX(24px); transition: opacity .3s, transform .35s var(--ease), visibility 0s .35s;
@@ -350,24 +368,27 @@ html:not(.js) .back { display: none; }
 /* логотип GRANIT вверху слева: буквы поднимаются по очереди, когда загрузился шрифт */
 .mark { overflow: hidden; padding-top: 2px; }
 .mark span { display: inline-block; }
-.motion .mark span, .motion .mark i { transform: translateY(110%); }
+.motion .mark span { transform: translateY(110%); }
+.motion .mark i { transform: translateY(1.5em); }   /* точка маленькая: 110% её высоты — 7 px, выглядывала снизу; опускаем на высоту букв */
 .motion .mark.is-ready span, .motion .mark.is-ready i { transform: none; transition: transform .9s var(--ease) calc(var(--i) * 70ms + 150ms); }
 
 /* ---------- зерно поверх всего сайта (по образцу bymonolog.com) ----------
-   Плитка шума (tools/make_grain.py) на слое вдвое больше экрана; слой дёргается 6 шагами за 0,5 с — зерно «живое», как плёнка.
-   Выше всего, даже заставки; нажатия не ловит. Сила — opacity. Без анимаций (?motion=off) зерно неподвижное */
+   Плитка шума (tools/make_grain.py) на слое чуть больше экрана (по 128 px с каждой стороны — не вдвое: на iPhone огромный
+   слой ронял кадры); слой дёргается 6 шагами за 0,5 с в пределах ±120 px — зерно «живое», как плёнка.
+   Выше всего, даже заставки; нажатия не ловит. Сила — opacity. Без анимаций (?motion=off) и в меню/разделах — неподвижное */
 .grain {
-  position: fixed; top: -50%; left: -50%; width: 200%; height: 200%; z-index: 2147483647; pointer-events: none;
+  position: fixed; inset: -128px; z-index: 2147483647; pointer-events: none;
   background: url("../img/grain.png") 0 0 / 256px; opacity: .07;
 }
 .motion .grain { will-change: transform; animation: grain .5s steps(6, end) infinite; }
+.js.layer-open .grain { animation: none; will-change: auto; }   /* в меню дуга крутится сама — дрожь зерна только мешала бы кадрам */
 @keyframes grain {
   0%, 100% { transform: translate(0, 0); }
-  17% { transform: translate(-5%, -10%); }
-  33% { transform: translate(3%, -15%); }
-  50% { transform: translate(12%, 9%); }
-  67% { transform: translate(9%, 4%); }
-  83% { transform: translate(-1%, 7%); }
+  17% { transform: translate(-40px, -90px); }
+  33% { transform: translate(30px, -120px); }
+  50% { transform: translate(110px, 80px); }
+  67% { transform: translate(80px, 40px); }
+  83% { transform: translate(-10px, 60px); }
 }
 
 /* ---------- заставка при входе (шторка — по образцу wearedirect.co) ----------

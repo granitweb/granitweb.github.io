@@ -230,29 +230,50 @@
      в постоянном порядке; крутится только картинка (transform). pos — дробная позиция, target — целая; пустой раздел — строки нет. */
   var arc = null;
   var coin = null;   // 3D-монета на главном экране (initCoin)
+  var type = null;   // печать заголовка и «выделение» на главном экране (initType)
   var pending = null;   // «Подробнее» на конкретный пункт: {view, key} — применяет route() после открытия раздела
-  // тактильный «тик» при смене пункта на дуге (только сенсорные экраны, не чаще раза в 35 мс). Android — navigator.vibrate;
-  // Safari на iPhone его не знает, но с iOS 18 щелчок по скрытому переключателю <input type="checkbox" switch> даёт
-  // системный тик — им и пользуемся. Это не официальный способ: в новой iOS может перестать работать (тогда просто тишина)
-  var haptic = (function () {
-    if (!matchMedia('(pointer: coarse)').matches) return function () {};
-    var last = 0;
-    return function () {
-      var now = Date.now();
-      if (now - last < 35) return;
-      last = now;
-      if (navigator.vibrate) { navigator.vibrate(8); return; }
-      var label = document.createElement('label'), input = document.createElement('input');
-      input.type = 'checkbox';
-      input.setAttribute('switch', '');
-      label.setAttribute('aria-hidden', 'true');
-      label.style.display = 'none';
-      label.appendChild(input);
-      document.head.appendChild(label);
-      label.click();
-      document.head.removeChild(label);
-    };
-  })();
+  /* ---------- тактильный отклик (только сенсорные экраны) ----------
+     Android: navigator.vibrate — короткий тик на каждый шаг дуги (vibrateStep из setActive), не чаще раза в 35 мс.
+     iPhone: Safari vibrate не знает; тик даёт только системный переключатель <input type="checkbox" switch>:
+      · iOS 26.5+ — только настоящее касание пальцем по нему (щелчок из скрипта Apple закрыла: WebKit bug 309082),
+        поэтому поверх кнопки START лежит невидимый переключатель (initHaptics) — нажал START/MENU, получил тик;
+      · iOS 18–26.4 — щелчок из скрипта работает, но только в жесте (отпускание, тап): iosTick() при отпускании дуги.
+     Тики на каждый шаг, пока дугу тянут пальцем, на iPhone невозможны: перетаскивание iOS жестом для этого не считает. */
+  var touch = matchMedia('(pointer: coarse)').matches, lastTick = 0;
+  function vibrateStep() {
+    if (!touch || !navigator.vibrate) return;
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;   // до первого касания браузер всё равно запретит
+    var now = Date.now();
+    if (now - lastTick < 35) return;
+    lastTick = now;
+    navigator.vibrate(8);
+  }
+  function iosTick() {
+    if (!touch || navigator.vibrate) return;
+    var label = document.createElement('label'), input = document.createElement('input');
+    input.type = 'checkbox';
+    input.setAttribute('switch', '');
+    label.setAttribute('aria-hidden', 'true');
+    label.style.cssText = 'position:fixed;left:0;top:0;opacity:0;pointer-events:none';
+    label.appendChild(input);
+    document.body.appendChild(label);
+    label.click();
+    document.body.removeChild(label);
+  }
+  function initHaptics() {
+    if (!touch || navigator.vibrate || !start) return;
+    var sw = document.createElement('input');
+    sw.type = 'checkbox';
+    sw.setAttribute('switch', '');
+    sw.className = 'start-hx';
+    sw.tabIndex = -1;
+    sw.setAttribute('aria-hidden', 'true');
+    start.parentNode.appendChild(sw);
+    sw.addEventListener('click', function () {   // настоящий тап по переключателю: тик дала сама iOS, дальше — как нажатие START
+      setTimeout(function () { sw.checked = false; });
+      start.click();
+    });
+  }
   function plural(n, a, b, c) { var m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; }
 
   function arcItems() {
@@ -323,7 +344,7 @@
     box.hidden = false;
     root.classList.add('has-arc');
 
-    var pos = snap(0, 1), target = pos, raf = 0, active = -1, silent = false, drag = null, dragged = false, wheelAcc = 0, wheelIdle = 0, wheelLast = 0;   // первая строка — заголовок, начинаем с первого пункта
+    var pos = snap(0, 1), target = pos, raf = 0, dragRaf = 0, active = -1, silent = false, drag = null, dragged = false, wheelAcc = 0, wheelIdle = 0, wheelLast = 0;   // первая строка — заголовок, начинаем с первого пункта
     var g = { W: 0, H: 0, R: 0, ax: 0, cy: 0, row: 40 };
 
     function measure() {
@@ -365,7 +386,7 @@
     }
     function setActive(i) {
       var hadFocus = active >= 0 && document.activeElement === links[active];
-      if (active >= 0) haptic();   // смена пункта — «тик» (первая установка при открытии меню — без него)
+      if (active >= 0) vibrateStep();   // смена пункта — «тик» на Android (первая установка при открытии меню — без него)
       if (active >= 0) { links[active].classList.remove('is-active'); links[active].removeAttribute('aria-current'); }
       active = i;
       links[i].classList.add('is-active');
@@ -418,11 +439,14 @@
       if (!drag.moved) { drag.moved = true; try { box.setPointerCapture(e.pointerId); } catch (x) {} }   // захват — только когда это уже драг, иначе тап по ссылке не дойдёт
       cancelAnimationFrame(raf); raf = 0;
       pos = target = drag.pos - dy / g.row;
-      paint();
+      // рисуем раз за кадр: на iPhone (120 Гц) pointermove приходит чаще кадров — лишние paint() давали рывки
+      if (!dragRaf) dragRaf = requestAnimationFrame(function () { dragRaf = 0; paint(); });
     });
     function endDrag(e) {
       if (!drag || e.pointerId !== drag.id) return;
+      cancelAnimationFrame(dragRaf); dragRaf = 0;
       if (drag.moved) {
+        iosTick();   // отпускание — жест: на iOS 18–26.4 тик при отпускании дуги
         dragged = true;   // гасит клик, который браузер пришлёт сразу после драга
         setTimeout(function () { dragged = false; });
         moveTo(snap(Math.round(pos), pos > drag.pos ? 1 : -1));   // отпустили на заголовке — доезжаем до пункта по ходу движения
@@ -468,7 +492,7 @@
         if (dragged && e.detail !== 0) { dragged = false; return true; }   // это был драг, а не тап
         if (!a.closest('#arc-list')) return false;
         var i = +a.dataset.i;
-        if (i !== active && e.detail !== 0) { rotateTo(i); return true; }   // мышь/палец по неактивной — повернуть
+        if (i !== active && e.detail !== 0) { iosTick(); rotateTo(i); return true; }   // мышь/палец по неактивной — повернуть (на iOS ≤ 26.4 с тиком)
         pending = itemTarget(items[i]);
         return false;
       },
@@ -534,6 +558,7 @@
     document.title = h ? h.textContent + ' — ' + baseTitle : baseTitle;
     if (arc && v !== 'menu') arc.stop();   // дуга не крутится, пока её не видно
     syncCoin();
+    if (type) type.sync();   // печать и «выделение» идут, только пока виден главный экран
     if (h) {
       el.scrollTop = 0;
       h.focus({ preventScroll: true });
@@ -776,6 +801,140 @@
   }
   function syncCoin() { if (coin) coin.setPaused(current !== '' || document.hidden); }
 
+  /* ---------- главный экран: заголовок «печатается», потом по нему бегает «выделение» ----------
+     Как печатная машинка из ролика владельца: мигает тонкий курсор, буквы h1 и строки с ценой появляются по одной.
+     Потом бесконечный цикл: белое выделение (как ::selection) идёт по буквам от «Сайты» до «бизнеса», держится,
+     снимается обратно, пауза. Тайминги — от дизайнера; основа — от критика:
+     · текст не режется на буквы (переносы, кернинг, поисковик и скринридер видят обычный заголовок) — CSS Custom
+       Highlight API: ненапечатанное красит ::highlight(type-hide) прозрачным, выделение — ::highlight(type-sel);
+     · счёт по времени в одном rAF (зависли — скачок, а не замедление), пауза в меню, разделах и фоновой вкладке;
+     · нет Highlight (старый браузер) или без анимаций — текст сразу целиком, ничего не происходит. */
+  var TYPE_WAIT = 1150, TYPE_TAIL = 1600;   // курсор мигает до печати; после печати — и исчезает
+  var SEL = [1300, 1500, 900, 3000];        // выделение: вперёд / держим / назад / пауза до следующего круга
+  function initType() {
+    var h1 = $('.stage__title'), offer = $('#offer'), copy = $('.stage__copy');
+    if (!motion || !h1 || !copy || !window.Highlight || !window.CSS || !CSS.highlights) return;
+    var nodes = [h1.firstChild];
+    if (offer && !offer.hidden) nodes.push(offer.firstChild);
+    for (var q = 0; q < nodes.length; q++) if (!nodes[q] || nodes[q].nodeType !== 3 || nodes[q].nextSibling) return;
+
+    // расписание: когда появляется каждый знак. h1 — 48–72 мс на букву, после запятой +240, новое слово +35,
+    // заглавная «T» +60 (Shift); строка с ценой — вдвое быстрее, перед ней 300 мс. Пробел — вместе с предыдущей буквой
+    var chars = [], at = 0;
+    nodes.forEach(function (node, w) {
+      var s = node.data;
+      for (var i = 0; i < s.length; i++) {
+        var c = s.charAt(i), prev = s.charAt(i - 1);
+        if (!/\s/.test(c)) {
+          if (w) at += (i ? 0 : 300) + 25 + Math.random() * 10;
+          else at += 48 + Math.random() * 24 + (prev === ',' ? 240 : /\s/.test(prev) ? 35 : 0) + (c === 'T' ? 60 : 0);
+        }
+        chars.push({ node: node, i: i, at: at, space: /\s/.test(c) });
+      }
+    });
+
+    var caret = document.createElement('i');
+    caret.className = 'caret is-off';
+    caret.setAttribute('aria-hidden', 'true');
+    copy.appendChild(caret);
+    if (offer && nodes[1]) offer.classList.add('is-wait');   // квадратик-маркер цены — вместе с первой её буквой
+
+    var hide = nodes.map(function (node) { var r = new Range(); r.selectNodeContents(node); return r; });
+    var sel = new Range();
+    sel.setStart(nodes[0], 0); sel.setEnd(nodes[0], 0);
+    function paintHide() {
+      var hl = new Highlight();
+      hide.forEach(function (r) { if (!r.collapsed) hl.add(r); });
+      CSS.highlights.set('type-hide', hl);
+    }
+    paintHide();   // сразу: под заставкой текст уже скрыт, без вспышки полного текста
+
+    var n = 0, k = -1, t = 0, last = 0, raf = 0, running = false, started = false, phase = 'wait', phaseAt = 0;
+    function placeCaret() {   // после последней напечатанной буквы (пробелы пропускаем), до первой — перед текстом
+      var j = n - 1;
+      while (j >= 0 && chars[j].space) j--;
+      var ch = chars[Math.max(j, 0)], r = new Range();
+      r.setStart(ch.node, ch.i); r.setEnd(ch.node, ch.i + 1);
+      var rects = r.getClientRects(), rc = rects[rects.length - 1];
+      if (!rc) { caret.classList.add('is-off'); return; }   // строка скрыта (низкий экран) — курсора нет
+      var box = copy.getBoundingClientRect(), fs = parseFloat(getComputedStyle(ch.node.parentNode).fontSize);
+      caret.style.height = fs + 'px';
+      caret.style.transform = 'translate(' + ((j < 0 ? rc.left : rc.right) - box.left + fs * .04).toFixed(1) + 'px,' + (rc.top - box.top + (rc.height - fs) / 2).toFixed(1) + 'px)';
+    }
+    function setTyped(m) {
+      n = m;
+      nodes.forEach(function (node, w) {
+        var end = 0;
+        for (var z = 0; z < n; z++) if (chars[z].node === node) end = chars[z].i + 1;
+        hide[w].setStart(node, end);
+        if (w && end && offer) offer.classList.remove('is-wait');
+      });
+      paintHide();
+      placeCaret();
+    }
+    function setSel(m) {   // выделены первые m знаков h1
+      if (m === k) return;
+      k = m;
+      if (!m) { CSS.highlights.delete('type-sel'); return; }
+      sel.setEnd(nodes[0], m);
+      var hl = new Highlight(sel);
+      CSS.highlights.set('type-sel', hl);
+    }
+    function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }   // разгон и торможение, как рукой мышью
+    function userSelecting() { var s = window.getSelection && getSelection(); return !!(s && !s.isCollapsed && copy.contains(s.anchorNode)); }
+
+    function step() {
+      var len = nodes[0].length;
+      if (phase === 'wait') {
+        if (t >= TYPE_WAIT) { phase = 'type'; phaseAt = t; caret.classList.add('is-solid'); }
+      } else if (phase === 'type') {
+        var m = n;
+        while (m < chars.length && chars[m].at <= t - phaseAt) m++;
+        if (m !== n) setTyped(m);
+        if (n >= chars.length) { phase = 'tail'; phaseAt = t; caret.classList.remove('is-solid'); }
+      } else if (phase === 'tail') {
+        if (t - phaseAt >= TYPE_TAIL) { phase = 'sel'; phaseAt = t; caret.classList.add('is-off'); }
+      } else {
+        var c = (t - phaseAt) % (SEL[0] + SEL[1] + SEL[2] + SEL[3]), m2 = 0;
+        if (c < SEL[0]) m2 = Math.round(ease(c / SEL[0]) * len);
+        else if (c < SEL[0] + SEL[1]) m2 = len;
+        else if (c < SEL[0] + SEL[1] + SEL[2]) m2 = Math.round((1 - ease((c - SEL[0] - SEL[1]) / SEL[2])) * len);
+        setSel(userSelecting() ? 0 : m2);   // человек сам выделил текст — не мешаем
+      }
+    }
+    function frame(now) {
+      raf = 0;
+      if (!running) return;
+      t += Math.min(100, now - (last || now));   // долгий кадр (подвисание) не даёт пачку букв
+      last = now;
+      step();
+      raf = requestAnimationFrame(frame);
+    }
+    function sync() {
+      var go = started && current === '' && !document.hidden;
+      if (go === running) return;
+      running = go;
+      if (go) { last = 0; raf = requestAnimationFrame(frame); return; }
+      cancelAnimationFrame(raf); raf = 0;
+      if (phase === 'sel') {   // ушли посреди выделения — снимаем; вернулись — 1,2 с чистого текста и круг заново
+        setSel(0);
+        phaseAt = t - (SEL[0] + SEL[1] + SEL[2] + SEL[3] - 1200);
+      }
+    }
+    document.addEventListener('visibilitychange', sync);
+    addEventListener('resize', function () { if (phase !== 'sel') placeCaret(); });
+    placeCaret();
+    type = {
+      sync: sync,
+      start: function () {   // после заставки и ещё 0,4 с: шторка открывает низ экрана, где текст, последним
+        started = true;
+        caret.classList.remove('is-off');
+        placeCaret();
+        sync();
+      },
+    };
+  }
+
   renderOffer();
   renderContacts();
   renderServices();
@@ -783,13 +942,16 @@
   renderWorks();
   initToggles();
   initArc();
+  try { initType(); } catch (e) { type = null; if (window.CSS && CSS.highlights) CSS.highlights.clear(); }   // сбой — текст просто виден целиком
   initRouter();
+  initHaptics();
   initIntro();
   initHero();
   // монета — после заставки и первого кадра: слияние карт 2048² занимает главный поток, заставка и логотип пусть идут без рывков
   // (пока грузится — виден кадр-картинка той же монеты)
   afterIntro(function () {
     if (window.requestIdleCallback) requestIdleCallback(initCoin, { timeout: 1500 }); else setTimeout(initCoin, 300);
+    if (type) setTimeout(type.start, 400);
   });
   window.__granit = true;   // страховка в <head>: скрипт отработал, экран-приложение можно оставить
 })();
