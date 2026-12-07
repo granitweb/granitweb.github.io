@@ -2,15 +2,18 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>GRANIT — сайты, Telegram-боты и автоматизация для бизнеса</title>
   <meta name="description" content="GRANIT — digital-студия: лендинги, многостраничные сайты, Telegram-боты и автоматизация бизнес-процессов. Под ключ: от структуры и дизайна до запуска.">
-  <meta name="theme-color" content="#e5e5e5">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
   <!-- иконки: tools/make_icons.py -->
-  <link rel="icon" href="favicon.ico?v=1" sizes="16x16 32x32 48x48">
-  <link rel="icon" href="assets/img/icons/icon-32.png?v=1" type="image/png" sizes="32x32">
-  <link rel="icon" href="assets/img/icons/icon-192.png?v=1" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="assets/img/icons/apple-touch-icon.png?v=1">
+  <link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="assets/img/icons/icon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/img/icons/icon-192.png?v=2" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/img/icons/apple-touch-icon.png?v=2">
+  <link rel="canonical" href="https://granitweb.github.io/">
+  <meta property="og:url" content="https://granitweb.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="GRANIT">
   <meta property="og:title" content="GRANIT — сайты, Telegram-боты и автоматизация">
@@ -19,8 +22,8 @@
   <link rel="preload" href="assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/onest-latin-ext.woff2" as="font" type="font/woff2" crossorigin>   <!-- знак ₽ -->
   <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <!-- до отрисовки: motion — анимации; включены у всех, и при системном «уменьшить движение» (решение владельца).
-       ?motion=off — выключить в этом браузере, ?motion=on — включить обратно -->
+  <!-- до отрисовки: js — экран-приложение (без JS страница обычная, длинная);
+       motion — анимации; включены у всех, и при системном «уменьшить движение» (решение владельца). ?motion=off / ?motion=on -->
   <script>
     (function () {
       var d = document.documentElement, off = false;
@@ -31,183 +34,147 @@
       } catch (e) {}
       if (!off) d.classList.add('motion');
       d.classList.add('js');
+      // app.js не загрузился или упал — возвращаем обычную длинную страницу, а не тупик без прокрутки
+      setTimeout(function () { if (!window.__granit) d.classList.remove('js'); }, 3000);
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/main.css?v=17">
-  <script src="data/content.js?v=4" defer></script>
-  <script src="assets/js/app.js?v=7" defer></script>
-  <link rel="canonical" href="https://granitweb.github.io/">
-  <meta property="og:url" content="https://granitweb.github.io/">
+  <link rel="stylesheet" href="assets/css/main.css?v=39">
+  <script src="data/content.js?v=7" defer></script>
+  <script src="assets/js/coin.js?v=8" defer></script>
+  <script src="assets/js/app.js?v=33" defer></script>
 </head>
 <body>
+<noscript><p class="noscript">Включите JavaScript, чтобы увидеть услуги, цены и работы. Связаться: <a href="https://t.me/granitwebbot">Telegram</a>.</p></noscript>
 
-<a class="skip" href="#main">К содержанию</a>
-
-<!-- ============ ШАПКА ============ -->
-<header class="bar" id="bar">
-  <div class="bar__in">
-    <a class="mark" href="#top" aria-label="GRANIT — в начало">GRANIT<i aria-hidden="true"></i></a>
-    <nav class="bar__nav" id="nav" aria-label="Разделы">
-      <a href="#services">Услуги</a>
-      <a href="#pricing">Цены</a>
-      <a href="#work">Работы</a>
-      <a href="#process">Процесс</a>
-      <a href="#contact">Контакты</a>
-      <a class="btn btn--ink bar__cta" data-link="telegram" href="#contact" target="_blank" rel="noopener">Обсудить проект</a>
+<!-- ============ ЭКРАН: без прокрутки — верхняя строка, сцена, панель с кнопкой START ============ -->
+<div class="app" id="app">
+  <header class="top">
+    <!-- буквы по отдельности: поднимаются по очереди при загрузке (initHero) -->
+    <a class="mark" href="#" data-go="" aria-label="GRANIT — на главный экран"><span style="--i:0">G</span><span style="--i:1">R</span><span style="--i:2">A</span><span style="--i:3">N</span><span style="--i:4">I</span><span style="--i:5">T</span><i style="--i:6" aria-hidden="true"></i></a>
+    <span class="top__tag">/ Digital-студия</span>
+    <!-- ПК: разделы открываются сразу, минуя меню -->
+    <nav class="top__nav" aria-label="Разделы">
+      <a href="#services">Услуги</a><a href="#pricing">Цены</a><a href="#work">Работы</a><a href="#process">Процесс</a><a href="#contact">Контакты</a>
     </nav>
-    <button class="burger" id="burger" type="button" aria-controls="nav" aria-expanded="false"><span class="sr">Меню</span><i></i><i></i></button>
-  </div>
-</header>
+    <p class="top__deal" id="deal" hidden></p>
+  </header>
 
-<main id="main">
+  <main class="stage" id="stage">
+    <!-- 3D-монета с Медузой (assets/js/coin.js, WebGL): пока грузится, без WebGL и на file:// — кадр той же композиции -->
+    <div class="scene" aria-hidden="true">
+      <picture class="coin-still">
+        <source media="(orientation: landscape)" srcset="assets/img/coin/still-landscape.webp?v=8">
+        <img src="assets/img/coin/still-portrait.webp?v=8" alt="" decoding="async">
+      </picture>
+      <canvas class="coin-gl" id="coin"></canvas>
+    </div>
+    <div class="stage__copy">
+      <p class="label">/ Сайты · Telegram-боты · Автоматизация</p>
+      <h1 class="stage__title">Сайты, Telegram-боты и&nbsp;автоматизация для&nbsp;бизнеса</h1>
+      <p class="stage__offer" id="offer" hidden></p>
+    </div>
+  </main>
+</div>
 
-  <!-- ============ ПЕРВЫЙ ЭКРАН ============ -->
-  <section class="hero" id="top" aria-labelledby="heroTitle">
-    <div class="wrap">
-      <div class="hero__meta">
-        <p class="tag"><i></i>Digital-студия</p>
-        <p class="hero__list">Сайты <b>/</b> Telegram-боты <b>/</b> Автоматизация</p>
-      </div>
-      <!-- слово набрано широким Unbounded; буквы поднимаются по очереди, когда шрифт загрузился (initHero) -->
-      <p class="giant" aria-hidden="true"><span style="--i:0">G</span><span style="--i:1">R</span><span style="--i:2">A</span><span style="--i:3">N</span><span style="--i:4">I</span><span style="--i:5">T</span></p>
-      <div class="hero__grid">
-        <h1 class="hero__title" id="heroTitle" data-reveal>Сайты, <span class="nw">Telegram-боты</span> и&nbsp;автоматизация для&nbsp;бизнеса</h1>
-        <div class="hero__side" data-reveal>
-          <p class="lead">Проектируем, разрабатываем и&nbsp;запускаем под ключ — от&nbsp;структуры и&nbsp;дизайна до&nbsp;рабочего сайта или бота.</p>
-          <div class="actions">
-            <a class="btn btn--red" data-link="telegram" href="#contact" target="_blank" rel="noopener">Обсудить проект <span aria-hidden="true">→</span></a>
-            <a class="btn btn--line" href="#work">Смотреть работы</a>
-          </div>
-        </div>
-      </div>
+<!-- ============ СЛОЙ START: меню и разделы. Какой виден — решает html[data-view] (route в app.js) ============ -->
+<div class="layer" id="layer" role="region" aria-label="Меню и разделы">
+
+  <nav class="menu" id="menu" aria-label="Меню">
+    <!-- дуга (как у primal-instinct /releases): монета с Медузой анфас (кадр tools/capture_coin.py), строки по окружности. Строит initArc() из content.js -->
+    <div class="arc" id="arc" hidden>
+      <img class="arc__disk" id="arc-disk" src="assets/img/coin/menu.webp?v=1" width="1800" height="1800" alt="" aria-hidden="true" decoding="async">
+      <ol class="arc__list" id="arc-list" aria-label="Разделы и пункты"></ol>
+    </div>
+    <!-- простой список: без JS и для поисковиков; при работающей дуге скрыт -->
+    <p class="label menu__label">/ Меню</p>
+    <ol class="menu__list">
+      <li style="--i:0"><a href="#services"><i aria-hidden="true"></i>Услуги</a></li>
+      <li style="--i:1"><a href="#pricing"><i aria-hidden="true"></i>Цены</a></li>
+      <li style="--i:2"><a href="#work"><i aria-hidden="true"></i>Работы</a></li>
+      <li style="--i:3"><a href="#process"><i aria-hidden="true"></i>Процесс</a></li>
+      <li style="--i:4"><a href="#contact"><i aria-hidden="true"></i>Контакты</a></li>
+    </ol>
+    <p class="menu__social"><a data-link="telegram" href="#contact" target="_blank" rel="noopener">Telegram</a><span aria-hidden="true">/</span><a data-link="channel" href="#contact" target="_blank" rel="noopener">Канал</a></p>
+  </nav>
+
+  <section class="view" id="services" aria-labelledby="servicesTitle">
+    <div class="view__head"><a class="back" href="#menu" data-back>← Назад</a><p class="view__tag">/ Услуги <span>01/05</span></p></div>
+    <h2 class="view__title" id="servicesTitle" tabindex="-1">Что мы делаем</h2>
+    <p class="view__lead">Под ключ: от&nbsp;структуры и&nbsp;дизайна до&nbsp;запуска. Нажмите на&nbsp;услугу, чтобы увидеть, что входит.</p>
+    <div class="services" id="services-list"></div>
+  </section>
+
+  <section class="view" id="pricing" aria-labelledby="pricingTitle">
+    <div class="view__head"><a class="back" href="#menu" data-back>← Назад</a><p class="view__tag">/ Цены <span>02/05</span></p></div>
+    <h2 class="view__title" id="pricingTitle" tabindex="-1">Стоимость</h2>
+    <p class="view__lead" id="pricing-note"></p>
+    <div class="plans" id="plans"></div>
+    <div class="pricelist">
+      <h3 class="pricelist__title">Прайс</h3>
+      <p class="pricelist__lead">Если нужен не пакет, а&nbsp;отдельная работа или функция. Скидка действует только на&nbsp;пакеты.</p>
+      <div class="pricelist__groups" id="pricelist"></div>
     </div>
   </section>
 
-  <!-- бегущая строка: направления из content.js -->
-  <div class="ticker" aria-hidden="true"><div class="ticker__track" id="ticker"></div></div>
-
-  <!-- ============ 01 УСЛУГИ ============ -->
-  <section class="sec" id="services" aria-labelledby="servicesTitle">
-    <div class="wrap">
-      <header class="sec__head" data-reveal>
-        <p class="sec__num">Услуги</p>
-        <h2 class="sec__title" id="servicesTitle">Что мы делаем</h2>
-        <p class="sec__lead">Под ключ: от&nbsp;структуры и&nbsp;дизайна до&nbsp;запуска. Нажмите на&nbsp;услугу, чтобы увидеть, что входит.</p>
-      </header>
-      <div class="services" id="services-list"></div>
-    </div>
+  <section class="view" id="work" aria-labelledby="workTitle">
+    <div class="view__head"><a class="back" href="#menu" data-back>← Назад</a><p class="view__tag">/ Работы <span>03/05</span></p></div>
+    <h2 class="view__title" id="workTitle" tabindex="-1">Проекты</h2>
+    <p class="view__lead" id="work-note"></p>
+    <div class="works" id="work-list" role="region" aria-label="Проекты, листаются в сторону" tabindex="0"></div>
   </section>
 
-  <!-- ============ ЦЕНЫ — пакеты и прайс из content.js (pricing) ============ -->
-  <section class="sec" id="pricing" aria-labelledby="pricingTitle">
-    <div class="wrap">
-      <header class="sec__head" data-reveal>
-        <p class="sec__num">Цены</p>
-        <h2 class="sec__title" id="pricingTitle">Стоимость</h2>
-        <p class="sec__lead" id="pricing-note"></p>
-      </header>
-      <div class="plans" id="plans"></div>
-      <div class="pricelist">
-        <div class="pricelist__head" data-reveal>
-          <h3 class="pricelist__title">Прайс</h3>
-          <p>Если нужен не пакет, а&nbsp;отдельная работа или функция. Скидка действует только на&nbsp;пакеты.</p>
-        </div>
-        <div class="pricelist__groups" id="pricelist"></div>
-      </div>
-    </div>
+  <section class="view" id="process" aria-labelledby="processTitle">
+    <div class="view__head"><a class="back" href="#menu" data-back>← Назад</a><p class="view__tag">/ Процесс <span>04/05</span></p></div>
+    <h2 class="view__title" id="processTitle" tabindex="-1">Как работаем</h2>
+    <p class="view__lead">Четыре шага. Промежуточные версии показываем по&nbsp;ссылке.</p>
+    <ol class="steps">
+      <li class="step"><span class="step__n">01</span><h3>Бриф</h3><p>Обсуждаем задачу, примеры и&nbsp;то, что уже есть. Называем стоимость и&nbsp;срок.</p></li>
+      <li class="step"><span class="step__n">02</span><h3>Прототип и&nbsp;дизайн</h3><p>Собираем структуру и&nbsp;тексты, затем дизайн. Согласуем до&nbsp;разработки.</p></li>
+      <li class="step"><span class="step__n">03</span><h3>Разработка</h3><p>Вёрстка под телефон и&nbsp;компьютер, формы, бот, интеграции.</p></li>
+      <li class="step"><span class="step__n">04</span><h3>Запуск</h3><p>Домен, хостинг, проверка заявок. Передаём доступы и&nbsp;показываем, как всё устроено.</p></li>
+    </ol>
   </section>
 
-  <!-- ============ МАНИФЕСТ ============ -->
-  <section class="manifest" aria-label="О студии">
-    <div class="wrap">
-      <p class="manifest__text" id="manifest">GRANIT — как камень, в&nbsp;честь которого мы назвались: <em>надёжно</em>, без&nbsp;лишнего и&nbsp;надолго. Делаем сайты и&nbsp;ботов, которые <em>работают на&nbsp;бизнес</em> каждый день.</p>
+  <section class="view" id="contact" aria-labelledby="contactTitle">
+    <div class="view__head"><a class="back" href="#menu" data-back>← Назад</a><p class="view__tag">/ Контакты <span>05/05</span></p></div>
+    <h2 class="view__title" id="contactTitle" tabindex="-1">Обсудим ваш <span>проект?</span></h2>
+    <p class="view__lead">Напишите в&nbsp;Telegram, что нужно сделать, — ответим и&nbsp;предложим решение.</p>
+    <div class="contact__links">
+      <a class="btn btn--red" data-link="telegram" href="#contact" target="_blank" rel="noopener">Написать в&nbsp;Telegram <span aria-hidden="true">↗</span></a>
+      <a class="btn btn--line" data-link="channel" href="#contact" target="_blank" rel="noopener">Наш канал <span aria-hidden="true">↗</span></a>
     </div>
+    <p class="contact__extra" id="contact-extra"></p>
+    <p class="contact__note">GRANIT — как камень, в&nbsp;честь которого мы назвались: надёжно, без&nbsp;лишнего и&nbsp;надолго.</p>
+    <p class="contact__copy">© <span id="year">2026</span> GRANIT</p>
   </section>
+</div>
 
-  <!-- ============ 02 РАБОТЫ ============ -->
-  <section class="sec" id="work" aria-labelledby="workTitle">
-    <div class="wrap">
-      <header class="sec__head" data-reveal>
-        <p class="sec__num">Работы</p>
-        <h2 class="sec__title" id="workTitle">Проекты</h2>
-        <p class="sec__lead" id="work-note"></p>
-      </header>
-      <div class="works" id="work-list" role="region" aria-label="Проекты" tabindex="0"></div>
-    </div>
-  </section>
-
-  <!-- ============ 03 ПРОЦЕСС ============ -->
-  <section class="sec sec--dark" id="process" aria-labelledby="processTitle">
-    <div class="wrap">
-      <header class="sec__head" data-reveal>
-        <p class="sec__num">Процесс</p>
-        <h2 class="sec__title" id="processTitle">Как работаем</h2>
-        <p class="sec__lead">Четыре шага. Промежуточные версии показываем по&nbsp;ссылке.</p>
-      </header>
-      <ol class="steps">
-        <li class="step" data-reveal><span class="step__n">01</span><h3>Бриф</h3><p>Обсуждаем задачу, примеры и&nbsp;то, что уже есть. Называем стоимость и&nbsp;срок.</p></li>
-        <li class="step" data-reveal><span class="step__n">02</span><h3>Прототип и&nbsp;дизайн</h3><p>Собираем структуру и&nbsp;тексты, затем дизайн. Согласуем до&nbsp;разработки.</p></li>
-        <li class="step" data-reveal><span class="step__n">03</span><h3>Разработка</h3><p>Вёрстка под телефон и&nbsp;компьютер, формы, бот, интеграции.</p></li>
-        <li class="step" data-reveal><span class="step__n">04</span><h3>Запуск</h3><p>Домен, хостинг, проверка заявок. Передаём доступы и&nbsp;показываем, как всё устроено.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ============ КОНТАКТЫ ============ -->
-  <section class="sec contact" id="contact" aria-labelledby="contactTitle">
-    <div class="wrap">
-      <div class="contact__box" data-reveal>
-        <h2 class="contact__title" id="contactTitle">Обсудим ваш <span>проект?</span></h2>
-        <div class="contact__side">
-          <p class="lead">Напишите в&nbsp;Telegram, что нужно сделать, — ответим и&nbsp;предложим решение.</p>
-          <div class="actions" id="contact-links">
-            <a class="btn btn--red" data-link="telegram" href="#contact" target="_blank" rel="noopener">Написать в&nbsp;Telegram <span aria-hidden="true">→</span></a>
-            <a class="btn btn--line-light" data-link="channel" href="#contact" target="_blank" rel="noopener">Наш канал</a>
-          </div>
-          <p class="contact__extra" id="contact-extra"></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="foot">
-  <div class="wrap">
-    <p class="foot__word" aria-hidden="true">GRANIT</p>
-    <div class="foot__row">
-      <span>© <span id="year">2026</span> GRANIT</span>
-      <nav aria-label="Разделы внизу"><a href="#services">Услуги</a><a href="#pricing">Цены</a><a href="#work">Работы</a><a href="#process">Процесс</a><a href="#contact">Контакты</a></nav>
-      <a href="#top">Наверх ↑</a>
-    </div>
-  </div>
-</footer>
+<!-- ============ ПАНЕЛЬ ВНИЗУ: всегда поверх экрана и слоя; START открывает меню, в открытом виде — «Закрыть» ============ -->
+<div class="dock">
+  <a class="dock__tg" data-link="telegram" href="#contact" target="_blank" rel="noopener">Telegram <span aria-hidden="true">↗</span></a>
+  <button class="start" id="start" type="button" aria-controls="layer" aria-expanded="false" aria-label="Открыть меню: услуги, цены, работы">
+    <span class="start__open" aria-hidden="true">START</span>
+    <span class="start__close" aria-hidden="true">MENU</span>
+  </button>
+</div>
 
 <!-- ============ ШАБЛОНЫ: разметка карточек; данные подставляет app.js из content.js ============ -->
 <template id="tpl-service">
-  <article class="service" data-reveal>
+  <article class="service">
     <p class="service__n"></p>
-    <!-- только телефон: раскрывает описание, состав и кнопку; на ПК скрыта, всё видно сразу -->
+    <!-- раскрывает описание и состав -->
     <button class="service__toggle" type="button" aria-expanded="false"><span class="sr"></span></button>
     <div class="service__main">
       <h3 class="service__title"></h3>
+      <p class="service__price"></p>
       <p class="service__text"></p>
     </div>
-    <div class="service__inc">
-      <p class="label">Что входит</p>
-      <ul></ul>
-    </div>
-    <div class="service__buy">
-      <p class="label">Стоимость</p>
-      <p class="service__price"></p>
-      <p class="service__note"></p>
-      <a class="btn btn--ink service__btn" target="_blank" rel="noopener"></a>
-    </div>
+    <ul class="service__inc"></ul>
   </article>
 </template>
 
 <template id="tpl-plan">
-  <article class="plan" data-reveal>
+  <article class="plan">
     <div class="plan__top"><h3 class="plan__name"></h3><span class="plan__badge" hidden>Рекомендуем</span></div>
     <p class="plan__for"></p>
     <p class="plan__price"><span>от</span> <b></b></p>
@@ -220,16 +187,15 @@
 </template>
 
 <template id="tpl-group">
-  <div class="group" data-reveal>
+  <div class="group">
     <h4 class="group__title"><span></span> <small></small></h4>
-    <!-- только телефон: группы прайса свёрнуты -->
     <button class="group__toggle" type="button" aria-expanded="false"><span class="sr"></span></button>
     <ul class="group__list"></ul>
   </div>
 </template>
 
 <template id="tpl-work">
-  <article class="work" data-reveal>
+  <article class="work">
     <div class="work__media"><img alt="" loading="lazy" decoding="async" width="1200" height="800"></div>
     <div class="work__cap">
       <p class="work__type"></p>
@@ -241,6 +207,5 @@
   </article>
 </template>
 
-<noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style><p class="noscript">Включите JavaScript, чтобы увидеть услуги и работы. Связаться: <a href="https://t.me/granitwebbot">Telegram</a>.</p></noscript>
 </body>
 </html>
