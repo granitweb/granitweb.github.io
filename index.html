@@ -44,13 +44,22 @@
       setTimeout(function () { if (!window.__granit) d.classList.remove('js'); }, 3000);
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/main.css?v=39">
+  <link rel="stylesheet" href="assets/css/main.css?v=53">
   <script src="data/content.js?v=7" defer></script>
   <script src="assets/js/coin.js?v=8" defer></script>
-  <script src="assets/js/app.js?v=33" defer></script>
+  <script src="assets/js/app.js?v=38" defer></script>
 </head>
 <body>
 <noscript><p class="noscript">Включите JavaScript, чтобы увидеть услуги, цены и работы. Связаться: <a href="https://t.me/granitwebbot">Telegram</a>.</p></noscript>
+
+<!-- заставка при входе (шторка — по образцу wearedirect.co): чёрный экран, по центру GRANIT AGENCY «собирается из пикселей» (canvas),
+     потом шторка уезжает вниз растушёванным краем. Только при анимациях (.js.motion); запускает initIntro() в app.js -->
+<!-- лёгкое зерно поверх всего сайта, как плёнка (по образцу bymonolog.com); стиль — .grain в main.css -->
+<div class="grain" aria-hidden="true"></div>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__panel"><p class="intro__logo"><b>GRANIT</b><span>AGENCY</span></p></div>
+</div>
 
 <!-- ============ ЭКРАН: без прокрутки — верхняя строка, сцена, панель с кнопкой START ============ -->
 <div class="app" id="app">

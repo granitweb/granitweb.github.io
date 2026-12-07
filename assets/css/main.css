@@ -41,6 +41,8 @@ img { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+/* управляют пальцем или мышью (app.js ставит .by-pointer) — без обводки: фокус в меню ставится программно */
+.by-pointer :focus-visible, .by-pointer :focus-visible::before { outline: 0 !important; }
 ::selection { background: var(--accent); color: var(--on-accent); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .label { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
@@ -131,18 +133,19 @@ html:not(.js) .top__nav a:nth-child(-n + 3) { display: none; }
 .dock {
   position: fixed; z-index: 30; left: max(var(--pad), env(safe-area-inset-left)); right: max(var(--pad), env(safe-area-inset-right)); bottom: var(--dock-gap);
   display: flex; align-items: center; justify-content: space-between; gap: 12px; height: var(--dock); padding: 5px 5px 5px 18px;
-  border: 1px dashed var(--line-hi); border-radius: 999px; background: rgba(11, 11, 12, .92);
+  border: 1px dashed var(--line-hi); border-radius: 0; background: rgba(11, 11, 12, .92);   /* прямые углы, как у primal-instinct; кнопка START внутри — по-прежнему капсула */
 }
 html:not(.js) .dock { position: static; margin: 24px var(--pad); }
 .dock__tg { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 12px 0; transition: color .2s; }
 .dock__tg:hover { color: var(--text); }
 /* START: белая; при открытии плавно темнеет до серого, надпись START сменяется на MENU (обе в одной ячейке, перетекают) */
-.start {
-  display: grid; place-items: center; height: 100%; min-width: 150px; padding: 0 24px; border: 0; border-radius: 999px;
+.start {   /* капсула меньше панели (30 px), надпись прежнего размера; зона нажатия — на всю высоту панели (::after) */
+  position: relative; display: grid; place-items: center; height: 30px; min-width: 112px; padding: 0 18px; border: 0; border-radius: 999px;
   background: #f5f4f0; color: #121213; cursor: pointer;
   font: 500 15px/1 var(--wide); letter-spacing: .08em;   /* тоньше (было 900 17px) */
   transition: background-color .5s var(--ease), color .5s var(--ease);
 }
+.start::after { content: ""; position: absolute; inset: -9px -5px; }   /* палец не промахнётся мимо маленькой кнопки */
 .start__open, .start__close { grid-area: 1 / 1; transition: opacity .35s var(--ease), transform .45s var(--ease); }
 .start__close { opacity: 0; transform: translateY(6px); }
 .start[aria-expanded="true"] { background: #2b2b2e; color: var(--text); }
@@ -206,8 +209,15 @@ html:not(.js) .view { padding-top: 48px; border-top: 1px dashed var(--line); }
   font: 400 clamp(9px, calc(var(--text-max, 46vw) / var(--n) * 1.38), 14px)/1.15 var(--font); letter-spacing: .04em; text-transform: uppercase;
   color: var(--text); text-decoration: none; white-space: nowrap; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;
 }
-.arc__name, .arc__kind { overflow: hidden; text-overflow: ellipsis; }
-.arc__list a i { flex: none; width: 3px; height: 3px; background: currentColor; }
+.arc__name { overflow: hidden; text-overflow: ellipsis; }
+/* заголовок группы на дуге (Услуги, Цены, Работы, Студия): мелко, серым, вразрядку, с чертой — не пункт, нажать нельзя */
+.arc__list .arc__head { pointer-events: none !important; }
+.arc__head span {
+  display: flex; align-items: center; gap: 10px; min-height: 28px; white-space: nowrap;
+  font: 600 10px/1 var(--font); letter-spacing: .24em; text-transform: uppercase; color: var(--muted);
+}
+.arc__head span::before { content: ""; width: 18px; height: 1px; background: currentColor; }
+@media (min-width: 768px) { .arc__head span { font-size: 11px; } }
 .arc__list a.is-active { font-weight: 600; }
 .arc__list a:focus-visible { outline-offset: 4px; }
 @media (min-width: 768px) { .arc__list a { font-size: clamp(11px, calc(var(--text-max) / var(--n) * 1.38), 16px); } }
@@ -342,3 +352,59 @@ html:not(.js) .back { display: none; }
 .mark span { display: inline-block; }
 .motion .mark span, .motion .mark i { transform: translateY(110%); }
 .motion .mark.is-ready span, .motion .mark.is-ready i { transform: none; transition: transform .9s var(--ease) calc(var(--i) * 70ms + 150ms); }
+
+/* ---------- зерно поверх всего сайта (по образцу bymonolog.com) ----------
+   Плитка шума (tools/make_grain.py) на слое вдвое больше экрана; слой дёргается 6 шагами за 0,5 с — зерно «живое», как плёнка.
+   Выше всего, даже заставки; нажатия не ловит. Сила — opacity. Без анимаций (?motion=off) зерно неподвижное */
+.grain {
+  position: fixed; top: -50%; left: -50%; width: 200%; height: 200%; z-index: 2147483647; pointer-events: none;
+  background: url("../img/grain.png") 0 0 / 256px; opacity: .07;
+}
+.motion .grain { will-change: transform; animation: grain .5s steps(6, end) infinite; }
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  17% { transform: translate(-5%, -10%); }
+  33% { transform: translate(3%, -15%); }
+  50% { transform: translate(12%, 9%); }
+  67% { transform: translate(9%, 4%); }
+  83% { transform: translate(-1%, 7%); }
+}
+
+/* ---------- заставка при входе (шторка — по образцу wearedirect.co) ----------
+   По центру GRANIT AGENCY «собирается из пикселей» (canvas поверх текста, app.js — pixelIntro): крупные пиксели
+   вспыхивают вразброс, потом за 4 шага мельчают до чёткого текста. Тайминги от запуска (менять вместе с app.js):
+   0–0,25 с проявление; 0,1–0,9 с крупные пиксели; 1,06 / 1,22 / 1,38 / 1,54 с — мельче; 1,7 с — чёткий текст;
+   2,2 с — гаснет за 0,4 с; 2,4 с — шторка за 1 с уезжает вниз (разгон и торможение), край растушёван на высоту экрана;
+   2,85 с — страница оживает (.is-done); 3,45 с — слой убран */
+.intro { display: none; }
+/* пока идёт заставка, нажатия не проходят на невидимую страницу; .is-done (app.js, когда шторка уезжает) — пропускает.
+   Предохранитель: если app.js упал до запуска, слой всё равно исчезает через 4,6 с (запуск ≤ 0,7 с + 3,45 с заставки + запас) */
+.js.motion .intro { display: block; position: fixed; inset: 0; z-index: 100; overflow: hidden; animation: intro-fuse 0s 4.6s forwards; }
+.intro.is-done { pointer-events: none; }
+@keyframes intro-fuse { to { visibility: hidden; pointer-events: none; } }
+.intro__panel {   /* в процентах от слоя: ровно 2 высоты видимой области на любом телефоне, без щели у панели браузера */
+  position: absolute; left: 0; right: 0; top: -100%; height: 200%; will-change: transform;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, .25) 20%, rgba(0, 0, 0, .6) 34%, rgba(0, 0, 0, .9) 45%, #000 50%);
+}
+.intro__logo {
+  /* по центру экрана: 75% панели — середина видимой области */
+  position: absolute; left: 0; right: 0; top: 75%; transform: translateY(-50%);
+  display: flex; justify-content: center; align-items: baseline; gap: .6em; padding: 0 var(--pad); white-space: nowrap;
+  /* одной строкой на всех ширинах (выбор владельца): телефон 6,4vw (320 px → надпись ~240 px), дальше держится 38 px,
+     пока 3vw его не догонит (~1270 px), на больших экранах до 50 px — без скачков размера между телефоном и ПК */
+  font: 300 clamp(20px, max(3vw, min(6.4vw, 38px)), 50px)/1 var(--wide); letter-spacing: .04em; color: var(--text); opacity: 0;
+}
+.intro__logo > b { font-weight: 800; }   /* GRANIT жирный, AGENCY тонкий (выбор владельца) */
+.intro__logo > span { font-weight: 300; letter-spacing: .14em; margin-right: -.14em; }   /* минус разрядка после последней буквы — ровно по центру */
+/* пиксели рисует canvas точно поверх букв; сам текст при этом прозрачный, но держит место (по нему canvas и меряет буквы).
+   Нет canvas (ошибка, шрифт не успел) — .is-px не ставится, виден обычный текст */
+.intro__px { position: absolute; pointer-events: none; }
+.intro__logo.is-px > b, .intro__logo.is-px > span { color: transparent; }
+.intro.is-run .intro__logo { animation: intro-logo 2.6s both; }
+.intro.is-run .intro__panel { animation: intro-wipe 1s cubic-bezier(.455, .03, .515, .955) 2.4s both; }   /* power2.inOut */
+@keyframes intro-logo {
+  0% { opacity: 0; animation-timing-function: cubic-bezier(.25, .46, .45, .94); }            /* проявление 0,25 с (power2.out) */
+  9.6%, 84.6% { opacity: 1; animation-timing-function: cubic-bezier(.55, .085, .68, .53); }  /* 2,2 с: гаснет 0,4 с (power2.in) */
+  100% { opacity: 0; }
+}
+@keyframes intro-wipe { to { transform: translateY(100%); } }   /* 100% высоты панели = 2 экрана */
