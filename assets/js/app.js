@@ -850,13 +850,22 @@
     paintHide();   // сразу: под заставкой текст уже скрыт, без вспышки полного текста
 
     var n = 0, k = -1, t = 0, last = 0, raf = 0, running = false, started = false, phase = 'wait', phaseAt = 0;
+    function rectOf(ch) {
+      var r = new Range();
+      r.setStart(ch.node, ch.i); r.setEnd(ch.node, ch.i + 1);
+      var rects = r.getClientRects();
+      return rects[rects.length - 1];
+    }
     function placeCaret() {   // после последней напечатанной буквы (пробелы пропускаем), до первой — перед текстом
       var j = n - 1;
       while (j >= 0 && chars[j].space) j--;
-      var ch = chars[Math.max(j, 0)], r = new Range();
-      r.setStart(ch.node, ch.i); r.setEnd(ch.node, ch.i + 1);
-      var rects = r.getClientRects(), rc = rects[rects.length - 1];
-      if (!rc) { caret.classList.add('is-off'); return; }   // строка скрыта (низкий экран) — курсора нет
+      var ch = chars[Math.max(j, 0)], rc = rectOf(ch);
+      if (!rc && ch.node !== nodes[0]) {   // строка с ценой скрыта (низкий экран) — курсор остаётся в конце заголовка
+        for (j = chars.length - 1; j >= 0 && (chars[j].node !== nodes[0] || chars[j].space); j--);
+        ch = chars[j]; rc = rectOf(ch);
+      }
+      if (started && phase !== 'sel') caret.classList.toggle('is-off', !rc);
+      if (!rc) return;
       var box = copy.getBoundingClientRect(), fs = parseFloat(getComputedStyle(ch.node.parentNode).fontSize);
       caret.style.height = fs + 'px';
       caret.style.transform = 'translate(' + ((j < 0 ? rc.left : rc.right) - box.left + fs * .04).toFixed(1) + 'px,' + (rc.top - box.top + (rc.height - fs) / 2).toFixed(1) + 'px)';
@@ -902,12 +911,18 @@
         setSel(userSelecting() ? 0 : m2);   // человек сам выделил текст — не мешаем
       }
     }
+    function fail() {   // любая ошибка по ходу — анимации нет, текст и маркер цены видны целиком
+      running = false; cancelAnimationFrame(raf); type = null;
+      CSS.highlights.delete('type-hide'); CSS.highlights.delete('type-sel');
+      if (caret.parentNode) caret.parentNode.removeChild(caret);
+      if (offer) offer.classList.remove('is-wait');
+    }
     function frame(now) {
       raf = 0;
       if (!running) return;
       t += Math.min(100, now - (last || now));   // долгий кадр (подвисание) не даёт пачку букв
       last = now;
-      step();
+      try { step(); } catch (e) { fail(); return; }
       raf = requestAnimationFrame(frame);
     }
     function sync() {
@@ -922,15 +937,21 @@
       }
     }
     document.addEventListener('visibilitychange', sync);
-    addEventListener('resize', function () { if (phase !== 'sel') placeCaret(); });
+    var resizeRaf = 0;
+    addEventListener('resize', function () {   // раз за кадр: на телефоне resize идёт при каждом сворачивании адресной строки
+      if (phase === 'sel' || resizeRaf) return;
+      resizeRaf = requestAnimationFrame(function () { resizeRaf = 0; try { placeCaret(); } catch (e) { fail(); } });
+    });
     placeCaret();
     type = {
-      sync: sync,
+      sync: function () { try { sync(); } catch (e) { fail(); } },
       start: function () {   // после заставки и ещё 0,4 с: шторка открывает низ экрана, где текст, последним
-        started = true;
-        caret.classList.remove('is-off');
-        placeCaret();
-        sync();
+        try {
+          started = true;
+          caret.classList.remove('is-off');
+          placeCaret();
+          sync();
+        } catch (e) { fail(); }
       },
     };
   }
@@ -942,7 +963,12 @@
   renderWorks();
   initToggles();
   initArc();
-  try { initType(); } catch (e) { type = null; if (window.CSS && CSS.highlights) CSS.highlights.clear(); }   // сбой — текст просто виден целиком
+  try { initType(); } catch (e) {   // сбой — текст и маркер цены просто видны целиком
+    type = null;
+    if (window.CSS && CSS.highlights) CSS.highlights.clear();
+    $$('.caret').forEach(function (c) { c.parentNode.removeChild(c); });
+    if ($('#offer')) $('#offer').classList.remove('is-wait');
+  }
   initRouter();
   initHaptics();
   initIntro();

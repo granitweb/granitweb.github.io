@@ -113,7 +113,7 @@ button { font: inherit; color: inherit; }
 /* печать и «выделение» заголовка (app.js, initType): ненапечатанное — прозрачное (место держит), выделение — как ::selection */
 ::highlight(type-hide) { color: transparent; }
 ::highlight(type-sel) { background-color: var(--accent); color: var(--on-accent); }
-.stage__offer.is-wait::before { visibility: hidden; }   /* маркер цены — вместе с первой её буквой */
+.js .stage__offer.is-wait::before { visibility: hidden; }   /* маркер цены — вместе с первой её буквой */
 .caret {   /* тонкий курсор как в ролике-примере: 2 px, мигает резко (530 мс есть / 530 нет); печатает — горит */
   position: absolute; left: 0; top: 0; width: 2px; background: var(--accent); pointer-events: none;
   animation: caret 1.06s steps(1, end) infinite;
