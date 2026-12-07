@@ -842,10 +842,20 @@
     var hide = nodes.map(function (node) { var r = new Range(); r.selectNodeContents(node); return r; });
     var sel = new Range();
     sel.setStart(nodes[0], 0); sel.setEnd(nodes[0], 0);
+    // Safari/WebKit (iPhone) после смены подсветки перерисовывает только новые участки — старые оставались как были
+    // (полупрозрачная буква в конце печати, «залипший» белый квадрат на «С» после снятия выделения). Поэтому после каждой
+    // смены цвет текста незаметно меняется на 1 из 255 (#dedcd7 ↔ #dedcd8) — браузер перерисовывает строку целиком
+    var flip = false;
+    function repaint() {
+      flip = !flip;
+      h1.style.color = flip ? '#dedcd8' : '';
+      if (offer) offer.style.color = flip ? '#dedcd8' : '';
+    }
     function paintHide() {
       var hl = new Highlight();
       hide.forEach(function (r) { if (!r.collapsed) hl.add(r); });
       CSS.highlights.set('type-hide', hl);
+      repaint();
     }
     paintHide();   // сразу: под заставкой текст уже скрыт, без вспышки полного текста
 
@@ -884,10 +894,12 @@
     function setSel(m) {   // выделены первые m знаков h1
       if (m === k) return;
       k = m;
-      if (!m) { CSS.highlights.delete('type-sel'); return; }
-      sel.setEnd(nodes[0], m);
-      var hl = new Highlight(sel);
-      CSS.highlights.set('type-sel', hl);
+      if (!m) CSS.highlights.delete('type-sel');
+      else {
+        sel.setEnd(nodes[0], m);
+        CSS.highlights.set('type-sel', new Highlight(sel));
+      }
+      repaint();
     }
     function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }   // разгон и торможение, как рукой мышью
     function userSelecting() { var s = window.getSelection && getSelection(); return !!(s && !s.isCollapsed && copy.contains(s.anchorNode)); }
@@ -914,6 +926,7 @@
     function fail() {   // любая ошибка по ходу — анимации нет, текст и маркер цены видны целиком
       running = false; cancelAnimationFrame(raf); type = null;
       CSS.highlights.delete('type-hide'); CSS.highlights.delete('type-sel');
+      h1.style.color = ''; if (offer) offer.style.color = '';
       if (caret.parentNode) caret.parentNode.removeChild(caret);
       if (offer) offer.classList.remove('is-wait');
     }
