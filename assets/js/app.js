@@ -18,6 +18,7 @@
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
   function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function clamp(a, x, b) { return Math.max(a, Math.min(b, x)); }
   // предлоги и союзы не остаются в конце строки
   function glue(s) { return String(s || '').replace(/(^|\s)(в|и|с|к|о|у|а|на|по|под|от|до|для|без|из|за|не)\s/gi, '$1$2' + NB); }
   function setText(el, text) {
@@ -55,6 +56,10 @@
     (pricing.list || []).forEach(function (g) { (g.items || []).forEach(function (it) { if (!found && it.name === name) found = it; }); });
     return found;
   }
+  // одна формула на сайт — раздел, меню и блок о пункте в меню показывают одно и то же
+  function servicePrice(s) { var it = s.priceFrom && findItem(s.priceFrom); return it ? priceText(it.price) : s.price || 'Стоимость обсуждается'; }
+  function dealText(p) { var full = Number(p.price) || 0; return discount && full ? '−' + discount + '%' + (until ? ' до ' + until : '') + ' · без скидки ' + priceText(full) : ''; }
+  function listPrice(it) { return priceText(it.price) + (it.unit && Number(it.price) > 0 ? ' / ' + it.unit.replace(/^в\s+/, '') : ''); }
 
   /* ---------- первый экран: цена «от» и строка скидки — той же формулой, что в пакетах ---------- */
   function renderOffer() {
@@ -112,8 +117,7 @@
         $('.service__inc', el).appendChild(li);
       });
       if (!(s.includes || []).length) $('.service__inc', el).hidden = true;
-      var item = s.priceFrom && findItem(s.priceFrom);   // цена «от» берётся из прайса — одно число в одном месте
-      setText($('.service__price', el), item ? priceText(item.price) : s.price || 'Стоимость обсуждается');
+      setText($('.service__price', el), servicePrice(s));   // цена «от» берётся из прайса — одно число в одном месте
       $('.service__toggle .sr', el).textContent = 'Подробнее' + (s.title ? ': ' + s.title : '');
       list.appendChild(el);
     });
@@ -135,7 +139,7 @@
       if (full) $('.plan__price b', el).textContent = money(planPrice(p));
       else $('.plan__price', el).textContent = 'Цена по запросу';
       // скидка — спокойной строкой, без зачёркнутой цены
-      setText($('.plan__deal', el), discount && full ? '−' + discount + '%' + (until ? ' до ' + until : '') + ' · без скидки ' + priceText(full) : '');
+      setText($('.plan__deal', el), dealText(p));
       setText($('.plan__days', el), p.days);
       (p.features || []).forEach(function (f) {
         var li = document.createElement('li');
@@ -173,7 +177,7 @@
         }
         var cost = document.createElement('span');
         cost.className = 'pl__price';
-        cost.textContent = priceText(it.price) + (it.unit && Number(it.price) > 0 ? ' / ' + it.unit.replace(/^в\s+/, '') : '');
+        cost.textContent = listPrice(it);
         li.appendChild(name);
         li.appendChild(cost);
         $('.group__list', el).appendChild(li);
@@ -212,6 +216,12 @@
       setText($('.work__type', el), w.type);
       setText($('.work__title', el), w.title);
       setText($('.work__text', el), w.text);
+      (w.details || []).forEach(function (t) {   // что сделано — списком
+        var li = document.createElement('li');
+        li.textContent = t;
+        $('.work__list', el).appendChild(li);
+      });
+      if (!(w.details || []).length) $('.work__list', el).hidden = true;
       (w.tags || []).forEach(function (t) {
         var li = document.createElement('li');
         li.textContent = t;
@@ -274,6 +284,58 @@
       start.click();
     });
   }
+  /* ---------- щелчок колеса меню (Web Audio, без файлов) ----------
+     На каждый шаг дуги — короткий тихий щелчок (tickSound из setActive), не чаще раза в 35 мс, тон слегка гуляет — механика, а не одна запись.
+     Звук браузер разрешает только после жеста: AudioContext создаём/будим на первом клике, касании или клавише (START — уже жест).
+     Колесо мыши жестом не считается — если меню открыли сразу по ссылке #menu, щелчки появятся после первого клика.
+     Без анимаций (?motion=off) — тишина; на iPhone беззвучный режим глушит Web Audio сам.
+     Звук — «металл» (выбор владельца из трёх: сейф, металл, дерево): сухой щелчок с коротким звоном */
+  var audio = null, noise = null, lastSnd = 0;
+  function unlockAudio() {
+    if (!motion) return;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      if (!audio) {
+        audio = new AC();
+        noise = audio.createBuffer(1, audio.sampleRate * .06 | 0, audio.sampleRate);   // 60 мс белого шума — на все щелчки
+        var d = noise.getChannelData(0);
+        for (var k = 0; k < d.length; k++) d[k] = Math.random() * 2 - 1;
+      }
+      if (audio.state !== 'running') audio.resume();   // iOS усыпляет контекст после звонка/фона — будим на следующем жесте
+    } catch (e) { audio = null; }
+  }
+  function burst(t, dest, type, freq, q, vol, len) {   // шум через фильтр с быстрым спадом — «тело» щелчка
+    var src = audio.createBufferSource(), f = audio.createBiquadFilter(), g = audio.createGain();
+    src.buffer = noise; f.type = type; f.frequency.value = freq; f.Q.value = q;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+    src.connect(f); f.connect(g); g.connect(dest);
+    src.start(t); src.stop(t + len + .01);
+  }
+  function tone(t, dest, type, f0, f1, vol, len) {   // затухающий тон — звон металла или стук дерева
+    var o = audio.createOscillator(), g = audio.createGain();
+    o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+    o.connect(g); g.connect(dest);
+    o.start(t); o.stop(t + len + .01);
+  }
+  function tickSound() {
+    if (!audio || audio.state !== 'running' || document.hidden) return;
+    var now = performance.now();
+    if (now - lastSnd < 35) return;
+    lastSnd = now;
+    var t = audio.currentTime + .005, r = 1 + (Math.random() - .5) * .08;   // r — разброс тона ±4 %
+    var out = audio.createGain();
+    out.gain.value = .5;   // общая громкость — тихо
+    out.connect(audio.destination);
+    burst(t, out, 'highpass', 5000 * r, .7, .35, .012);           // сухой щелчок
+    tone(t, out, 'sine', 3400 * r, 3300 * r, .12, .09);           // короткий звон
+    tone(t, out, 'sine', 5100 * r, 5000 * r, .05, .06);           // призвук
+  }
+  function initSound() {
+    if (!motion) return;
+    ['click', 'touchend', 'pointerup', 'keydown'].forEach(function (ev) { addEventListener(ev, unlockAudio, { capture: true, passive: true }); });
+  }
   function plural(n, a, b, c) { var m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; }
 
   function arcItems() {
@@ -302,6 +364,204 @@
       rows.push(it);
     });
     return rows;
+  }
+
+  /* ---------- меню-дуга, ПК: блок о пункте слева от монеты ----------
+     Кратко о том, что под активной строкой: услуга, пакет, прайс, работа, процесс, связь. Строки выровнены вправо и
+     обрываются на окружности вокруг монеты — невидимый float с shape-outside: circle() — блок огибает монету, зеркально
+     строкам дуги справа (поэтому в тексте нет flex/grid/overflow — они ломают обтекание). Показ решает measure() дуги по
+     свободному месту. Пока дугу крутят — гаснет; через 160 мс после остановки приходит новый, с поворотом вокруг центра
+     монеты. Это дубль разделов: aria-hidden, кнопки без фокуса (с клавиатуры — Enter на активной строке). Разметку
+     tpl-* не клонируем: там раскрывашки, которые ловит initToggles. Тайминги и типографика — от дизайнера. */
+  function makeInfo(box, items) {
+    var wrapEl = document.createElement('div');
+    wrapEl.className = 'arc-i';
+    wrapEl.id = 'arc-info';
+    wrapEl.setAttribute('aria-hidden', 'true');
+    wrapEl.hidden = true;
+    wrapEl.innerHTML = '<div class="arc-i__shape"></div><div class="arc-i__lead"></div><div class="arc-i__body"></div>';
+    box.appendChild(wrapEl);
+    var shape = wrapEl.firstChild, lead = shape.nextSibling, body = lead.nextSibling;
+    var geo = null, want = -1, shown = -1, timer = 0, compact = false;
+
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = glue(text); return e; }
+    function add(parent, child) { if (child) parent.appendChild(child); return child; }
+    function go(label, href) { var a = el('a', 'arc-i__more', label + ' →'); a.href = href; a.tabIndex = -1; return a; }   // в раздел — через handleClick дуги
+    function out(label, url, cls) {   // наружу (Telegram) — общий перехватчик ссылок такие не трогает
+      if (!isWeb(url)) return null;
+      var a = el('a', cls || 'arc-i__cta', label);
+      a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.tabIndex = -1;
+      return a;
+    }
+    function list(parent, rows, cls) {
+      if (!rows.length) return null;
+      var ul = el('ul', 'arc-i__list' + (cls ? ' ' + cls : ''));
+      rows.forEach(function (r) { add(ul, typeof r === 'string' ? el('li', '', r) : r); });
+      return add(parent, ul);
+    }
+    function price(parent, text) {   // «от» мелко, число крупно
+      var p = el('p', 'arc-i__price'), m = /^от\s(.+)$/.exec(text);
+      if (m) { p.appendChild(el('small', '', 'от ')); p.appendChild(document.createTextNode(m[1])); } else p.textContent = text;
+      return add(parent, p);
+    }
+    function positions(n) { return n + ' ' + plural(n, 'позиция', 'позиции', 'позиций'); }
+
+    function build(it) {
+      var b = el('div', 'arc-i__in'), v = it.view, acts = el('p', 'arc-i__acts');
+      if (v === 'services') {
+        var all = data.services || [], s = all[it.key];
+        add(b, el('p', 'arc-i__label', 'Услуги · ' + pad(it.key + 1) + ' / ' + pad(all.length)));
+        add(b, el('h3', 'arc-i__title', s.title));
+        if (!compact) add(b, el('p', 'arc-i__text', s.text));
+        list(b, s.includes || []);
+        price(b, servicePrice(s));
+        add(acts, go('Подробнее', '#services'));
+        add(acts, out('Обсудить', s.link || contacts.telegram));
+      } else if (v === 'pricing' && it.key === 'list') {
+        var groups = (pricing.list || []).filter(function (gr) { return (gr.items || []).length; }), n = 0;
+        groups.forEach(function (gr) { n += gr.items.length; });
+        add(b, el('p', 'arc-i__label', 'Цены · Прайс'));
+        var cnt = add(b, el('p', 'arc-i__count'));
+        cnt.appendChild(el('b', '', String(n)));
+        cnt.appendChild(document.createTextNode(' ' + plural(n, 'позиция', 'позиции', 'позиций')));
+        if (!compact) add(b, el('p', 'arc-i__text', 'Отдельные работы, если не нужен пакет'));
+        list(b, groups.map(function (gr) {   // по группе — число позиций и самая низкая цена
+          var min = Math.min.apply(null, gr.items.map(function (x) { return Number(x.price) > 0 ? Number(x.price) : Infinity; }));
+          return gr.group + ' — ' + positions(gr.items.length) + (isFinite(min) ? ' · ' + priceText(min) : '');
+        }));
+        add(acts, go('Открыть прайс', '#pricing'));
+      } else if (v === 'pricing') {
+        var p = (pricing.plans || [])[+String(it.key).slice(4)], f = p.features || [], lim = compact ? 3 : 4;
+        add(b, el('p', 'arc-i__label', 'Цены · Пакет'));
+        var t = add(b, el('h3', 'arc-i__title arc-i__title--wide'));
+        if (p.popular) t.appendChild(el('span', 'arc-i__badge', 'Рекомендуем'));
+        t.appendChild(document.createTextNode(p.name || ''));
+        add(b, el('p', 'arc-i__text', p.for));
+        price(b, Number(p.price) > 0 ? priceText(planPrice(p)) : 'Цена по запросу');
+        if (!compact) add(b, el('p', 'arc-i__note', dealText(p)));
+        if (p.days) add(b, el('p', 'arc-i__note', 'Срок: ' + p.days));
+        list(b, f.slice(0, lim));
+        if (f.length > lim) add(b, el('p', 'arc-i__note', '+ ещё ' + (f.length - lim) + ' в разделе'));
+        add(acts, go('Подробнее', '#pricing'));
+        add(acts, out(p.button || 'Обсудить', p.link || contacts.telegram));
+      } else if (v === 'work') {
+        var w = (data.portfolio || [])[it.key];
+        add(b, el('p', 'arc-i__label', 'Работы · ' + (w.type || 'Работа')));
+        if (!compact && w.image) {   // картинка: правый край вырезан по окружности монеты (fitImg)
+          var fig = add(b, el('div', 'arc-i__img')), img = document.createElement('img');
+          img.src = w.image; img.alt = ''; img.decoding = 'async';
+          fig.appendChild(img);
+        }
+        add(b, el('h3', 'arc-i__title', w.title));
+        if (!compact) add(b, el('p', 'arc-i__text', w.text));
+        if ((w.tags || []).length) {
+          var tags = add(b, el('p', 'arc-i__tags'));
+          w.tags.forEach(function (x) { tags.appendChild(el('span', '', x)); tags.appendChild(document.createTextNode(' ')); });
+        }
+        add(acts, go('Смотреть работу', '#work'));
+      } else if (v === 'process') {
+        add(b, el('p', 'arc-i__label', 'Студия · Процесс'));
+        add(b, el('h3', 'arc-i__title', 'Как работаем'));
+        list(b, $$('#process .step').map(function (st) {
+          var li = el('li');
+          li.appendChild(el('b', '', $('.step__n', st).textContent));
+          li.appendChild(document.createTextNode($('h3', st).textContent));
+          return li;
+        }), 'arc-i__steps');
+        add(acts, go('Подробнее о процессе', '#process'));
+      } else if (v === 'contact') {
+        var tg = (/t\.me\/([^/?#]+)/.exec(contacts.telegram || '') || [])[1], ch = (/t\.me\/([^/?#]+)/.exec(contacts.channel || '') || [])[1];
+        var leadP = $('#contact .view__lead');
+        add(b, el('p', 'arc-i__label', 'Студия · Связь'));
+        add(b, el('h3', 'arc-i__title', 'Написать'));
+        if (!compact && leadP) add(b, el('p', 'arc-i__text', leadP.textContent));
+        if (tg) add(b, el('p', 'arc-i__handle', '@' + tg));
+        add(acts, out('Канал' + (ch ? ' @' + ch : '') + ' →', contacts.channel, 'arc-i__more'));
+        add(acts, out('Написать в Telegram', contacts.telegram));
+      } else return null;
+      if (acts.firstChild) b.appendChild(acts);
+      return b;
+    }
+
+    // по вертикали — центр на оси монеты (cy); два прохода: переносы строк у дуги зависят от сдвига
+    function center() {
+      lead.style.height = '0px';
+      for (var k = 0; k < 2; k++) lead.style.height = Math.max(0, (geo.hc - body.offsetHeight) / 2) + 'px';
+    }
+    // картинка работы: правый край — по окружности у дальнего от оси угла, середина вырезана маской (вогнутая)
+    function fitImg(s) {
+      var fig = $('.arc-i__img', body);
+      if (!fig) return;
+      var cyRel = geo.hc / 2, top = fig.offsetTop, max = 400 * s, iw = max, right = geo.w;
+      for (var k = 0; k < 2; k++) {
+        var dy = Math.max(Math.abs(top - cyRel), Math.abs(top + iw / 1.5 - cyRel));
+        right = geo.w - Math.sqrt(Math.max(0, geo.rp * geo.rp - dy * dy));
+        iw = Math.min(max, right - 8);
+      }
+      // мало места (ноутбук) — монета «съела» бы середину картинки: тогда без картинки, чем с дырой
+      var near = Math.max(0, Math.min(Math.abs(top - cyRel), Math.abs(top + iw / 1.5 - cyRel)));
+      if (top <= cyRel && top + iw / 1.5 >= cyRel) near = 0;
+      var worst = geo.w - Math.sqrt(Math.max(0, geo.rp * geo.rp - near * near)) - (right - iw);
+      if (iw < 140 || worst < iw * .55) { fig.parentNode.removeChild(fig); return; }
+      fig.style.width = Math.max(0, iw) + 'px';
+      fig.style.marginRight = (geo.w - right) + 'px';
+      fig.style.setProperty('--mx', (geo.w - (right - iw)) + 'px');
+      fig.style.setProperty('--my', (cyRel - top) + 'px');
+    }
+    // масштаб (--s): начинаем с подходящего по ширине и уменьшаем, пока содержимое не влезет по высоте;
+    // не влезает и мелким — убираем описания (compact) и пробуем снова
+    function place(s) {
+      wrapEl.style.setProperty('--s', s.toFixed(3));
+      fitImg(s); center(); fitImg(s); center();
+      return body.offsetHeight <= geo.hc;
+    }
+    function render(i, dir) {
+      shown = i;
+      for (var pass = 0; pass < 2; pass++) {
+        compact = pass > 0;
+        var node = build(items[i]);
+        body.innerHTML = '';
+        if (!node) { wrapEl.hidden = true; return; }
+        body.appendChild(node);
+        wrapEl.hidden = false;
+        var s = geo.s, fits = place(s);
+        while (!fits && s > .82) { s -= .06; fits = place(s); }
+        if (fits || pass) break;
+      }
+      if (motion && dir) { wrapEl.style.setProperty('--dir', dir); wrapEl.classList.add('is-pre'); void wrapEl.offsetWidth; }   // приходит с другой стороны дуги
+      wrapEl.classList.remove('is-pre', 'is-out');
+    }
+    return {
+      // свободное место (из measure дуги) или null — блока нет
+      layout: function (g2) {
+        geo = g2;
+        clearTimeout(timer);
+        box.classList.toggle('has-info', !!g2);
+        if (!g2) { wrapEl.hidden = true; shown = -1; return; }
+        var rp = g2.dr + g2.G, left = Math.max(g2.L, g2.ax - rp - 900);   // всё место слева от монеты (до 900 px строки)
+        geo.rp = rp;
+        geo.hc = Math.min(g2.H - 40 - 64, 1.8 * rp);   // снизу 64 px — «Telegram / Канал» в левом нижнем углу
+        geo.w = g2.ax - left;                          // правый край блока — центр монеты (там центр окружности)
+        geo.s = clamp(1, (geo.w - rp) / 330, 2.1);     // самая короткая строка (у оси монеты) против базовых 330 px
+        wrapEl.style.left = left + 'px';
+        wrapEl.style.top = (g2.cy - geo.hc / 2) + 'px';
+        wrapEl.style.width = geo.w + 'px';
+        wrapEl.style.height = geo.hc + 'px';
+        wrapEl.style.setProperty('--rp', rp + 'px');
+        shape.style.width = rp + 'px';
+        shape.style.height = geo.hc + 'px';
+        if (want >= 0) render(want, 0);   // размеры изменились — пересобрать сразу, без анимации
+      },
+      show: function (i, dir) {
+        want = i;
+        if (!geo) return;
+        clearTimeout(timer);
+        if (!dir || shown < 0) { render(i, 0); return; }
+        if (motion) { wrapEl.style.setProperty('--dir', dir); wrapEl.classList.add('is-out'); }
+        timer = setTimeout(function () { render(want, dir); }, 160);   // крутят быстро — новый блок только после остановки
+      },
+      target: function () { return shown >= 0 ? itemTarget(items[shown]) : null; },
+    };
   }
 
   function initArc() {
@@ -344,6 +604,8 @@
     box.hidden = false;
     root.classList.add('has-arc');
 
+    var info = null;   // ПК: блок о пункте слева от монеты; сбой в нём не должен ломать дугу
+    try { info = makeInfo(box, items); } catch (e) { info = null; }
     var pos = snap(0, 1), target = pos, raf = 0, dragRaf = 0, active = -1, silent = false, drag = null, dragged = false, wheelAcc = 0, wheelIdle = 0, wheelLast = 0;   // первая строка — заголовок, начинаем с первого пункта
     var g = { W: 0, H: 0, R: 0, ax: 0, cy: 0, row: 40 };
 
@@ -354,6 +616,14 @@
       var textMax = Math.min(W * .46, 320);
       var R = Math.min(W * .86, H * .46);
       var activeX = W - padR - textMax;                       // активная строка начинается здесь
+      // ПК: слева от монеты — блок о пункте (makeInfo). Решаем по свободному месту, а не по ширине экрана; ради блока
+      // монету можно уменьшить не больше чем на 10 %, иначе блока нет (1280×1024, планшет — места мало)
+      var ig = null;
+      if (info && W >= 1200 && H >= 500) {
+        var iL = clamp(32, W * .03, 64), iG = clamp(24, W * .018, 40);
+        var R2 = (activeX - iL - 300 - iG) / 2.06;   // левый край монеты = activeX − 2,06·R; строке блока нужно ≥ 300 px
+        if (R2 >= R * .9) { R = Math.min(R, R2); ig = { L: iL, G: iG }; }
+      }
       // на низком экране (маленький телефон, альбомная ориентация) у краёв дуги строки слиплись бы — показываем меньшую часть дуги
       var max = H < 420 ? 34 : H < 560 ? 46 : 60;
       STEP = Math.min(BASE, max - 8) * Math.PI / 180;   // соседи активной строки всегда в видимой части
@@ -363,6 +633,7 @@
       disk.style.width = disk.style.height = dr * 2 + 'px';
       disk.style.left = (g.ax - dr) + 'px';
       disk.style.top = (g.cy - dr) + 'px';
+      if (info) info.layout(ig && { W: W, H: H, ax: g.ax, cy: g.cy, dr: dr, L: ig.L, G: ig.G });
       paint();
     }
     function wrap(i) { return ((i % N) + N) % N; }
@@ -386,11 +657,13 @@
     }
     function setActive(i) {
       var hadFocus = active >= 0 && document.activeElement === links[active];
-      if (active >= 0) vibrateStep();   // смена пункта — «тик» на Android (первая установка при открытии меню — без него)
+      if (active >= 0) { vibrateStep(); tickSound(); }   // смена пункта — «тик» на Android и щелчок (первая установка при открытии меню — без них)
       if (active >= 0) { links[active].classList.remove('is-active'); links[active].removeAttribute('aria-current'); }
+      var dir = active < 0 ? 0 : wrap(i - active) < N / 2 ? 1 : -1;   // куда повернули: блок о пункте уходит/приходит по дуге так же
       active = i;
       links[i].classList.add('is-active');
       links[i].setAttribute('aria-current', 'location');
+      if (info) info.show(i, dir);
       // крутили колесом или пальцем, а фокус был на прежней активной строке — переносим его, чтобы стрелки продолжали работать
       if (hadFocus) { silent = true; links[i].focus({ preventScroll: true }); silent = false; }
     }
@@ -490,6 +763,7 @@
       // общий перехватчик ссылок спрашивает: это клик по дуге? true — уже обработали (поворот), дальше не идти
       handleClick: function (a, e) {
         if (dragged && e.detail !== 0) { dragged = false; return true; }   // это был драг, а не тап
+        if (a.closest('#arc-info')) { pending = info ? info.target() : null; return false; }   // «Подробнее» в блоке о пункте — в раздел на этот пункт
         if (!a.closest('#arc-list')) return false;
         var i = +a.dataset.i;
         if (i !== active && e.detail !== 0) { iosTick(); rotateTo(i); return true; }   // мышь/палец по неактивной — повернуть (на iOS ≤ 26.4 с тиком)
@@ -601,7 +875,8 @@
   function back() {
     if (busy) return;
     lock();
-    if (stack[stack.length - 2] === 'menu') history.back();
+    var prev = stack[stack.length - 2];
+    if (prev === 'menu' || prev === '') history.back();   // пришли из меню — в меню; с главной (плашка вверху) — на главную
     else { replacing = true; location.replace('#menu'); }
   }
   function onHash() {
@@ -766,7 +1041,12 @@
   function initHero() {
     var giant = $('.mark');
     var done = false;
-    function go() { if (done) return; done = true; giant.classList.add('is-ready'); }
+    function go() {
+      if (done) return;
+      done = true;
+      giant.classList.add('is-ready');
+      $('.top').classList.add('is-ready');   // плашка с быстрыми ссылками (.top.is-ready + .quick) проявляется вместе с буквами
+    }
     afterIntro(function () {
       if (document.fonts && document.fonts.load) document.fonts.load('900 1em Unbounded').then(go, go);
       else go();
@@ -984,6 +1264,7 @@
   }
   initRouter();
   initHaptics();
+  initSound();
   initIntro();
   initHero();
   // монета — после заставки и первого кадра: слияние карт 2048² занимает главный поток, заставка и логотип пусть идут без рывков

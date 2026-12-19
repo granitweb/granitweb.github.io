@@ -32,11 +32,12 @@
        motion — анимации; включены у всех, и при системном «уменьшить движение» (решение владельца). ?motion=off / ?motion=on -->
   <script>
     (function () {
-      var d = document.documentElement, off = false;
+      var d = document.documentElement, off = /[?&]motion=off/.test(location.search);
       try {
-        if (/[?&]motion=off/.test(location.search)) localStorage.setItem('granit:motion', 'off');
+        // сайт в iframe (страницы lab/ для снимков) — ?motion=off только на этот раз, не запоминаем: иначе анимации пропадут и на обычной вкладке
+        if (off && self === top) localStorage.setItem('granit:motion', 'off');
         if (/[?&]motion=on/.test(location.search)) localStorage.removeItem('granit:motion');
-        off = localStorage.getItem('granit:motion') === 'off';
+        off = off || localStorage.getItem('granit:motion') === 'off';
       } catch (e) {}
       if (!off) d.classList.add('motion');
       d.classList.add('js');
@@ -48,13 +49,13 @@
       }, 3000);
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/main.css?v=57">
-  <script src="data/content.js?v=7" defer></script>
+  <link rel="stylesheet" href="assets/css/main.css?v=71">
+  <script src="data/content.js?v=9" defer></script>
   <script src="assets/js/coin.js?v=8" defer></script>
-  <script src="assets/js/app.js?v=43" defer></script>
+  <script src="assets/js/app.js?v=50" defer></script>
 </head>
 <body>
-<noscript><p class="noscript">Включите JavaScript, чтобы увидеть услуги, цены и работы. Связаться: <a href="https://t.me/granitwebbot">Telegram</a>.</p></noscript>
+<noscript><p class="noscript">Включите JavaScript, чтобы увидеть услуги, цены и работы. Связаться: <a href="https://t.me/AlexeyGranitStudio">Telegram</a>.</p></noscript>
 
 <!-- заставка при входе (шторка — по образцу wearedirect.co): чёрный экран, по центру GRANIT AGENCY «собирается из пикселей» (canvas),
      потом шторка уезжает вниз растушёванным краем. Только при анимациях (.js.motion); запускает initIntro() в app.js -->
@@ -77,6 +78,14 @@
     </nav>
     <p class="top__deal" id="deal" hidden></p>
   </header>
+  <!-- под верхней строкой — полупрозрачная плашка (как стеклянная навигация на референсе владельца), проявляется вместе с буквами логотипа.
+       «Чат разработчика» — личный Telegram из contacts.telegram (renderContacts подставит), запасной адрес — на случай сбоя скрипта.
+       На узком телефоне (< 360 px) «Работы» вместо «Наши работы» -->
+  <nav class="quick glass" aria-label="Быстрые ссылки">
+    <a class="quick__chat" data-link="telegram" href="https://t.me/AlexeyGranitStudio" target="_blank" rel="noopener" aria-label="Чат разработчика в Telegram (откроется в новой вкладке)">Чат разработчика<span class="quick__arrow" aria-hidden="true">↗</span></a>
+    <a href="#pricing">Цены</a>
+    <a href="#work" aria-label="Наши работы"><span class="quick__more">Наши </span>работы</a>
+  </nav>
 
   <main class="stage" id="stage">
     <!-- 3D-монета с Медузой (assets/js/coin.js, WebGL): пока грузится, без WebGL и на file:// — кадр той же композиции -->
@@ -113,8 +122,12 @@
       <li style="--i:3"><a href="#process"><i aria-hidden="true"></i>Процесс</a></li>
       <li style="--i:4"><a href="#contact"><i aria-hidden="true"></i>Контакты</a></li>
     </ol>
-    <p class="menu__social"><a data-link="telegram" href="#contact" target="_blank" rel="noopener">Telegram</a><span aria-hidden="true">/</span><a data-link="channel" href="#contact" target="_blank" rel="noopener">Канал</a></p>
   </nav>
+  <!-- окно «Партнёрская программа»: видно только в меню; в оформлении плашки с главной (полупрозрачное, с размытием).
+       Ведёт в личный Telegram (contacts.telegram). ПК — слева на уровне нижней панели, телефон — над ней -->
+  <a class="partner glass" data-link="telegram" href="https://t.me/AlexeyGranitStudio" target="_blank" rel="noopener" aria-label="Партнёрская программа: подробнее в личном чате в Telegram (откроется в новой вкладке)">
+    <span>У нас действует <b>Партнёрская программа</b>, подробнее в&nbsp;личном чате!</span><span class="partner__arrow" aria-hidden="true">↗</span>
+  </a>
 
   <section class="view" id="services" aria-labelledby="servicesTitle">
     <div class="view__head"><a class="back" href="#menu" data-back>← Назад</a><p class="view__tag">/ Услуги <span>01/05</span></p></div>
@@ -170,7 +183,7 @@
 
 <!-- ============ ПАНЕЛЬ ВНИЗУ: всегда поверх экрана и слоя; START открывает меню, в открытом виде — «Закрыть» ============ -->
 <div class="dock">
-  <a class="dock__tg" data-link="channel" href="#contact" target="_blank" rel="noopener">Telegram <span aria-hidden="true">↗</span></a>   <!-- в канал (contacts.channel), не в бота -->
+  <a class="dock__tg" data-link="telegram" href="#contact" target="_blank" rel="noopener">Чат&nbsp;с разработчиком&nbsp;<span aria-hidden="true">↗</span></a>   <!-- узкий телефон: в две строки «Чат с / разработчиком ↗»; личный Telegram (contacts.telegram); канал — в меню и «Контактах» -->
 
   <button class="start" id="start" type="button" aria-controls="layer" aria-expanded="false" aria-label="Открыть меню: услуги, цены, работы">
     <span class="start__open" aria-hidden="true">START</span>
@@ -221,6 +234,7 @@
       <p class="work__type"></p>
       <h3 class="work__title"></h3>
       <p class="work__text"></p>
+      <ul class="work__list"></ul>
       <ul class="work__tags"></ul>
       <a class="work__link" target="_blank" rel="noopener"></a>
     </div>
