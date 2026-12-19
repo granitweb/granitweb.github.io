@@ -1131,10 +1131,14 @@
       h1.style.color = flip ? '#dedcd8' : '';
       if (offer) offer.style.color = flip ? '#dedcd8' : '';
     }
+    // Safari на iPhone переносил прозрачную подсветку на чужой текст: в меню у окна «Партнёрская программа» пропадало
+    // «У нас действует » (место есть, букв нет). Поэтому подсветка существует, только пока виден главный экран и что-то
+    // ещё не напечатано: всё напечатано — удаляем, а не оставляем пустой; ушли в меню/раздел — снимаем (sync)
+    var away = false;
     function paintHide() {
       var hl = new Highlight();
       hide.forEach(function (r) { if (!r.collapsed) hl.add(r); });
-      CSS.highlights.set('type-hide', hl);
+      if (hl.size && !away) CSS.highlights.set('type-hide', hl); else CSS.highlights.delete('type-hide');
       repaint();
     }
     paintHide();   // сразу: под заставкой текст уже скрыт, без вспышки полного текста
@@ -1219,6 +1223,7 @@
       raf = requestAnimationFrame(frame);
     }
     function sync() {
+      if ((current !== '') !== away) { away = current !== ''; paintHide(); }   // слой закрывает главный экран — подсветки нет (см. paintHide)
       var go = started && current === '' && !document.hidden;
       if (go === running) return;
       running = go;
