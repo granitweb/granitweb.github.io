@@ -33,6 +33,65 @@
   }
   function fromTemplate(id) { return document.getElementById(id).content.firstElementChild.cloneNode(true); }
 
+  /* ---------- окно «Контакты команды»: кнопка в нижней панели (data-team) ----------
+     Люди — data.team. Открытие: окно на месте панели, меряем его высоту, ставим --team-h и класс is-open — дальше CSS
+     (поднимается и растёт с пружинкой, строки по очереди). Закрытие: крестик, Esc, тап мимо, переход по ссылке */
+  function initTeam() {
+    var btn = $('[data-team]'), box = $('#team'), list = $('#team-list');
+    var people = (data.team || []).filter(function (p) { return p && isWeb(p.link); });
+    if (!btn || !box || !people.length) return;   // некого показать — кнопка ведёт в раздел «Контакты», как без JS
+    people.forEach(function (p, i) {
+      var li = fromTemplate('tpl-team'), a = $('a', li);
+      li.style.setProperty('--k', i + 1);
+      link(a, p.link);
+      setText($('.team__role', li), p.role);
+      setText($('.team__name', li), p.name);
+      a.setAttribute('aria-label', (p.role || '') + (p.name ? ', ' + p.name : '') + ': написать в Telegram (откроется в новой вкладке)');
+      list.appendChild(li);
+    });
+    var open = false, hideTimer = 0;
+    function show(byKey) {
+      if (open) return;
+      open = true;
+      clearTimeout(hideTimer);
+      box.hidden = false;
+      box.style.setProperty('--team-h', 'auto');
+      box.classList.add('is-open');                       // мерим высоту в открытом виде, без анимации
+      var prev = box.style.transition; box.style.transition = 'none';
+      var hgt = box.offsetHeight;   // с рамкой: height считается по border-box
+      box.classList.remove('is-open');
+      void box.offsetHeight;                              // закрытое положение — отправная точка
+      box.style.transition = prev;
+      box.style.setProperty('--team-h', hgt + 'px');
+      requestAnimationFrame(function () { box.classList.add('is-open'); });
+      btn.setAttribute('aria-expanded', 'true');
+      // фокус в окно — только с клавиатуры; после тапа/клика браузер рисовал белое кольцо вокруг крестика
+      if (byKey) setTimeout(function () { var c = $('.team__close', box); if (open && c) c.focus({ preventScroll: true }); }, motion ? 250 : 0);
+    }
+    function hide(back) {
+      if (!open) return;
+      open = false;
+      box.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+      hideTimer = setTimeout(function () { box.hidden = true; }, motion ? 420 : 0);
+      if (back) btn.focus({ preventScroll: true });
+    }
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();   // иначе общий обработчик ссылок «#…» откроет раздел «Контакты»
+      vibrateTap();
+      if (open) hide(e.detail === 0); else show(e.detail === 0);   // detail 0 — нажали Enter/пробел, а не мышью/пальцем
+    });
+    $('.team__close', box).addEventListener('click', function (e) { hide(e.detail === 0); });   // фокус обратно на кнопку — только с клавиатуры
+    list.addEventListener('click', function (e) { if (e.target.closest('a')) setTimeout(hide, 300); });   // ушли в Telegram — окно закрываем
+    document.addEventListener('pointerdown', function (e) {
+      if (open && !box.contains(e.target) && !btn.contains(e.target) && !e.target.closest('.team-hx')) hide();   // .team-hx — переключатель вибрации поверх кнопки (iPhone)
+    });
+    addEventListener('keydown', function (e) {   // раньше Esc меню: сначала закрывается окно
+      if (open && e.key === 'Escape') { e.stopImmediatePropagation(); hide(true); }
+    }, true);
+  }
+
   /* ---------- деньги и скидка ---------- */
   var pricing = data.pricing || {};
   var fmt = new Intl.NumberFormat('ru-RU');
@@ -270,19 +329,28 @@
     label.click();
     document.body.removeChild(label);
   }
+  function vibrateTap() {   // Android: тик на нажатие START и «Контакты команды» (iPhone — переключатели initHaptics)
+    if (touch && navigator.vibrate) navigator.vibrate(10);
+  }
   function initHaptics() {
     if (!touch || navigator.vibrate || !start) return;
-    var sw = document.createElement('input');
-    sw.type = 'checkbox';
-    sw.setAttribute('switch', '');
-    sw.className = 'start-hx';
-    sw.tabIndex = -1;
-    sw.setAttribute('aria-hidden', 'true');
-    start.parentNode.appendChild(sw);
-    sw.addEventListener('click', function () {   // настоящий тап по переключателю: тик дала сама iOS, дальше — как нажатие START
-      setTimeout(function () { sw.checked = false; });
-      start.click();
-    });
+    // невидимый переключатель поверх кнопки: настоящий тап по нему — тик от самой iOS, дальше — как нажатие кнопки
+    function over(cls, fire) {
+      var sw = document.createElement('input');
+      sw.type = 'checkbox';
+      sw.setAttribute('switch', '');
+      sw.className = cls;
+      sw.tabIndex = -1;
+      sw.setAttribute('aria-hidden', 'true');
+      start.parentNode.appendChild(sw);
+      sw.addEventListener('click', function () {
+        setTimeout(function () { sw.checked = false; });
+        fire();
+      });
+    }
+    over('start-hx', function () { start.click(); });
+    var team = $('[data-team]');   // «Контакты команды» — как нажатие пальцем (detail 1), не клавиатурой
+    if (team) over('team-hx', function () { team.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 })); });
   }
   /* ---------- щелчок колеса меню (Web Audio, без файлов) ----------
      На каждый шаг дуги — короткий тихий щелчок (tickSound из setActive), не чаще раза в 35 мс, тон слегка гуляет — механика, а не одна запись.
@@ -896,7 +964,7 @@
     stack.push(current);
     route(current, '');
     addEventListener('hashchange', onHash);
-    start.addEventListener('click', function () { if (current) close(); else go('menu'); });
+    start.addEventListener('click', function () { vibrateTap(); if (current) close(); else go('menu'); });
     document.addEventListener('click', function (e) {
       var a = e.target.closest('a[href^="#"]');
       if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -1268,6 +1336,7 @@
     if ($('#offer')) $('#offer').classList.remove('is-wait');
   }
   initRouter();
+  initTeam();
   initHaptics();
   initSound();
   initIntro();

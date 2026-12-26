@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>GRANIT — сайты, Telegram-боты и автоматизация для бизнеса</title>
-  <meta name="description" content="GRANIT — digital-студия: лендинги, многостраничные сайты, Telegram-боты и автоматизация бизнес-процессов. Под ключ: от структуры и дизайна до запуска.">
+  <title>Ingenium — сайты, Telegram-боты и автоматизация для бизнеса</title>
+  <meta name="description" content="Ingenium — digital-студия: лендинги, многостраничные сайты, Telegram-боты и автоматизация бизнес-процессов. Под ключ: от структуры и дизайна до запуска.">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <!-- иконки: tools/make_icons.py -->
@@ -15,14 +15,14 @@
   <link rel="canonical" href="https://granitweb.github.io/">
   <meta property="og:url" content="https://granitweb.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="GRANIT">
-  <meta property="og:title" content="GRANIT — сайты, Telegram-боты и автоматизация">
+  <meta property="og:site_name" content="Ingenium">
+  <meta property="og:title" content="Ingenium — сайты, Telegram-боты и автоматизация">
   <meta property="og:description" content="Digital-студия: лендинги, многостраничные сайты, Telegram-боты и автоматизация бизнес-процессов.">
   <!-- превью ссылки: главный экран ПК (tools/capture_og.py); адрес — полный, иначе Telegram/VK картинку не берут -->
   <meta property="og:image" content="https://granitweb.github.io/assets/img/og.jpg?v=1">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="GRANIT — сайты, Telegram-боты и автоматизация для бизнеса">
+  <meta property="og:image:alt" content="Ingenium — сайты, Telegram-боты и автоматизация для бизнеса">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -49,28 +49,28 @@
       }, 3000);
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/main.css?v=71">
-  <script src="data/content.js?v=9" defer></script>
+  <link rel="stylesheet" href="assets/css/main.css?v=79">
+  <script src="data/content.js?v=13" defer></script>
   <script src="assets/js/coin.js?v=8" defer></script>
-  <script src="assets/js/app.js?v=51" defer></script>
+  <script src="assets/js/app.js?v=55" defer></script>
 </head>
 <body>
 <noscript><p class="noscript">Включите JavaScript, чтобы увидеть услуги, цены и работы. Связаться: <a href="https://t.me/AlexeyGranitStudio">Telegram</a>.</p></noscript>
 
-<!-- заставка при входе (шторка — по образцу wearedirect.co): чёрный экран, по центру GRANIT AGENCY «собирается из пикселей» (canvas),
+<!-- заставка при входе (шторка — по образцу wearedirect.co): чёрный экран, по центру INGENIUM AGENCY «собирается из пикселей» (canvas),
      потом шторка уезжает вниз растушёванным краем. Только при анимациях (.js.motion); запускает initIntro() в app.js -->
 <!-- лёгкое зерно поверх всего сайта, как плёнка (по образцу bymonolog.com); стиль — .grain в main.css -->
 <div class="grain" aria-hidden="true"></div>
 
 <div class="intro" id="intro" aria-hidden="true">
-  <div class="intro__panel"><p class="intro__logo"><b>GRANIT</b><span>AGENCY</span></p></div>
+  <div class="intro__panel"><p class="intro__logo"><b>INGENIUM</b><span>AGENCY</span></p></div>
 </div>
 
 <!-- ============ ЭКРАН: без прокрутки — верхняя строка, сцена, панель с кнопкой START ============ -->
 <div class="app" id="app">
   <header class="top">
     <!-- буквы по отдельности: поднимаются по очереди при загрузке (initHero) -->
-    <a class="mark" href="#" data-go="" aria-label="GRANIT — на главный экран"><span style="--i:0">G</span><span style="--i:1">R</span><span style="--i:2">A</span><span style="--i:3">N</span><span style="--i:4">I</span><span style="--i:5">T</span><i style="--i:6" aria-hidden="true"></i></a>
+    <a class="mark" href="#" data-go="" aria-label="Ingenium — на главный экран"><span style="--i:0">I</span><span style="--i:1">n</span><span style="--i:2">g</span><span style="--i:3">e</span><span style="--i:4">n</span><span style="--i:5">i</span><span style="--i:6">u</span><span style="--i:7">m</span><i style="--i:8" aria-hidden="true"></i></a>
     <span class="top__tag">/ Digital-студия</span>
     <!-- ПК: разделы открываются сразу, минуя меню -->
     <nav class="top__nav" aria-label="Разделы">
@@ -79,10 +79,10 @@
     <p class="top__deal" id="deal" hidden></p>
   </header>
   <!-- под верхней строкой — полупрозрачная плашка (как стеклянная навигация на референсе владельца), проявляется вместе с буквами логотипа.
-       «Чат разработчика» — личный Telegram из contacts.telegram (renderContacts подставит), запасной адрес — на случай сбоя скрипта.
+       «Канал студии» — канал из contacts.channel (renderContacts подставит), запасной адрес — на случай сбоя скрипта.
        На узком телефоне (< 360 px) «Работы» вместо «Наши работы» -->
   <nav class="quick glass" aria-label="Быстрые ссылки">
-    <a class="quick__chat" data-link="telegram" href="https://t.me/AlexeyGranitStudio" target="_blank" rel="noopener" aria-label="Чат разработчика в Telegram (откроется в новой вкладке)">Чат разработчика<span class="quick__arrow" aria-hidden="true">↗</span></a>
+    <a class="quick__chat" data-link="channel" href="https://t.me/IngeniumWeb" target="_blank" rel="noopener" aria-label="Канал студии в Telegram (откроется в новой вкладке)">Канал студии<span class="quick__arrow" aria-hidden="true">↗</span></a>
     <a href="#pricing">Цены</a>
     <a href="#work" aria-label="Наши работы"><span class="quick__more">Наши </span>работы</a>
   </nav>
@@ -176,14 +176,14 @@
       <a class="btn btn--line" data-link="channel" href="#contact" target="_blank" rel="noopener">Наш канал <span aria-hidden="true">↗</span></a>
     </div>
     <p class="contact__extra" id="contact-extra"></p>
-    <p class="contact__note">GRANIT — как камень, в&nbsp;честь которого мы назвались: надёжно, без&nbsp;лишнего и&nbsp;надолго.</p>
-    <p class="contact__copy">© <span id="year">2026</span> GRANIT</p>
+    <p class="contact__note">Ingenium по-латыни — «изобретательность, талант»; от&nbsp;этого слова пошло «инженер». Так и&nbsp;работаем: продуманно и&nbsp;с&nbsp;выдумкой.</p>
+    <p class="contact__copy">© <span id="year">2026</span> Ingenium</p>
   </section>
 </div>
 
 <!-- ============ ПАНЕЛЬ ВНИЗУ: всегда поверх экрана и слоя; START открывает меню, в открытом виде — «Закрыть» ============ -->
 <div class="dock">
-  <a class="dock__tg" data-link="telegram" href="#contact" target="_blank" rel="noopener">Чат&nbsp;с разработчиком&nbsp;<span aria-hidden="true">↗</span></a>   <!-- узкий телефон: в две строки «Чат с / разработчиком ↗»; личный Telegram (contacts.telegram); канал — в меню и «Контактах» -->
+  <a class="dock__tg" href="#contact" aria-controls="team" aria-expanded="false" data-team>Контакты команды</a>   <!-- открывает окно #team (initTeam); без JS — раздел «Контакты» -->
 
   <button class="start" id="start" type="button" aria-controls="layer" aria-expanded="false" aria-label="Открыть меню: услуги, цены, работы">
     <span class="start__open" aria-hidden="true">START</span>
@@ -227,6 +227,24 @@
   </div>
 </template>
 
+<!-- окно «Контакты команды» (по ролику владельца): стеклянная плашка вырастает из нижней панели вверх с пружинкой,
+     строки проявляются по очереди; закрытие — крестик, Esc, тап мимо. Люди — team в content.js, строки рисует initTeam -->
+<div class="team glass" id="team" role="dialog" aria-labelledby="teamTitle" hidden>
+  <div class="team__head">
+    <p class="team__title" id="teamTitle">Контакты команды</p>
+    <button class="team__close" type="button" aria-label="Закрыть">×</button>
+  </div>
+  <ul class="team__list" id="team-list"></ul>
+</div>
+
+<template id="tpl-team">
+  <li class="team__row">
+    <a class="team__item" target="_blank" rel="noopener">
+      <span class="team__who"><span class="team__role"></span><span class="team__name"></span></span>
+      <span class="team__go">Написать</span>
+    </a>
+  </li>
+</template>
 <template id="tpl-work">
   <article class="work">
     <div class="work__media"><img alt="" loading="lazy" decoding="async" width="1200" height="800"></div>
