@@ -1,0 +1,17 @@
+Фото — Unsplash, лицензия Unsplash (https://unsplash.com/license): бесплатно, в т.ч. коммерчески, атрибуция не обязательна.
+Люди на фото — модели со стока, а не тренеры и клиенты клуба. Перед запуском заменить фото тренеров настоящими.
+Обработка (обрезка, ч/б, сведение двух кадров первого экрана) — скриптом, исходники не хранятся.
+images/duo/*.webp — те же кадры в дуотоне графит→мел (tools/duotone.py), используются в концепте «Интервал» (2026-12-28).
+
+hero-1260.webp, hero-720.webp	https://unsplash.com/photos/0DyZE6aLD-8 + https://unsplash.com/photos/coiOjxhTOgA (два кадра сведены в один, ч/б)
+prog-personal.webp	https://unsplash.com/photos/wSUlQl8HPYc
+prog-strength.webp	https://unsplash.com/photos/WvDYdXDzkhs
+prog-hiit.webp	https://unsplash.com/photos/wy_L8W0zcpI
+prog-fitness.webp	https://unsplash.com/photos/h4i9G-de7Po
+shape.webp	https://unsplash.com/photos/5UbIqV58CW8 (ч/б)
+team.webp	https://unsplash.com/photos/fnLjFrBjHm8
+coach-1.webp	https://unsplash.com/photos/7P5AOnw6cWQ
+coach-2.webp	https://unsplash.com/photos/0ShTs8iPY28
+coach-3.webp	https://unsplash.com/photos/V-gUIqzSXig
+coach-4.webp	https://unsplash.com/photos/Ppua0I4VjqE
+cta.webp	https://unsplash.com/photos/1RNQ11ZODJM

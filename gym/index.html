@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PRO ФОРМА — фитнес-клуб · подберите занятие под свободный час</title>
+  <meta name="description" content="Фитнес-клуб PRO ФОРМА: тренажёрный зал, силовые, HIIT, кардио и растяжка. Выберите своё свободное окно — подскажем, какое занятие в него помещается.">
+  <!-- Концепт для портфолио: стоковые фото и заглушки — не индексировать. Убрать перед запуском. -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ECEAE3">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="vendor/fonts/tektur-cyrillic-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="vendor/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Анимации включены у всех (правило студии). ?motion=off — выключить в этом браузере, ?motion=on — вернуть -->
+  <script>
+    (function () {
+      var d = document.documentElement, q = location.search, off = /[?&]motion=off/.test(q);
+      try {
+        if (off && self === top) localStorage.setItem('pf:motion', 'off');
+        if (/[?&]motion=on/.test(q)) localStorage.removeItem('pf:motion');
+        off = off || localStorage.getItem('pf:motion') === 'off';
+      } catch (e) {}
+      d.classList.add('js');
+      if (!off) d.classList.add('motion');
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<!-- КОНЦЕПТ «Интервал». Всё в [квадратных скобках], название «PRO ФОРМА», цены, расписание и тренеры — заглушки.
+     Фото — сток Unsplash в дуотоне (images/CREDITS.txt), люди на фото — модели, не тренеры клуба.
+     Расписание — SCHEDULE в script.js; часы работы — HOURS; часовой пояс клуба — TZ. -->
+<a class="skip" href="#main">К содержимому</a>
+
+<header class="top" id="top">
+  <a class="logo" href="#window" aria-label="PRO ФОРМА — к началу"><span>PRO</span><b>ФОРМА</b></a>
+
+  <!-- ПК: табло разделов; жёлтая полоска под текущим заполняется по мере чтения -->
+  <nav class="segs" id="segs" aria-label="Разделы">
+    <a href="#window"><b>01</b><span>Окно</span><i aria-hidden="true"><i></i></i></a>
+    <a href="#formats"><b>02</b><span>Форматы</span><i aria-hidden="true"><i></i></i></a>
+    <a href="#club"><b>03</b><span>Зал</span><i aria-hidden="true"><i></i></i></a>
+    <a href="#coaches"><b>04</b><span>Тренеры</span><i aria-hidden="true"><i></i></i></a>
+    <a href="#plans"><b>05</b><span>Абонементы</span><i aria-hidden="true"><i></i></i></a>
+    <a href="#start"><b>06</b><span>Старт</span><i aria-hidden="true"><i></i></i></a>
+  </nav>
+
+  <p class="clock" aria-live="off"><i class="clock__dot" aria-hidden="true"></i><span id="clockText">—</span></p>
+  <button class="btn btn--tape top__trial" type="button" data-book="trial">Пробная</button>
+
+  <!-- Телефон: «раунд» — кольцо прогресса страницы и номер раздела -->
+  <button class="pill" type="button" id="pill" aria-expanded="false" aria-controls="planMenu" aria-label="Разделы сайта">
+    <span class="pill__ring" aria-hidden="true"></span><span class="pill__num" id="pillNum">01/06</span>
+  </button>
+</header>
+
+<!-- Меню-«план тренировки» (телефон): раскрывается из пилюли -->
+<nav class="plan-menu" id="planMenu" aria-label="План: разделы сайта" hidden>
+  <p class="plan-menu__title">План тренировки</p>
+  <ol class="plan-menu__list">
+    <li><a href="#window"><b>01</b><span>Окно<small data-live="window">подберём занятие</small></span></a></li>
+    <li><a href="#formats"><b>02</b><span>Форматы<small>4 формата тренировок</small></span></a></li>
+    <li><a href="#club"><b>03</b><span>Зал<small>[800] м², [120] тренажёров</small></span></a></li>
+    <li><a href="#coaches"><b>04</b><span>Тренеры<small>4 тренера</small></span></a></li>
+    <li><a href="#plans"><b>05</b><span>Абонементы<small>от [2 900] ₽ в месяц</small></span></a></li>
+    <li><a href="#start"><b>06</b><span>Старт<small>пробная — [бесплатно]</small></span></a></li>
+  </ol>
+  <button class="btn btn--tape plan-menu__trial" type="button" data-book="trial">Пробная тренировка</button>
+  <a class="plan-menu__tel" href="tel:+70000000000">+7 (000) 000-00-00</a>
+</nav>
+
+<main id="main" tabindex="-1">
+
+  <!-- 01 Окно: шкала дня, своё свободное окно, подходящие занятия, запись на месте -->
+  <section class="win" id="window" aria-labelledby="winTitle">
+    <div class="win__head">
+      <p class="kicker">Фитнес-клуб в&nbsp;[городе] · зал и&nbsp;групповые</p>
+      <h1 id="winTitle">Есть <span class="tape">час</span>? Подберём занятие</h1>
+      <p class="win__lead">Выберите день и&nbsp;своё свободное окно&nbsp;— подсветим групповые тренировки, которые в&nbsp;него помещаются. Не&nbsp;нашлось&nbsp;— зал открыт, приходите сами.</p>
+    </div>
+
+    <div class="board" id="board">
+      <div class="board__top">
+        <div class="days" id="days" role="group" aria-label="День недели"><!-- script.js --></div>
+        <div class="goals" role="group" aria-label="Цель">
+          <button type="button" class="chip" data-goal="all" aria-pressed="true">Всё</button>
+          <button type="button" class="chip" data-goal="strength" aria-pressed="false">Сила</button>
+          <button type="button" class="chip" data-goal="endurance" aria-pressed="false">Выносливость</button>
+          <button type="button" class="chip" data-goal="flex" aria-pressed="false">Гибкость</button>
+        </div>
+      </div>
+
+      <!-- Шкала 07:00–23:00. Столбики — кнопки (ПК); на телефоне шкала — картинка, кнопки — в списке ниже -->
+      <div class="scale" id="scale">
+        <div class="scale__axis" id="axis" aria-hidden="true"></div>
+        <div class="scale__field" id="field">
+          <div class="scale__closed" id="closed" aria-hidden="true"></div>
+          <div class="scale__bars" id="bars"></div>
+          <div class="bracket" id="bracket" aria-hidden="true">
+            <span class="bracket__label" id="bracketLabel"></span>
+            <i class="bracket__h bracket__h--l" data-drag="l"></i>
+            <i class="bracket__h bracket__h--r" data-drag="r"></i>
+          </div>
+          <div class="needle" id="needle" aria-hidden="true"><span id="needleTime"></span></div>
+        </div>
+      </div>
+
+      <div class="board__low">
+        <div class="ctrl">
+          <p class="ctrl__read" id="winRead" aria-live="polite">—</p>
+          <div class="ctrl__row" role="group" aria-label="Когда">
+            <button type="button" class="chip" data-part="morning">Утро</button>
+            <button type="button" class="chip" data-part="day">День</button>
+            <button type="button" class="chip" data-part="evening">Вечер</button>
+            <span class="ctrl__gap" aria-hidden="true"></span>
+            <button type="button" class="chip chip--sq" data-shift="-15" aria-label="Раньше на 15 минут">−15</button>
+            <button type="button" class="chip chip--sq" data-shift="15" aria-label="Позже на 15 минут">+15</button>
+          </div>
+          <div class="ctrl__row lens" role="group" aria-label="Сколько у вас времени, минут">
+            <span class="ctrl__label">Длина</span>
+            <button type="button" class="chip" data-len="30">30</button>
+            <button type="button" class="chip" data-len="45">45</button>
+            <button type="button" class="chip" data-len="60">60</button>
+            <button type="button" class="chip" data-len="90">90</button>
+            <button type="button" class="chip" data-len="120">120</button>
+            <span class="ctrl__label">мин</span>
+          </div>
+          <p class="legend" aria-hidden="true"><i class="pat pat--strength"></i>сила <i class="pat pat--endurance"></i>выносливость <i class="pat pat--flex"></i>гибкость</p>
+        </div>
+        <div class="answer" id="answer" aria-live="polite"><!-- script.js --></div>
+      </div>
+
+      <ul class="daylist" id="dayList" aria-label="Занятия выбранного дня"><!-- script.js (телефон) --></ul>
+
+      <!-- Запись — панель прямо под шкалой, общая для всех кнопок сайта -->
+      <div class="book" id="book" hidden>
+        <div class="book__in">
+          <div class="book__card">
+            <div class="book__head">
+              <p class="book__kicker">Занять место</p>
+              <p class="book__what" id="bookWhat" tabindex="-1">—</p>
+              <p class="book__when" id="bookWhen"></p>
+              <button class="book__close" type="button" data-book-close aria-label="Закрыть запись">×</button>
+            </div>
+            <form class="book__form" id="bookForm" novalidate>
+              <label class="field"><span>Имя</span><input name="name" type="text" autocomplete="given-name" placeholder="Как к вам обращаться"></label>
+              <label class="field"><span>Телефон *</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required></label>
+              <label class="check"><input type="checkbox" name="consent" required><span>Согласен на&nbsp;обработку персональных данных по&nbsp;<a href="#">[политике]</a></span></label>
+              <button class="btn btn--dark btn--lg" type="submit" id="bookGo">Занять место</button>
+              <p class="book__status" id="bookStatus" role="alert"></p>
+              <p class="book__demo">Демо-концепт: заявка никуда не&nbsp;отправляется. В&nbsp;рабочей версии администратор перезвонит и&nbsp;подтвердит время.</p>
+            </form>
+            <div class="bib" id="bib" hidden>
+              <div class="bib__plate" role="status">
+                <i class="bib__pin" aria-hidden="true"></i><i class="bib__pin" aria-hidden="true"></i><i class="bib__pin" aria-hidden="true"></i><i class="bib__pin" aria-hidden="true"></i>
+                <p class="bib__no">№&nbsp;<span id="bibNo">047</span></p>
+                <p class="bib__what" id="bibWhat">—</p>
+                <p class="bib__name" id="bibName">—</p>
+              </div>
+              <p class="book__demo">Это демо: место не&nbsp;забронировано, заявка не&nbsp;ушла.</p>
+              <button class="btn btn--line" type="button" data-book-close>Выбрать другое</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Форматы: строки с профилем нагрузки -->
+  <section class="sec" id="formats" aria-labelledby="formatsTitle">
+    <header class="sec__head">
+      <p class="sec__num">02 / Форматы</p>
+      <h2 id="formatsTitle">Четыре способа <span class="mark">устать</span> правильно</h2>
+    </header>
+    <ol class="fmt">
+      <li><button class="fmt__row" type="button" data-goal-jump="strength">
+        <span class="fmt__no">01</span>
+        <span class="fmt__name">Силовой тренинг</span>
+        <span class="fmt__meta">Бодибилдинг, кроссфит · 60–90 мин · до&nbsp;[12]&nbsp;человек</span>
+        <svg class="fmt__curve" viewBox="0 0 240 60" aria-hidden="true"><path pathLength="1" d="M2 52 H40 V40 H80 V28 H120 V16 H160 V8 H200 V30 H238"/></svg>
+        <img class="fmt__img" src="images/duo/prog-strength.webp" width="900" height="540" alt="" loading="lazy" decoding="async">
+      </button></li>
+      <li><button class="fmt__row" type="button" data-goal-jump="endurance">
+        <span class="fmt__no">02</span>
+        <span class="fmt__name">HIIT и&nbsp;кардио</span>
+        <span class="fmt__meta">Интервалы и&nbsp;выносливость · 45–60 мин · до&nbsp;[16]&nbsp;человек</span>
+        <svg class="fmt__curve" viewBox="0 0 240 60" aria-hidden="true"><path pathLength="1" d="M2 50 L22 10 L42 50 L62 12 L82 50 L102 8 L122 50 L142 12 L162 50 L182 10 L202 50 L238 48"/></svg>
+        <img class="fmt__img" src="images/duo/prog-hiit.webp" width="900" height="540" alt="" loading="lazy" decoding="async">
+      </button></li>
+      <li><button class="fmt__row" type="button" data-goal-jump="flex">
+        <span class="fmt__no">03</span>
+        <span class="fmt__name">Растяжка</span>
+        <span class="fmt__meta">Подвижность и&nbsp;восстановление · 60 мин · до&nbsp;[14]&nbsp;человек</span>
+        <svg class="fmt__curve" viewBox="0 0 240 60" aria-hidden="true"><path pathLength="1" d="M2 40 C40 34 60 30 100 32 S170 38 200 30 S230 26 238 28"/></svg>
+        <img class="fmt__img" src="images/duo/prog-fitness.webp" width="900" height="540" alt="" loading="lazy" decoding="async">
+      </button></li>
+      <li><button class="fmt__row" type="button" data-book="personal">
+        <span class="fmt__no">04</span>
+        <span class="fmt__name">С&nbsp;тренером один на&nbsp;один</span>
+        <span class="fmt__meta">Персональная программа · время&nbsp;— по&nbsp;договорённости</span>
+        <svg class="fmt__curve" viewBox="0 0 240 60" aria-hidden="true"><path pathLength="1" d="M2 50 C30 50 40 30 70 30 S110 44 130 24 S180 12 200 14 S226 10 238 6"/></svg>
+        <img class="fmt__img" src="images/duo/prog-personal.webp" width="900" height="540" alt="" loading="lazy" decoding="async">
+      </button></li>
+    </ol>
+  </section>
+
+  <!-- 03 Зал в цифрах. Цифры — заглушки, кроме числа групповых (считается из расписания) -->
+  <section class="sec" id="club" aria-labelledby="clubTitle">
+    <header class="sec__head">
+      <p class="sec__num">03 / Зал</p>
+      <h2 id="clubTitle">Зал в&nbsp;цифрах</h2>
+    </header>
+    <div class="club">
+      <dl class="nums">
+        <div><dt>площадь зала</dt><dd><span class="num" data-count="800">[800]</span><small>м²</small></dd></div>
+        <div><dt>тренажёров и&nbsp;станций</dt><dd><span class="num" data-count="120">[120]</span></dd></div>
+        <div><dt>групповых в&nbsp;неделю</dt><dd><span class="num" id="classCount" data-count="0">—</span></dd></div>
+        <div><dt>по&nbsp;будням, сб–вс 9–21</dt><dd><span class="num">7–23</span></dd></div>
+      </dl>
+      <figure class="club__photo">
+        <img src="images/duo/team.webp" width="1200" height="680" alt="Тренер занимается с клиенткой с канатами в зале" loading="lazy" decoding="async">
+        <figcaption>[Душ и&nbsp;сауна в&nbsp;раздевалках · парковка · шкафчики]</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 04 Тренеры — стартовые номера. Фото со стока, имена — заглушки -->
+  <section class="sec" id="coaches" aria-labelledby="coachesTitle">
+    <header class="sec__head">
+      <p class="sec__num">04 / Тренеры</p>
+      <h2 id="coachesTitle">Стартовый <span class="mark">лист</span></h2>
+      <p class="sec__note">Фото&nbsp;— со стока, имена&nbsp;— заглушки. В&nbsp;рабочей версии&nbsp;— настоящие тренеры клуба.</p>
+    </header>
+    <ul class="bibs">
+      <li class="coach">
+        <img src="images/duo/coach-1.webp" width="600" height="800" alt="" loading="lazy" decoding="async">
+        <div class="coach__bib"><i></i><i></i><i></i><i></i><b>07</b><span>[Имя Фамилия]</span><small>Силовой · стаж [10] лет</small></div>
+      </li>
+      <li class="coach">
+        <img src="images/duo/coach-2.webp" width="600" height="800" alt="" loading="lazy" decoding="async">
+        <div class="coach__bib"><i></i><i></i><i></i><i></i><b>12</b><span>[Имя Фамилия]</span><small>Функциональный · стаж [6] лет</small></div>
+      </li>
+      <li class="coach">
+        <img src="images/duo/coach-3.webp" width="600" height="800" alt="" loading="lazy" decoding="async">
+        <div class="coach__bib"><i></i><i></i><i></i><i></i><b>21</b><span>[Имя Фамилия]</span><small>HIIT и&nbsp;кардио · стаж [5] лет</small></div>
+      </li>
+      <li class="coach">
+        <img src="images/duo/coach-4.webp" width="600" height="800" alt="" loading="lazy" decoding="async">
+        <div class="coach__bib"><i></i><i></i><i></i><i></i><b>33</b><span>[Имя Фамилия]</span><small>Бодибилдинг · стаж [8] лет</small></div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 05 Абонементы — подбор по частоте. Цены — заглушки -->
+  <section class="sec" id="plans" aria-labelledby="plansTitle">
+    <header class="sec__head">
+      <p class="sec__num">05 / Абонементы</p>
+      <h2 id="plansTitle">Сколько раз в&nbsp;неделю?</h2>
+    </header>
+    <div class="calc">
+      <div class="calc__q">
+        <fieldset class="freq">
+          <legend>Тренировок в&nbsp;неделю</legend>
+          <label><input type="radio" name="freq" value="1"><span>1</span></label>
+          <label><input type="radio" name="freq" value="2"><span>2</span></label>
+          <label><input type="radio" name="freq" value="3" checked><span>3</span></label>
+          <label><input type="radio" name="freq" value="4"><span>4</span></label>
+          <label><input type="radio" name="freq" value="5"><span>5</span></label>
+          <label><input type="radio" name="freq" value="6"><span>6</span></label>
+          <label><input type="radio" name="freq" value="7"><span>7</span></label>
+        </fieldset>
+        <fieldset class="when">
+          <legend>Когда удобно</legend>
+          <label><input type="radio" name="when" value="day"><span>До&nbsp;16:00</span></label>
+          <label><input type="radio" name="when" value="any" checked><span>В&nbsp;любое время</span></label>
+        </fieldset>
+        <label class="coachq"><input type="checkbox" name="coach"><span>Хочу заниматься с&nbsp;тренером</span></label>
+      </div>
+      <p class="calc__out" id="calcOut" aria-live="polite">—</p>
+    </div>
+
+    <!-- Табло тарифов: строки — абонементы, столбцы — что входит; «за тренировку» пересчитывается от ответа -->
+    <div class="tariffs" id="tariffs" role="table" aria-label="Абонементы">
+      <div class="tariffs__head" role="row">
+        <span role="columnheader">Абонемент</span><span role="columnheader">В месяц</span><span role="columnheader">Зал</span>
+        <span role="columnheader">Групповые</span><span role="columnheader">Тренер</span><span role="columnheader" id="perHead">За тренировку</span><span role="columnheader"><span class="sr">Действие</span></span>
+      </div>
+      <div class="tariff" role="row" data-plan="base" data-price="2900">
+        <span class="tariff__name" role="rowheader">Базовый<em class="tariff__tag">под ваш ответ</em></span>
+        <span class="tariff__price" role="cell">[2 900]&nbsp;₽</span>
+        <span role="cell" data-l="Зал">[7:00–16:00]</span>
+        <span role="cell" data-l="Групповые">—</span>
+        <span role="cell" data-l="Тренер">[вводная]</span>
+        <span class="tariff__per" role="cell" data-l="За тренировку">—</span>
+        <span role="cell"><button class="btn btn--line" type="button" data-book="plan" data-plan-name="Абонемент «Базовый»">Выбрать</button></span>
+      </div>
+      <div class="tariff" role="row" data-plan="standard" data-price="3900">
+        <span class="tariff__name" role="rowheader">Стандарт<em class="tariff__tag">под ваш ответ</em></span>
+        <span class="tariff__price" role="cell">[3 900]&nbsp;₽</span>
+        <span role="cell" data-l="Зал">весь день</span>
+        <span role="cell" data-l="Групповые">все</span>
+        <span role="cell" data-l="Тренер">[вводная]</span>
+        <span class="tariff__per" role="cell" data-l="За тренировку">—</span>
+        <span role="cell"><button class="btn btn--line" type="button" data-book="plan" data-plan-name="Абонемент «Стандарт»">Выбрать</button></span>
+      </div>
+      <div class="tariff" role="row" data-plan="premium" data-price="5900">
+        <span class="tariff__name" role="rowheader">Премиум<em class="tariff__tag">под ваш ответ</em></span>
+        <span class="tariff__price" role="cell">[5 900]&nbsp;₽</span>
+        <span role="cell" data-l="Зал">весь день</span>
+        <span role="cell" data-l="Групповые">все</span>
+        <span role="cell" data-l="Тренер">[4] в&nbsp;месяц</span>
+        <span class="tariff__per" role="cell" data-l="За тренировку">—</span>
+        <span role="cell"><button class="btn btn--line" type="button" data-book="plan" data-plan-name="Абонемент «Премиум»">Выбрать</button></span>
+      </div>
+    </div>
+    <p class="fine">Стоимость тренировки&nbsp;— ориентир по&nbsp;ценам-заглушкам: цена абонемента ÷ (тренировок в&nbsp;неделю × 4,3). Не&nbsp;является публичной офертой.</p>
+  </section>
+
+</main>
+
+<!-- 06 Старт и контакты — единственный тёмный раздел -->
+<footer class="start" id="start" aria-labelledby="startTitle">
+  <div class="start__hero">
+    <!-- Табло ближайшего занятия вместо фото зала -->
+    <div class="board-time" aria-hidden="true"><span id="bigTime">19:00</span><small id="bigWhat">—</small></div>
+    <div class="start__text">
+      <p class="sec__num sec__num--light">06 / Старт</p>
+      <h2 id="startTitle">Пробная&nbsp;— <span class="tape">[бесплатно]</span></h2>
+      <p>Покажем зал, познакомим с&nbsp;тренером и&nbsp;составим план под вашу цель. [Для новых клиентов, одна тренировка.]</p>
+      <p class="start__next" id="startNext">—</p>
+      <button class="btn btn--tape btn--lg" type="button" data-book="trial">Занять место на&nbsp;пробной</button>
+    </div>
+  </div>
+
+  <div class="start__info">
+    <dl class="contacts">
+      <div><dt>Телефон</dt><dd><a class="contacts__tel" href="tel:+70000000000">+7&nbsp;(000) 000-00-00</a></dd></div>
+      <div><dt>Адрес</dt><dd>[Город, улица, дом]</dd></div>
+      <div><dt>Часы</dt><dd>Пн–Пт 7:00–23:00 · Сб–Вс 9:00–21:00 <span class="contacts__now" id="nowState"></span></dd></div>
+      <div><dt>Мессенджеры</dt><dd><a href="#">Telegram</a> · <a href="#">WhatsApp</a></dd></div>
+    </dl>
+    <div class="map" aria-label="Место для карты">[Здесь будет карта]</div>
+  </div>
+
+  <div class="legal">
+    <p>© <span id="year">2026</span> PRO ФОРМА · [Юр. лицо, ИНН, ОГРН]</p>
+    <p>Перед началом тренировок рекомендуем проконсультироваться с&nbsp;врачом. Информация на&nbsp;сайте не&nbsp;является публичной офертой.</p>
+    <p>Концепт сайта&nbsp;— <a href="https://granitweb.github.io/">студия Ingenium</a></p>
+  </div>
+</footer>
+
+<script src="script.js?v=2"></script>
+</body>
+</html>
