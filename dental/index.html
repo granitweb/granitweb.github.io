@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Дента Плюс — стоматология с понятной сметой</title>
+  <meta name="description" content="Стоматологическая клиника: осмотр, гигиена, лечение, имплантация, протезирование, отбеливание и ортодонтия. План и смета до начала лечения. Запись онлайн и по телефону.">
+  <!-- Концепт для портфолио: заглушки и стоковые фото — не индексировать. Убрать перед запуском. -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F2F1ED">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="vendor/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="vendor/fonts/ibm-plex-mono-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Анимации включены у всех (правило студии). ?motion=off — выключить в этом браузере, ?motion=on — вернуть -->
+  <script>
+    (function () {
+      var d = document.documentElement, q = location.search, off = /[?&]motion=off/.test(q);
+      try {
+        if (off) localStorage.setItem('dp:motion', 'off');
+        if (/[?&]motion=on/.test(q)) localStorage.removeItem('dp:motion');
+        off = off || localStorage.getItem('dp:motion') === 'off';
+      } catch (e) {}
+      d.classList.add('js');
+      if (!off) d.classList.add('motion');
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+
+<!-- КОНЦЕПТ «Карта улыбки». Всё в [квадратных скобках] — заглушки: город, адрес, телефон, юрлицо, лицензия, врачи.
+     Цены — примерные, для работы сметы. Фото — сток Unsplash (images/CREDITS.txt): люди на фото — модели, не сотрудники. -->
+
+<a class="skip" href="#main">К содержимому</a>
+
+<header class="top">
+  <a class="logo" href="#top" aria-label="Дента Плюс — наверх">
+    <svg class="logo__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 3.5c1.5 0 2.4.8 3.8.8s2.3-.8 3.8-.8c2.4 0 3.7 2 3.7 4.5 0 2-.7 3.2-1.3 4.8-.7 2-.8 7.7-2.6 7.7-1.7 0-1.5-5-3.6-5s-1.9 5-3.6 5c-1.8 0-1.9-5.7-2.6-7.7-.6-1.6-1.3-2.8-1.3-4.8 0-2.5 1.3-4.5 3.7-4.5z"/></svg>
+    <!-- буквы поднимаются по очереди (initLogo) -->
+    <span class="logo__word" aria-hidden="true"><span style="--i:0">Д</span><span style="--i:1">е</span><span style="--i:2">н</span><span style="--i:3">т</span><span style="--i:4">а</span> <span style="--i:5">П</span><span style="--i:6">л</span><span style="--i:7">ю</span><span style="--i:8">с</span></span>
+  </a>
+  <div class="top__info">
+    <span class="status" id="status" hidden><i aria-hidden="true"></i><span></span></span>
+    <span class="top__hours">[Ежедневно 9:00–21:00]</span>
+    <a class="top__tel" href="tel:+70000000000">+7 (000) 000-00-00</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 01. Первый экран: без фото. Слева обещание и запись, справа — схема зубов; зоны ведут к строкам «Указателя» -->
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="hero__text">
+      <p class="label">01 — Стоматология · [Город]</p>
+      <h1 class="hero__title" id="heroTitle">Спокойное лечение с&nbsp;<span class="sweep">понятной сметой</span></h1>
+      <p class="hero__lead">Сначала осмотр и&nbsp;план на&nbsp;бумаге, потом лечение. Стоимость вы&nbsp;знаете до&nbsp;того, как врач возьмёт инструмент.</p>
+      <div class="hero__cta">
+        <a class="btn btn--ink" href="#booking" data-service="Осмотр и консультация">Записаться на&nbsp;осмотр</a>
+        <a class="hero__tel" href="tel:+70000000000"><span class="label">или позвоните</span>+7 (000) 000-00-00</a>
+      </div>
+    </div>
+
+    <figure class="chart" id="chart">
+      <div class="chart__stage">
+        <!-- зубы, номера и линии-выноски рисует initChart (script.js); без JS остаётся список зон ниже -->
+        <svg class="chart__svg" id="chartSvg" viewBox="0 0 800 560" role="img" aria-label="Схема зубов верхней и нижней челюсти с номерами по международной системе"></svg>
+        <ul class="zones" aria-label="Услуги по зонам">
+          <li><a class="zone" href="#svc-treatment" data-zone="treatment"><span class="zone__n">03</span>Лечение и&nbsp;каналы</a></li>
+          <li><a class="zone" href="#svc-hygiene" data-zone="hygiene"><span class="zone__n">02</span>Гигиена всей&nbsp;улыбки</a></li>
+          <li><a class="zone" href="#svc-whitening" data-zone="whitening"><span class="zone__n">07</span>Отбеливание и&nbsp;виниры</a></li>
+          <li><a class="zone" href="#svc-ortho" data-zone="ortho"><span class="zone__n">08</span>Ортодонтия и&nbsp;прикус</a></li>
+          <li><a class="zone" href="#svc-implant" data-zone="implant"><span class="zone__n">06</span>Имплантация</a></li>
+        </ul>
+      </div>
+      <figcaption class="label chart__cap">Схема — навигация по услугам, не диагноз</figcaption>
+    </figure>
+  </section>
+
+  <!-- «Корешок»: вместо четырёх цифр с иконками — короткая строка фактов -->
+  <div class="spine">
+    <ul class="spine__list">
+      <li>[9:00–21:00 без выходных]</li>
+      <li>Первичный осмотр [бесплатно]</li>
+      <li>Рассрочка [0%]</li>
+      <li>Справка для налогового вычета</li>
+    </ul>
+    <p class="spine__warn">Имеются противопоказания. Необходима консультация специалиста.</p>
+  </div>
+
+  <!-- 02. Указатель услуг и цен + предварительная смета. «+» — добавить услугу в смету (ориентир «от») -->
+  <section class="section index" id="services" aria-labelledby="servicesTitle">
+    <header class="sec-head">
+      <p class="label">02 — Указатель</p>
+      <h2 id="servicesTitle">Услуги и&nbsp;цены</h2>
+      <p>Нажмите на&nbsp;строку — внутри частые процедуры. «+» добавит услугу в&nbsp;смету: так удобно прикинуть бюджет до&nbsp;визита.</p>
+    </header>
+
+    <div class="index__grid">
+      <ol class="rows" id="rows">
+        <li class="row" id="svc-consult" data-name="Осмотр и консультация" data-price="1000">
+          <div class="row__head">
+            <button class="row__toggle" type="button" aria-expanded="false" aria-controls="p-consult">
+              <span class="row__n">01</span><span class="row__title">Осмотр и&nbsp;консультация</span>
+              <span class="row__desc">Осмотр, снимок при необходимости, план и&nbsp;смета</span>
+              <span class="row__price">от 1&nbsp;000&nbsp;₽</span><span class="row__chev" aria-hidden="true"></span>
+            </button>
+            <button class="row__add" type="button" aria-pressed="false" aria-label="В смету: осмотр и консультация"></button>
+          </div>
+          <div class="row__panel" id="p-consult"><div class="row__inner">
+            <img src="images/svc-exam.webp" width="640" height="800" alt="" loading="lazy" decoding="async">
+            <div>
+              <dl class="prices">
+                <div><dt>Первичный осмотр</dt><dd>[0] ₽</dd></div>
+                <div><dt>Консультация специалиста</dt><dd>1 000 ₽</dd></div>
+                <div><dt>Прицельный снимок</dt><dd>500 ₽</dd></div>
+              </dl>
+              <a class="arrow-link" href="#booking" data-service="Осмотр и консультация">Записаться на&nbsp;осмотр</a>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="row" id="svc-hygiene" data-name="Профессиональная гигиена" data-price="4500">
+          <div class="row__head">
+            <button class="row__toggle" type="button" aria-expanded="false" aria-controls="p-hygiene">
+              <span class="row__n">02</span><span class="row__title">Профессиональная гигиена</span>
+              <span class="row__desc">Камень и&nbsp;налёт, полировка, советы по&nbsp;уходу</span>
+              <span class="row__price">от 4&nbsp;500&nbsp;₽</span><span class="row__chev" aria-hidden="true"></span>
+            </button>
+            <button class="row__add" type="button" aria-pressed="false" aria-label="В смету: профессиональная гигиена"></button>
+          </div>
+          <div class="row__panel" id="p-hygiene"><div class="row__inner">
+            <img src="images/svc-hygiene.webp" width="640" height="800" alt="" loading="lazy" decoding="async">
+            <div>
+              <dl class="prices">
+                <div><dt>Комплексная гигиена</dt><dd>4 500 ₽</dd></div>
+                <div><dt>Air Flow</dt><dd>2 800 ₽</dd></div>
+                <div><dt>Фторирование</dt><dd>900 ₽</dd></div>
+              </dl>
+              <a class="arrow-link" href="#booking" data-service="Профессиональная гигиена">Записаться на&nbsp;гигиену</a>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="row" id="svc-treatment" data-name="Лечение кариеса и каналов" data-price="3800">
+          <div class="row__head">
+            <button class="row__toggle" type="button" aria-expanded="false" aria-controls="p-treatment">
+              <span class="row__n">03</span><span class="row__title">Лечение кариеса и&nbsp;каналов</span>
+              <span class="row__desc">Под местной анестезией, световые пломбы</span>
+              <span class="row__price">от 3&nbsp;800&nbsp;₽</span><span class="row__chev" aria-hidden="true"></span>
+            </button>
+            <button class="row__add" type="button" aria-pressed="false" aria-label="В смету: лечение кариеса и каналов"></button>
+          </div>
+          <div class="row__panel" id="p-treatment"><div class="row__inner">
+            <img src="images/svc-treatment.webp" width="640" height="800" alt="" loading="lazy" decoding="async">
+            <div>
+              <dl class="prices">
+                <div><dt>Лечение кариеса, пломба</dt><dd>3 800 ₽</dd></div>
+                <div><dt>Лечение канала, 1 канал</dt><dd>4 200 ₽</dd></div>
+                <div><dt>Анестезия</dt><dd>600 ₽</dd></div>
+              </dl>
+              <a class="arrow-link" href="#booking" data-service="Лечение зубов">Записаться на&nbsp;лечение</a>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="row" id="svc-extraction" data-name="Удаление зубов" data-price="2500">
+          <div class="row__head">
+            <button class="row__toggle" type="button" aria-expanded="false" aria-controls="p-extraction">
+              <span class="row__n">04</span><span class="row__title">Удаление зубов</span>
+              <span class="row__desc">Простое и&nbsp;сложное, зубы мудрости</span>
+              <span class="row__price">от 2&nbsp;500&nbsp;₽</span><span class="row__chev" aria-hidden="true"></span>
+            </button>
+            <button class="row__add" type="button" aria-pressed="false" aria-label="В смету: удаление зубов"></button>
+          </div>
+          <div class="row__panel" id="p-extraction"><div class="row__inner">
+            <img src="images/cta.webp" width="1000" height="620" alt="" loading="lazy" decoding="async">
+            <div>
+              <dl class="prices">
+                <div><dt>Простое удаление</dt><dd>2 500 ₽</dd></div>
+                <div><dt>Удаление зуба мудрости</dt><dd>6 500 ₽</dd></div>
+              </dl>
+              <a class="arrow-link" href="#booking" data-service="Удаление зубов">Записаться к&nbsp;хирургу</a>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="row" id="svc-prosthetics" data-name="Протезирование" data-price="18000">
+          <div class="row__head">
+            <button class="row__toggle" type="button" aria-expanded="false" aria-controls="p-prosthetics">
+              <span class="row__n">05</span><span class="row__title">Протезирование</span>
+              <span class="row__desc">Коронки, виниры, съёмные и&nbsp;несъёмные протезы</span>
+              <span class="row__price">от 18&nbsp;000&nbsp;₽</span><span class="row__chev" aria-hidden="true"></span>
+            </button>
+            <button class="row__add" type="button" aria-pressed="false" aria-label="В смету: протезирование"></button>
+          </div>
+          <div class="row__panel" id="p-prosthetics"><div class="row__inner">
+            <img src="images/hero-1600.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async">
+            <div>
+              <dl class="prices">
+                <div><dt>Металлокерамическая коронка</dt><dd>18 000 ₽</dd></div>
+                <div><dt>Коронка из диоксида циркония</dt><dd>32 000 ₽</dd></div>
+                <div><dt>Винир</dt><dd>35 000 ₽</dd></div>
+              </dl>
+              <a class="arrow-link" href="#booking" data-service="Протезирование">Записаться к&nbsp;ортопеду</a>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="row" id="svc-implant" data-name="Имплантация" data-price="35000">
+          <div class="row__head">
+            <button class="row__toggle" type="button" aria-expanded="false" aria-controls="p-implant">
+              <span class="row__n">06</span><span class="row__title">Имплантация</span>
+              <span class="row__desc">После консультации хирурга и&nbsp;снимка</span>
+              <span class="row__price">от 35&nbsp;000&nbsp;₽</span><span class="row__chev" aria-hidden="true"></span>
+            </button>
+            <button class="row__add" type="button" aria-pressed="false" aria-label="В смету: имплантация"></button>
+          </div>
+          <div class="row__panel" id="p-implant"><div class="row__inner">
+            <img src="images/svc-implant.webp" width="640" height="800" alt="" loading="lazy" decoding="async">
+            <div>
+              <dl class="prices">
+                <div><dt>Установка импланта</dt><dd>35 000 ₽</dd></div>
+                <div><dt>Коронка на&nbsp;имплант</dt><dd>28 000 ₽</dd></div>
+              </dl>
+              <p class="row__note">Стоимость зависит от&nbsp;системы имплантов — врач покажет варианты.</p>
+              <a class="arrow-link" href="#booking" data-service="Имплантация">Записаться к&nbsp;хирургу</a>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="row" id="svc-whitening" data-name="Отбеливание" data-price="15000">
+          <div class="row__head">
+            <button class="row__toggle" type="button" aria-expanded="false" aria-controls="p-whitening">
+              <span class="row__n">07</span><span class="row__title">Отбеливание</span>
+              <span class="row__desc">После осмотра и&nbsp;гигиены — в&nbsp;кабинете или дома</span>
+              <span class="row__price">от 15&nbsp;000&nbsp;₽</span><span class="row__chev" aria-hidden="true"></span>
+            </button>
+            <button class="row__add" type="button" aria-pressed="false" aria-label="В смету: отбеливание"></button>
+          </div>
+          <div class="row__panel" id="p-whitening"><div class="row__inner">
+            <img src="images/svc-whitening.webp" width="640" height="800" alt="" loading="lazy" decoding="async">
+            <div>
+              <dl class="prices">
+                <div><dt>Отбеливание в&nbsp;кабинете</dt><dd>22 000 ₽</dd></div>
+                <div><dt>Домашнее, с&nbsp;каппами</dt><dd>15 000 ₽</dd></div>
+              </dl>
+              <a class="arrow-link" href="#booking" data-service="Отбеливание">Записаться</a>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="row" id="svc-ortho" data-name="Ортодонтия" data-price="3000">
+          <div class="row__head">
+            <button class="row__toggle" type="button" aria-expanded="false" aria-controls="p-ortho">
+              <span class="row__n">08</span><span class="row__title">Ортодонтия</span>
+              <span class="row__desc">Брекеты и&nbsp;элайнеры для детей и&nbsp;взрослых</span>
+              <span class="row__price">от 3&nbsp;000&nbsp;₽</span><span class="row__chev" aria-hidden="true"></span>
+            </button>
+            <button class="row__add" type="button" aria-pressed="false" aria-label="В смету: ортодонтия"></button>
+          </div>
+          <div class="row__panel" id="p-ortho"><div class="row__inner">
+            <img src="images/svc-ortho.webp" width="640" height="800" alt="" loading="lazy" decoding="async">
+            <div>
+              <dl class="prices">
+                <div><dt>Консультация ортодонта</dt><dd>3 000 ₽</dd></div>
+                <div><dt>Брекет-система, 1 челюсть</dt><dd>65 000 ₽</dd></div>
+                <div><dt>Элайнеры</dt><dd>от 180 000 ₽</dd></div>
+              </dl>
+              <a class="arrow-link" href="#booking" data-service="Ортодонтия">Записаться к&nbsp;ортодонту</a>
+            </div>
+          </div></div>
+        </li>
+      </ol>
+
+      <!-- Смета: на ПК липкая карточка; на телефоне её роль играет счётчик в кнопке «Записаться» дока, список — в окне записи -->
+      <aside class="estimate" aria-labelledby="estTitle">
+        <div class="estimate__paper">
+          <p class="estimate__meta"><span>Смета № <span id="estNo">0001</span></span><span id="estDate"></span></p>
+          <h3 class="estimate__title" id="estTitle">Предварительная смета</h3>
+          <p class="estimate__empty" id="estEmpty">Нажмите «+» у&nbsp;услуги — здесь появится ориентир по&nbsp;стоимости.</p>
+          <ul class="estimate__list" id="estList" aria-live="polite"></ul>
+          <p class="estimate__total"><span>Ориентир</span><b id="estTotal">—</b></p>
+          <p class="estimate__note">Точную стоимость врач назовёт после осмотра. Цены в&nbsp;концепте — примерные, не&nbsp;оферта.</p>
+          <a class="btn btn--ink btn--block" href="#booking" id="estBook">Записаться с&nbsp;этой сметой</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 03. Первый визит: фото держится слева, шаги справа; между шагами прорисовывается тонкая «нить» -->
+  <section class="section visit" id="visit" aria-labelledby="visitTitle">
+    <figure class="visit__photo glint">
+      <img src="images/about.webp" width="1000" height="760" alt="Врач-стоматолог объясняет пациентке план лечения" loading="lazy" decoding="async">
+      <figcaption class="label">На фото — модели</figcaption>
+    </figure>
+    <div class="visit__text">
+      <header class="sec-head">
+        <p class="label">03 — Первый визит</p>
+        <h2 id="visitTitle">Как пройдёт первый приём</h2>
+      </header>
+      <ol class="steps">
+        <li class="step">
+          <p class="step__n label">Шаг 1 · 2 минуты</p>
+          <h3>Звонок или заявка</h3>
+          <p>Администратор подберёт время и&nbsp;напомнит о&nbsp;приёме накануне.</p>
+        </li>
+        <li class="step">
+          <p class="step__n label">Шаг 2 · 30 минут</p>
+          <h3>Осмотр и&nbsp;снимок</h3>
+          <p>Врач смотрит, при необходимости делает снимок и&nbsp;показывает его на&nbsp;экране.</p>
+        </li>
+        <li class="step">
+          <p class="step__n label">Шаг 3 · на руки</p>
+          <h3>План и&nbsp;смета на&nbsp;бумаге</h3>
+          <p>Варианты лечения с&nbsp;ценами. Решение принимаете вы&nbsp;— без&nbsp;спешки.</p>
+        </li>
+        <li class="step">
+          <p class="step__n label">Шаг 4 · в удобный день</p>
+          <h3>Лечение по&nbsp;плану</h3>
+          <p>Итоговая сумма совпадает со&nbsp;сметой. Если план меняется — сначала обсуждаем.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 04. Врачи: «гармошка» портретов. Фото — сток, заменить настоящими; сведения о враче для медсайта обязательны -->
+  <section class="section doctors" id="doctors" aria-labelledby="doctorsTitle">
+    <header class="sec-head sec-head--row">
+      <div>
+        <p class="label">04 — Врачи</p>
+        <h2 id="doctorsTitle">Кто будет лечить</h2>
+      </div>
+      <p>Наведите или нажмите на&nbsp;портрет — откроется карточка врача с&nbsp;образованием и&nbsp;сертификатом.</p>
+    </header>
+    <div class="docs" id="docs">
+      <article class="doc is-open">
+        <button class="doc__btn" type="button" aria-expanded="true" aria-controls="d1">
+          <img src="images/doctor-1.webp" width="480" height="560" alt="" loading="lazy" decoding="async">
+          <span class="doc__name">[Имя Фамилия]</span>
+        </button>
+        <div class="doc__info" id="d1">
+          <div><h3 class="doc__title">[Имя Фамилия]</h3><p class="doc__role">Стоматолог-ортопед</p></div>
+          <dl>
+            <div><dt>Стаж</dt><dd>[12] лет</dd></div>
+            <div><dt>Образование</dt><dd>[Вуз, год]</dd></div>
+            <div><dt>Сертификат</dt><dd>[№ 0000 до 2029]</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="doc">
+        <button class="doc__btn" type="button" aria-expanded="false" aria-controls="d2">
+          <img src="images/doctor-2.webp" width="480" height="560" alt="" loading="lazy" decoding="async">
+          <span class="doc__name">[Имя Фамилия]</span>
+        </button>
+        <div class="doc__info" id="d2">
+          <div><h3 class="doc__title">[Имя Фамилия]</h3><p class="doc__role">Стоматолог-терапевт</p></div>
+          <dl>
+            <div><dt>Стаж</dt><dd>[8] лет</dd></div>
+            <div><dt>Образование</dt><dd>[Вуз, год]</dd></div>
+            <div><dt>Сертификат</dt><dd>[№ 0000 до 2028]</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="doc">
+        <button class="doc__btn" type="button" aria-expanded="false" aria-controls="d3">
+          <img src="images/doctor-3.webp" width="480" height="560" alt="" loading="lazy" decoding="async">
+          <span class="doc__name">[Имя Фамилия]</span>
+        </button>
+        <div class="doc__info" id="d3">
+          <div><h3 class="doc__title">[Имя Фамилия]</h3><p class="doc__role">Хирург-имплантолог</p></div>
+          <dl>
+            <div><dt>Стаж</dt><dd>[10] лет</dd></div>
+            <div><dt>Образование</dt><dd>[Вуз, год]</dd></div>
+            <div><dt>Сертификат</dt><dd>[№ 0000 до 2030]</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Один голос вместо сетки карточек. Образец: отзывы пациентов в рекламе медуслуг ограничены (ст. 24 ФЗ «О рекламе») —
+       на сайте клиники лучше ссылка на Яндекс Карты -->
+  <section class="section voice" aria-labelledby="voiceLabel">
+    <p class="label" id="voiceLabel">05 — Отзывы</p>
+    <blockquote class="voice__quote">«Боялась идти даже на&nbsp;осмотр. Врач всё рассказал заранее, показал снимок и&nbsp;предложил варианты&nbsp;— без&nbsp;давления»</blockquote>
+    <div class="voice__foot">
+      <p class="label">Образец блока · [4,9] на&nbsp;Яндекс Картах, [750] оценок</p>
+      <a class="arrow-link" href="#">Все отзывы на&nbsp;картах</a>
+    </div>
+  </section>
+
+  <!-- Вопросы: на ПК — список слева, ответ справа; на телефоне — аккордеон (одна разметка, initFaq) -->
+  <section class="section faq" id="faq" aria-labelledby="faqTitle">
+    <header class="sec-head">
+      <p class="label">06 — Вопросы</p>
+      <h2 id="faqTitle">Коротко о&nbsp;важном</h2>
+    </header>
+    <div class="faq__grid" id="faqGrid">
+      <button class="faq__q" type="button" aria-expanded="true" aria-controls="a1" id="q1">Сколько стоит первый приём?</button>
+      <div class="faq__a" id="a1"><p>[Первичный осмотр — бесплатно.] Если нужен снимок, врач скажет заранее, сколько он стоит.</p></div>
+      <button class="faq__q" type="button" aria-expanded="false" aria-controls="a2" id="q2">Будет ли больно?</button>
+      <div class="faq__a" id="a2" hidden><p>Лечим под местной анестезией. Врач обсудит обезболивание с&nbsp;вами до&nbsp;начала работы.</p></div>
+      <button class="faq__q" type="button" aria-expanded="false" aria-controls="a3" id="q3">Можно ли оплатить частями?</button>
+      <div class="faq__a" id="a3" hidden><p>[Да, есть рассрочка — условия уточняйте у администратора.]</p></div>
+      <button class="faq__q" type="button" aria-expanded="false" aria-controls="a4" id="q4">Выдаёте документы для налогового вычета?</button>
+      <div class="faq__a" id="a4" hidden><p>Да, по&nbsp;запросу оформим справку об&nbsp;оплате медицинских услуг для налоговой.</p></div>
+      <button class="faq__q" type="button" aria-expanded="false" aria-controls="a5" id="q5">Совпадёт ли итог со&nbsp;сметой?</button>
+      <div class="faq__a" id="a5" hidden><p>Да. Если по&nbsp;ходу лечения план меняется, врач остановится и&nbsp;сначала обсудит новую стоимость с&nbsp;вами.</p></div>
+    </div>
+  </section>
+
+  <!-- 05. Финал — единственный тёмный блок: огромный номер и короткая форма -->
+  <section class="final" id="booking" aria-labelledby="finalTitle">
+    <div class="final__head" id="contacts">
+      <p class="label">07 — Запись и контакты</p>
+      <h2 id="finalTitle">Позвоните или оставьте номер</h2>
+      <a class="final__tel" href="tel:+70000000000">+7&nbsp;(000)&nbsp;000‑00‑00</a>
+    </div>
+    <div class="final__side">
+      <dl class="final__info">
+        <div><dt>Адрес</dt><dd>[Город, улица, дом]</dd></div>
+        <div><dt>Часы</dt><dd>[Ежедневно 9:00–21:00]</dd></div>
+        <div><dt>Мессенджеры</dt><dd><a href="#">Telegram</a> · <a href="#">WhatsApp</a></dd></div>
+      </dl>
+      <a class="arrow-link arrow-link--light" href="#">Открыть на&nbsp;карте</a>
+    </div>
+    <form class="form form--dark js-form" novalidate>
+      <p class="form__title">Перезвоним и&nbsp;подберём время</p>
+      <label class="field"><span>Имя</span><input name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться"></label>
+      <label class="field"><span>Телефон *</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required></label>
+      <div class="form__row">
+        <label class="field"><span>Услуга</span>
+          <select name="service">
+            <option>Осмотр и консультация</option><option>Профессиональная гигиена</option><option>Лечение зубов</option>
+            <option>Удаление зубов</option><option>Протезирование</option><option>Имплантация</option>
+            <option>Отбеливание</option><option>Ортодонтия</option><option>Другое</option>
+          </select>
+        </label>
+        <label class="field"><span>Время</span>
+          <select name="time"><option>Любое</option><option>Утро</option><option>День</option><option>Вечер</option></select>
+        </label>
+      </div>
+      <label class="check"><input type="checkbox" name="consent" required><span>Согласен на&nbsp;обработку персональных данных по&nbsp;<a href="#">политике</a></span></label>
+      <button class="btn btn--light btn--block" type="submit">Отправить заявку</button>
+      <p class="form__status" role="alert"></p>
+    </form>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p class="footer__warn">Имеются противопоказания. Необходима консультация специалиста.</p>
+  <div class="footer__legal">
+    <p>© <span id="year">2026</span> [Юр. лицо, ИНН, ОГРН]. Лицензия на&nbsp;медицинскую деятельность [№&nbsp;Л041-00000-00/00000000 от&nbsp;дд.мм.гггг] — <a href="#">в&nbsp;реестре</a>.</p>
+    <p><a href="#">Политика обработки данных</a> · Информация на&nbsp;сайте не&nbsp;является публичной офертой.</p>
+  </div>
+</footer>
+
+<!-- Док навигации: внизу по центру на всех ширинах. «Записаться» показывает, сколько услуг в смете -->
+<nav class="dock" id="dock" aria-label="Разделы">
+  <a class="dock__home" href="#top" aria-label="Наверх">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 3.5c1.5 0 2.4.8 3.8.8s2.3-.8 3.8-.8c2.4 0 3.7 2 3.7 4.5 0 2-.7 3.2-1.3 4.8-.7 2-.8 7.7-2.6 7.7-1.7 0-1.5-5-3.6-5s-1.9 5-3.6 5c-1.8 0-1.9-5.7-2.6-7.7-.6-1.6-1.3-2.8-1.3-4.8 0-2.5 1.3-4.5 3.7-4.5z"/></svg>
+  </a>
+  <a class="dock__link" href="#services">Услуги</a>
+  <a class="dock__link" href="#visit">Визит</a>
+  <a class="dock__link" href="#doctors">Врачи</a>
+  <a class="dock__link dock__link--wide" href="#contacts">Контакты</a>
+  <a class="dock__book" href="#booking" id="dockBook">Записаться<span class="dock__count" id="dockCount" hidden>0</span></a>
+</nav>
+
+<!-- Окно записи: открывают ссылки на #booking (initBooking); на ПК вырастает из кнопки, на телефоне выезжает снизу.
+     Поля «что беспокоит» нет намеренно: сведения о здоровье — особая категория ПД (152-ФЗ, ст. 10). Номера зубов в заявку не идут -->
+<dialog class="modal" id="bookingModal" aria-labelledby="modalTitle">
+  <div class="modal__card" id="modalCard">
+    <button class="modal__close" type="button" aria-label="Закрыть" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <p class="label">Запись на приём</p>
+    <h2 class="modal__title" id="modalTitle">Перезвоним и&nbsp;подберём время</h2>
+    <div class="modal__est" id="modalEst" hidden>
+      <p class="label">Из сметы</p>
+      <ul id="modalEstList"></ul>
+    </div>
+    <form class="form js-form" novalidate>
+      <div class="form__row">
+        <label class="field"><span>Имя</span><input name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться"></label>
+        <label class="field"><span>Телефон *</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required></label>
+      </div>
+      <div class="form__row">
+        <label class="field"><span>Услуга</span>
+          <select name="service">
+            <option>Осмотр и консультация</option><option>Профессиональная гигиена</option><option>Лечение зубов</option>
+            <option>Удаление зубов</option><option>Протезирование</option><option>Имплантация</option>
+            <option>Отбеливание</option><option>Ортодонтия</option><option>Другое</option>
+          </select>
+        </label>
+        <label class="field"><span>Время</span>
+          <select name="time"><option>Любое</option><option>Утро</option><option>День</option><option>Вечер</option></select>
+        </label>
+      </div>
+      <label class="check"><input type="checkbox" name="consent" required><span>Согласен на&nbsp;обработку персональных данных по&nbsp;<a href="#">политике</a></span></label>
+      <button class="btn btn--ink btn--block" type="submit">Отправить заявку</button>
+      <p class="form__status" role="alert"></p>
+    </form>
+    <p class="modal__or">или позвоните: <a href="tel:+70000000000">+7 (000) 000-00-00</a></p>
+  </div>
+</dialog>
+
+<script src="script.js?v=9"></script>
+</body>
+</html>
