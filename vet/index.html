@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ВетДом — ветеринарная клиника · паспорт здоровья питомца</title>
+  <meta name="description" content="Ветеринарная клиника: терапия, вакцинация, хирургия, диагностика и стационар. Узнайте, что обычно проверяют в возрасте вашего питомца, и запишитесь на приём.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F3EDE1">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="vendor/fonts/piazzolla-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="vendor/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Анимации включены у всех (правило студии). ?motion=off — выключить в этом браузере, ?motion=on — вернуть -->
+  <script>
+    (function () {
+      var d = document.documentElement, q = location.search, off = /[?&]motion=off/.test(q);
+      try {
+        if (off && self === top) localStorage.setItem('vd:motion', 'off');
+        if (/[?&]motion=on/.test(q)) localStorage.removeItem('vd:motion');
+        off = off || localStorage.getItem('vd:motion') === 'off';
+      } catch (e) {}
+      d.classList.add('js');
+      if (!off) d.classList.add('motion');
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<!-- КОНЦЕПТ «Ветпаспорт». Всё в [квадратных скобках], название, цены, врачи и отзывы — заглушки. -->
+<a class="skip" href="#main">К содержимому</a>
+
+<!-- ПК: корешок паспорта слева -->
+<aside class="spine" aria-label="Разделы">
+  <a class="spine__logo" href="#top" aria-label="ВетДом — к началу"><span>ВетДом</span></a>
+  <nav class="spine__nav" id="spineNav">
+    <a href="#top" data-label="Обложка" aria-label="Обложка"><span>01</span></a>
+    <a href="#plans" data-label="Абонементы" aria-label="Абонементы"><span>02</span></a>
+    <a href="#prices" data-label="Прейскурант" aria-label="Прейскурант"><span>03</span></a>
+    <a href="#visit" data-label="Первый визит" aria-label="Первый визит"><span>04</span></a>
+    <a href="#doctors" data-label="Врачи" aria-label="Врачи"><span>05</span></a>
+    <a href="#notes" data-label="Отзывы" aria-label="Отзывы"><span>06</span></a>
+    <a href="#faq" data-label="Вопросы" aria-label="Вопросы"><span>07</span></a>
+    <a href="#contacts" data-label="Контакты" aria-label="Контакты"><span>08</span></a>
+    <i class="spine__bead" aria-hidden="true"></i>
+  </nav>
+  <a class="spine__urgent" href="tel:+70000000000"><span>Срочно</span></a>
+  <button class="spine__book" type="button" data-talon><span>Записаться</span></button>
+</aside>
+
+<!-- Телефон и планшет: верхняя полоса -->
+<header class="bar">
+  <a class="bar__logo" href="#top">ВетДом</a>
+  <a class="bar__call" href="tel:+70000000000" aria-label="Позвонить в клинику">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg>
+  </a>
+  <button class="bar__book" type="button" data-talon>Записаться</button>
+  <button class="bar__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu>Меню</button>
+</header>
+
+<!-- Полноэкранное меню-картотека (телефон) -->
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Разделы сайта" hidden>
+  <div class="menu__head">
+    <span class="menu__title">Картотека</span>
+    <button class="menu__close" type="button" data-menu-close>Закрыть</button>
+  </div>
+  <ol class="menu__cards">
+    <li><a href="#top"><b>01</b><span>Обложка</span><small>Линейка возраста</small></a></li>
+    <li><a href="#plans"><b>02</b><span>Абонементы</span><small>Забота на год</small></a></li>
+    <li><a href="#prices"><b>03</b><span>Прейскурант</span><small>Услуги и цены</small></a></li>
+    <li><a href="#visit"><b>04</b><span>Первый визит</span><small>Как всё проходит</small></a></li>
+    <li><a href="#doctors"><b>05</b><span>Врачи</span><small>Кто примет</small></a></li>
+    <li><a href="#notes"><b>06</b><span>Отзывы</span><small>Пометки на полях</small></a></li>
+    <li><a href="#faq"><b>07</b><span>Вопросы</span><small>Коротко о важном</small></a></li>
+    <li><a href="#contacts"><b>08</b><span>Контакты</span><small>Адрес и телефон</small></a></li>
+  </ol>
+  <div class="menu__foot">
+    <a class="menu__tel" href="tel:+70000000000">+7 (000) 000-00-00</a>
+    <button class="btn btn--ink" type="button" data-talon>Записаться</button>
+  </div>
+</div>
+
+<div class="page" id="page">
+<main id="main" tabindex="-1">
+
+  <!-- 01 Обложка: паспорт + линейка возраста -->
+  <section class="cover" id="top" aria-labelledby="coverTitle">
+    <div class="cover__meta">
+      <span>Ветеринарный паспорт · [Город]</span>
+      <span class="status" id="status" aria-live="polite">Ежедневно 9:00–21:00</span>
+    </div>
+
+    <div class="cover__grid">
+      <div class="cover__text">
+        <h1 id="coverTitle"><span class="rise">Ведём здоровье питомца</span> <em class="rise">с&nbsp;первой прививки</em></h1>
+        <p class="cover__lead">Терапия, вакцинация, хирургия и&nbsp;диагностика в&nbsp;одной клинике. Заводим карточку один раз&nbsp;— и&nbsp;помним всё, что было.</p>
+        <div class="cover__cta">
+          <button class="btn btn--ink btn--lg" type="button" data-talon>Записаться на приём</button>
+          <a class="cover__tel" href="tel:+70000000000">+7 (000) 000-00-00</a>
+        </div>
+        <p class="cover__urgent"><i aria-hidden="true"></i><span data-when="open">Экстренных примем без записи&nbsp;— <a href="tel:+70000000000">позвоните</a> по&nbsp;дороге</span><span data-when="closed">Сейчас закрыто. Срочно ночью&nbsp;— [дежурная клиника, телефон]</span></p>
+      </div>
+
+      <!-- Вклеенное фото. Уши выходят за рамку: поверх лежит полоса с вырезанными ушами (tools/ears.py) -->
+      <figure class="passport" id="passport" data-pet="dog">
+        <div class="passport__photo">
+          <div class="shot shot--dog" style="--pop: 9%; --tip: 2.4%;">
+            <div class="shot__frame"><img src="images/husky.webp" width="626" height="939" alt="Сибирский хаски смотрит в камеру" fetchpriority="high" decoding="async"></div>
+            <img class="shot__ears" src="images/husky-ears.webp" width="626" height="130" alt="" aria-hidden="true" decoding="async">
+          </div>
+          <div class="shot shot--cat" style="--pop: 13%; --tip: 1.4%;">
+            <div class="shot__frame"><img src="images/cat.webp" width="626" height="766" alt="Серая кошка смотрит вверх" loading="lazy" decoding="async"></div>
+            <img class="shot__ears" src="images/cat-ears.webp" width="626" height="190" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          </div>
+          <div class="shot shot--other">
+            <div class="shot__frame shot__frame--note">
+              <p>Кролики, хорьки, птицы и&nbsp;грызуны</p>
+              <small>[Каких экзотов принимаем — уточнить у клиники]</small>
+            </div>
+          </div>
+          <i class="corner corner--tl" aria-hidden="true"></i><i class="corner corner--tr" aria-hidden="true"></i>
+          <i class="corner corner--bl" aria-hidden="true"></i><i class="corner corner--br" aria-hidden="true"></i>
+        </div>
+        <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="sealPath" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs>
+          <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle cx="60" cy="60" r="33" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <text font-size="11.5" letter-spacing="3.1"><textPath href="#sealPath">ВЕТДОМ · КЛИНИКА · [ГОРОД] ·</textPath></text>
+          <text x="60" y="58" text-anchor="middle" font-size="13" font-style="italic">осмотрен</text>
+          <text x="60" y="74" text-anchor="middle" font-size="11">[2026]</text>
+        </svg>
+        <figcaption><dl class="passport__fields">
+          <div><dt>Вид</dt><dd id="fieldKind">Собака</dd></div>
+          <div><dt>Возраст</dt><dd id="fieldAge">3 года</dd></div>
+          <div><dt>Этап</dt><dd id="fieldStage">взрослый</dd></div>
+        </dl></figcaption>
+      </figure>
+    </div>
+
+    <!-- Линейка возраста: нативный range, риски и отрезки этапов нарисованы под ним -->
+    <div class="ruler" id="ruler" data-kind="dog" data-stage="adult">
+      <div class="ruler__head">
+        <fieldset class="kinds">
+          <legend>Кто у вас?</legend>
+          <label><input type="radio" name="kind" value="dog" checked><span>Собака</span></label>
+          <label><input type="radio" name="kind" value="cat"><span>Кошка</span></label>
+          <label><input type="radio" name="kind" value="other"><span>Другой питомец</span></label>
+        </fieldset>
+        <div class="ruler__value">
+          <label for="age">Возраст</label>
+          <output id="ageOut" for="age" aria-live="off">3 года</output>
+          <span class="human" id="human" aria-hidden="true">
+            <span class="human__num" id="humanNum"></span>
+            <span class="human__text" id="humanText">≈ 49 по-человечески</span>
+          </span>
+          <span class="sr" id="ageLive" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="ruler__track">
+        <div class="ruler__bands" aria-hidden="true">
+          <span class="band band--baby"><i>малыш</i></span>
+          <span class="band band--adult"><i>взрослый</i></span>
+          <span class="band band--senior"><i>старший</i></span>
+        </div>
+        <div class="ruler__ticks" id="ticks" aria-hidden="true"><!-- цифры лет — script.js --></div>
+        <input class="ruler__input" id="age" type="range" min="0.5" max="16" step="0.5" value="3" aria-valuetext="3 года">
+      </div>
+
+      <div class="leaf" id="leaf">
+        <p class="leaf__title">Обычно обсуждают с&nbsp;врачом в&nbsp;этом возрасте</p>
+        <ul class="leaf__rows" id="leafRows"><!-- script.js из AGE_NOTES --></ul>
+        <div class="leaf__foot">
+          <p class="fine">Ориентир, а&nbsp;не&nbsp;назначение, и&nbsp;не&nbsp;заменяет осмотр. Имеются противопоказания, нужна консультация специалиста. «По-человечески»&nbsp;— популярная оценка (собаки: формула UCSD, 2019; кошки: таблица), не&nbsp;диагноз.</p>
+          <button class="btn btn--line" type="button" data-talon data-from-ruler>Записаться с&nbsp;этими данными</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Абонементы — продолжение «страницы паспорта» под линейкой. НЕОБЯЗАТЕЛЬНЫЙ блок -->
+  <section class="sec" id="plans" aria-labelledby="plansTitle">
+    <header class="sec__head">
+      <span class="sec__num">02</span>
+      <h2 id="plansTitle">Абонемент по&nbsp;возрасту</h2>
+      <p>Плановая забота на&nbsp;год по&nbsp;фиксированной цене. Подходящий отмечен штампом&nbsp;— по&nbsp;линейке выше.</p>
+    </header>
+    <div class="plans" id="plans-list">
+      <article class="plan" data-stage="baby">
+        <p class="plan__age">0–1 год</p>
+        <h3>Малыш</h3>
+        <p class="plan__for">Котята и&nbsp;щенки</p>
+        <ul>
+          <li>Все базовые прививки</li>
+          <li>3 осмотра терапевта</li>
+          <li>Обработка от&nbsp;паразитов</li>
+          <li>Чипирование</li>
+        </ul>
+        <p class="plan__price">[0 000] ₽ <small>/ год</small></p>
+        <button class="btn btn--line" type="button" data-talon data-service="Абонемент «Малыш»">Оформить</button>
+        <span class="plan__mark" aria-hidden="true">по возрасту</span>
+      </article>
+      <article class="plan" data-stage="adult">
+        <p class="plan__age" data-age-adult>1–7 лет</p>
+        <h3>Здоровье</h3>
+        <p class="plan__for">Взрослые питомцы</p>
+        <ul>
+          <li>Ежегодная вакцинация</li>
+          <li>2 осмотра терапевта</li>
+          <li>Общий анализ крови</li>
+          <li>Скидка [10%] на&nbsp;услуги</li>
+        </ul>
+        <p class="plan__price">[0 000] ₽ <small>/ год</small></p>
+        <button class="btn btn--line" type="button" data-talon data-service="Абонемент «Здоровье»">Оформить</button>
+        <span class="plan__mark" aria-hidden="true">по возрасту</span>
+      </article>
+      <article class="plan" data-stage="senior">
+        <p class="plan__age" data-age-senior>7+ лет</p>
+        <h3>Забота</h3>
+        <p class="plan__for">Старшие питомцы</p>
+        <ul>
+          <li>Расширенная биохимия</li>
+          <li>УЗИ брюшной полости</li>
+          <li>4 осмотра терапевта</li>
+          <li>Скидка [15%] на&nbsp;услуги</li>
+        </ul>
+        <p class="plan__price">[0 000] ₽ <small>/ год</small></p>
+        <button class="btn btn--line" type="button" data-talon data-service="Абонемент «Забота»">Оформить</button>
+        <span class="plan__mark" aria-hidden="true">по возрасту</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- 03 Прейскурант: ПК — закладки слева и лист справа, телефон — раскрывающиеся строки -->
+  <section class="sec" id="prices" aria-labelledby="pricesTitle">
+    <header class="sec__head">
+      <span class="sec__num">03</span>
+      <h2 id="pricesTitle">Прейскурант</h2>
+      <p>Цены на&nbsp;частые процедуры. Точную сумму врач называет до&nbsp;начала лечения.</p>
+    </header>
+
+    <div class="tariff" id="tariff" style="--n: 8">
+      <div class="svc" id="svc-therapy">
+        <button class="svc__tab" type="button" aria-expanded="true" aria-controls="sheet-therapy"><span>Приём терапевта</span><small>от [000] ₽</small></button>
+        <div class="svc__sheet" id="sheet-therapy"><div class="sheet">
+          <h3>Приём <em>терапевта</em></h3>
+          <p>Осмотр, сбор анамнеза, назначение анализов и&nbsp;план лечения. Если нужно&nbsp;— направим к&nbsp;узкому специалисту.</p>
+          <dl class="rows">
+            <div><dt>Первичный приём</dt><dd>[000] ₽</dd></div>
+            <div><dt>Повторный приём</dt><dd>[000] ₽</dd></div>
+            <div><dt>Консультация по&nbsp;анализам</dt><dd>[000] ₽</dd></div>
+          </dl>
+          <div class="sheet__cta"><button class="btn btn--ink" type="button" data-talon data-service="Приём терапевта">Записаться</button><a class="link" href="tel:+70000000000">или позвонить</a></div>
+        </div></div>
+      </div>
+
+      <div class="svc" id="svc-vaccination">
+        <button class="svc__tab" type="button" aria-expanded="false" aria-controls="sheet-vaccination"><span>Вакцинация</span><small>от [000] ₽</small></button>
+        <div class="svc__sheet" id="sheet-vaccination"><div class="sheet">
+          <h3><em>Вакцинация</em></h3>
+          <p>Перед прививкой&nbsp;— осмотр. Внесём отметку в&nbsp;ветпаспорт и&nbsp;напомним о&nbsp;следующей вакцинации.</p>
+          <dl class="rows">
+            <div><dt>Комплексная вакцина, собака</dt><dd>[000] ₽</dd></div>
+            <div><dt>Комплексная вакцина, кошка</dt><dd>[000] ₽</dd></div>
+            <div><dt>Прививка от&nbsp;бешенства</dt><dd>[000] ₽</dd></div>
+          </dl>
+          <div class="sheet__cta"><button class="btn btn--ink" type="button" data-talon data-service="Вакцинация">Записаться</button><a class="link" href="tel:+70000000000">или позвонить</a></div>
+        </div></div>
+      </div>
+
+      <div class="svc" id="svc-surgery">
+        <button class="svc__tab" type="button" aria-expanded="false" aria-controls="sheet-surgery"><span>Хирургия</span><small>от [0 000] ₽</small></button>
+        <div class="svc__sheet" id="sheet-surgery"><div class="sheet">
+          <h3><em>Хирургия</em></h3>
+          <p>Стерилизация, кастрация, плановые и&nbsp;экстренные операции. Перед операцией&nbsp;— осмотр и&nbsp;анализы, после&nbsp;— наблюдение.</p>
+          <dl class="rows">
+            <div><dt>Стерилизация кошки</dt><dd>[0 000] ₽</dd></div>
+            <div><dt>Кастрация кота</dt><dd>[0 000] ₽</dd></div>
+            <div><dt>Стерилизация собаки</dt><dd>[0 000] ₽</dd></div>
+          </dl>
+          <div class="sheet__cta"><button class="btn btn--ink" type="button" data-talon data-service="Хирургия">Записаться</button><a class="link" href="tel:+70000000000">или позвонить</a></div>
+        </div></div>
+      </div>
+
+      <div class="svc" id="svc-diagnostics">
+        <button class="svc__tab" type="button" aria-expanded="false" aria-controls="sheet-diagnostics"><span>УЗИ, рентген, ЭКГ</span><small>от [000] ₽</small></button>
+        <div class="svc__sheet" id="sheet-diagnostics"><div class="sheet">
+          <h3>УЗИ, рентген, <em>ЭКГ</em></h3>
+          <p>Исследования в&nbsp;день обращения, заключение врача&nbsp;— на&nbsp;руки.</p>
+          <dl class="rows">
+            <div><dt>УЗИ брюшной полости</dt><dd>[0 000] ₽</dd></div>
+            <div><dt>Рентген, 1&nbsp;проекция</dt><dd>[000] ₽</dd></div>
+            <div><dt>ЭКГ</dt><dd>[000] ₽</dd></div>
+          </dl>
+          <div class="sheet__cta"><button class="btn btn--ink" type="button" data-talon data-service="Диагностика">Записаться</button><a class="link" href="tel:+70000000000">или позвонить</a></div>
+        </div></div>
+      </div>
+
+      <div class="svc" id="svc-lab">
+        <button class="svc__tab" type="button" aria-expanded="false" aria-controls="sheet-lab"><span>Анализы</span><small>от [000] ₽</small></button>
+        <div class="svc__sheet" id="sheet-lab"><div class="sheet">
+          <h3><em>Анализы</em></h3>
+          <p>Кровь, моча, цитология и&nbsp;экспресс-тесты на&nbsp;инфекции. [Часть анализов&nbsp;— в&nbsp;своей лаборатории.]</p>
+          <dl class="rows">
+            <div><dt>Общий анализ крови</dt><dd>[000] ₽</dd></div>
+            <div><dt>Биохимия крови</dt><dd>[0 000] ₽</dd></div>
+            <div><dt>Экспресс-тест на&nbsp;инфекции</dt><dd>[000] ₽</dd></div>
+          </dl>
+          <div class="sheet__cta"><button class="btn btn--ink" type="button" data-talon data-service="Анализы">Записаться</button><a class="link" href="tel:+70000000000">или позвонить</a></div>
+        </div></div>
+      </div>
+
+      <div class="svc" id="svc-dental">
+        <button class="svc__tab" type="button" aria-expanded="false" aria-controls="sheet-dental"><span>Стоматология</span><small>от [0 000] ₽</small></button>
+        <div class="svc__sheet" id="sheet-dental"><div class="sheet">
+          <h3><em>Стоматология</em></h3>
+          <p>Чистка зубов ультразвуком, удаление, лечение дёсен.</p>
+          <dl class="rows">
+            <div><dt>Ультразвуковая чистка</dt><dd>[0 000] ₽</dd></div>
+            <div><dt>Удаление зуба</dt><dd>[000] ₽</dd></div>
+          </dl>
+          <div class="sheet__cta"><button class="btn btn--ink" type="button" data-talon data-service="Стоматология">Записаться</button><a class="link" href="tel:+70000000000">или позвонить</a></div>
+        </div></div>
+      </div>
+
+      <div class="svc" id="svc-hospital">
+        <button class="svc__tab" type="button" aria-expanded="false" aria-controls="sheet-hospital"><span>Стационар</span><small>от [0 000] ₽ / сутки</small></button>
+        <div class="svc__sheet" id="sheet-hospital"><div class="sheet">
+          <h3><em>Стационар</em></h3>
+          <p>Наблюдение после операций, капельницы и&nbsp;уход. [Режим работы стационара уточнить.]</p>
+          <dl class="rows">
+            <div><dt>Сутки в&nbsp;стационаре</dt><dd>[0 000] ₽</dd></div>
+            <div><dt>Капельница</dt><dd>[000] ₽</dd></div>
+          </dl>
+          <div class="sheet__cta"><button class="btn btn--ink" type="button" data-talon data-service="Стационар">Записаться</button><a class="link" href="tel:+70000000000">или позвонить</a></div>
+        </div></div>
+      </div>
+
+      <div class="svc" id="svc-chip">
+        <button class="svc__tab" type="button" aria-expanded="false" aria-controls="sheet-chip"><span>Чипирование</span><small>[000] ₽</small></button>
+        <div class="svc__sheet" id="sheet-chip"><div class="sheet">
+          <h3><em>Чипирование</em></h3>
+          <p>Установка микрочипа и&nbsp;внесение в&nbsp;базу за&nbsp;несколько минут. Номер чипа впишем в&nbsp;паспорт.</p>
+          <dl class="rows">
+            <div><dt>Чип с&nbsp;установкой</dt><dd>[000] ₽</dd></div>
+          </dl>
+          <div class="sheet__cta"><button class="btn btn--ink" type="button" data-talon data-service="Чипирование">Записаться</button><a class="link" href="tel:+70000000000">или позвонить</a></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Полоса «Срочно» -->
+  <a class="urgent" href="tel:+70000000000">
+    <span class="urgent__q">Плохо прямо сейчас?</span>
+    <span class="urgent__a"><span data-when="open">Примем без записи. Позвоните по&nbsp;дороге&nbsp;— врач будет готов.</span><span data-when="closed">Сейчас мы закрыты. Ночью&nbsp;— [дежурная круглосуточная клиника: адрес]. Если клиника круглосуточная&nbsp;— убрать эту строку.</span></span>
+    <span class="urgent__tel">+7 (000) 000-00-00</span>
+  </a>
+
+  <!-- 04 Первый визит: три штампа -->
+  <section class="sec" id="visit" aria-labelledby="visitTitle">
+    <header class="sec__head">
+      <span class="sec__num">04</span>
+      <h2 id="visitTitle">Первый визит</h2>
+      <p>Три отметки в&nbsp;паспорте&nbsp;— и&nbsp;вы знаете, что дальше.</p>
+    </header>
+    <ol class="stamps">
+      <li class="stamp-item">
+        <span class="stamp stamp--pine"><b>Запись</b><i>01</i></span>
+        <h3>Записались</h3>
+        <p>Онлайн или по&nbsp;телефону. Администратор уточнит, кто придёт и&nbsp;что беспокоит, подберёт врача и&nbsp;время.</p>
+      </li>
+      <li class="stamp-item">
+        <span class="stamp stamp--ink"><b>Осмотр</b><i>02</i></span>
+        <h3>Осмотрели</h3>
+        <p>Врач осматривает питомца при вас и&nbsp;объясняет, что происходит и&nbsp;какие есть варианты&nbsp;— с&nbsp;ценой до&nbsp;начала лечения.</p>
+      </li>
+      <li class="stamp-item">
+        <span class="stamp stamp--red"><b>Наблюдаем</b><i>03</i></span>
+        <h3>Наблюдаем</h3>
+        <p>Рекомендации&nbsp;— на&nbsp;руки, отметки&nbsp;— в&nbsp;паспорт. Напомним о&nbsp;прививках и&nbsp;повторном приёме.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 05 Врачи: на ПК — горизонтальная гармошка, на телефоне — строки -->
+  <section class="sec" id="doctors" aria-labelledby="doctorsTitle">
+    <header class="sec__head">
+      <span class="sec__num">05</span>
+      <h2 id="doctorsTitle">Кто вас <em>примет</em></h2>
+      <p>[Имена, стаж и&nbsp;фото врачей&nbsp;— заполнить. Пока на&nbsp;карточках&nbsp;— буква специальности.]</p>
+    </header>
+    <div class="docs" id="docs">
+      <article class="doc is-open">
+        <button class="doc__head" type="button" aria-expanded="true"><span class="doc__letter" aria-hidden="true">Т</span><span class="doc__role">Терапевт, главный врач</span></button>
+        <div class="doc__body">
+          <p class="doc__name">[Имя Фамилия]</p>
+          <p>Первичные приёмы, хронические болезни, ведение пожилых питомцев.</p>
+          <p class="doc__exp">Стаж [15] лет</p>
+          <button class="btn btn--line" type="button" data-talon data-service="Приём терапевта">Записаться</button>
+        </div>
+      </article>
+      <article class="doc">
+        <button class="doc__head" type="button" aria-expanded="false"><span class="doc__letter" aria-hidden="true">Х</span><span class="doc__role">Хирург</span></button>
+        <div class="doc__body">
+          <p class="doc__name">[Имя Фамилия]</p>
+          <p>Стерилизация, плановые и&nbsp;экстренные операции, мягкие ткани.</p>
+          <p class="doc__exp">Стаж [10] лет</p>
+          <button class="btn btn--line" type="button" data-talon data-service="Хирургия">Записаться</button>
+        </div>
+      </article>
+      <article class="doc">
+        <button class="doc__head" type="button" aria-expanded="false"><span class="doc__letter" aria-hidden="true">У</span><span class="doc__role">Врач УЗИ-диагностики</span></button>
+        <div class="doc__body">
+          <p class="doc__name">[Имя Фамилия]</p>
+          <p>УЗИ брюшной полости и&nbsp;сердца, заключение в&nbsp;день исследования.</p>
+          <p class="doc__exp">Стаж [7] лет</p>
+          <button class="btn btn--line" type="button" data-talon data-service="Диагностика">Записаться</button>
+        </div>
+      </article>
+      <article class="doc">
+        <button class="doc__head" type="button" aria-expanded="false"><span class="doc__letter" aria-hidden="true">Д</span><span class="doc__role">Дерматолог</span></button>
+        <div class="doc__body">
+          <p class="doc__name">[Имя Фамилия]</p>
+          <p>Кожа, шерсть, аллергии, подбор ухода и&nbsp;питания.</p>
+          <p class="doc__exp">Стаж [5] лет</p>
+          <button class="btn btn--line" type="button" data-talon data-service="Не знаю">Записаться</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 06 Отзывы — вклеенные пометки. ДЕМО: заменить настоящими (с согласия авторов) или убрать -->
+  <section class="sec" id="notes" aria-labelledby="notesTitle">
+    <header class="sec__head">
+      <span class="sec__num">06</span>
+      <h2 id="notesTitle">Пометки <em>на&nbsp;полях</em></h2>
+      <p>Примеры отзывов для макета&nbsp;— в&nbsp;рабочей версии здесь будут настоящие.</p>
+    </header>
+    <div class="notes">
+      <figure class="note">
+        <span class="note__tag">пример</span>
+        <blockquote>Пришли с&nbsp;подозрением на&nbsp;цистит. <mark>Сделали анализ прямо в&nbsp;клинике</mark>&nbsp;— через час уже знали, чем лечить.</blockquote>
+        <figcaption>Анна · <i>кошка Муся</i></figcaption>
+      </figure>
+      <figure class="note">
+        <span class="note__tag">пример</span>
+        <blockquote>Перед операцией подробно рассказали про наркоз и&nbsp;восстановление, а&nbsp;<mark>после&nbsp;— сами позвонили</mark> узнать, как дела.</blockquote>
+        <figcaption>Сергей · <i>лабрадор Граф</i></figcaption>
+      </figure>
+      <figure class="note">
+        <span class="note__tag">пример</span>
+        <blockquote>Не&nbsp;во&nbsp;всякой клинике берутся за&nbsp;кроликов. Здесь <mark>осмотрели без спешки</mark> и&nbsp;дали понятные советы по&nbsp;питанию.</blockquote>
+        <figcaption>Ольга · <i>кролик Пуш</i></figcaption>
+      </figure>
+      <figure class="note">
+        <span class="note__tag">пример</span>
+        <blockquote>Прививки по&nbsp;абонементу, <mark>напоминание приходит заранее</mark>&nbsp;— больше не&nbsp;держу даты в&nbsp;голове.</blockquote>
+        <figcaption>Дмитрий · <i>шпиц Бублик</i></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 07 Вопросы -->
+  <section class="sec" id="faq" aria-labelledby="faqTitle">
+    <header class="sec__head">
+      <span class="sec__num">07</span>
+      <h2 id="faqTitle">Частые вопросы</h2>
+      <p>Не&nbsp;нашли ответ? Позвоните&nbsp;— администратор подскажет.</p>
+    </header>
+    <div class="faq">
+      <div class="qa">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa1">Нужно ли записываться заранее?<i aria-hidden="true"></i></button>
+        <div class="qa__a" id="qa1"><div><p>Лучше записаться&nbsp;— так не&nbsp;придётся ждать. Экстренных принимаем без записи.</p></div></div>
+      </div>
+      <div class="qa">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa2">Что взять на&nbsp;первый приём?<i aria-hidden="true"></i></button>
+        <div class="qa__a" id="qa2"><div><p>Ветпаспорт, если есть, прошлые анализы и&nbsp;список препаратов, которые питомец получает. Кошек&nbsp;— в&nbsp;переноске, собак&nbsp;— на&nbsp;поводке.</p></div></div>
+      </div>
+      <div class="qa">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa3">Как подготовить питомца к&nbsp;операции?<i aria-hidden="true"></i></button>
+        <div class="qa__a" id="qa3"><div><p>Нужна ли голодная диета, зависит от&nbsp;вида и&nbsp;возраста: кроликам, грызунам и&nbsp;малышам голодать нельзя. Ничего не&nbsp;меняйте в&nbsp;питании, пока врач не&nbsp;скажет,&nbsp;— всё объясним на&nbsp;предварительном осмотре.</p></div></div>
+      </div>
+      <div class="qa">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa4">Можно ли оплатить картой?<i aria-hidden="true"></i></button>
+        <div class="qa__a" id="qa4"><div><p>[Да, принимаем карты и&nbsp;оплату по&nbsp;QR-коду.]</p></div></div>
+      </div>
+      <div class="qa">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa5">Выезжаете ли вы на&nbsp;дом?<i aria-hidden="true"></i></button>
+        <div class="qa__a" id="qa5"><div><p>[Да, по&nbsp;городу&nbsp;— приём, вакцинация и&nbsp;забор анализов. Стоимость выезда уточняйте по&nbsp;телефону.]</p></div></div>
+      </div>
+      <div class="qa">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa6">Каких животных вы лечите?<i aria-hidden="true"></i></button>
+        <div class="qa__a" id="qa6"><div><p>Собак и&nbsp;кошек, а&nbsp;также кроликов, грызунов и&nbsp;птиц. [Экзотических животных&nbsp;— уточняйте по&nbsp;телефону.]</p></div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 08 Задняя обложка -->
+<footer class="back" id="contacts" aria-labelledby="contactsTitle">
+  <div class="back__grid">
+    <div class="back__main">
+      <span class="sec__num sec__num--light">08</span>
+      <h2 id="contactsTitle">Приходите <em>знакомиться</em></h2>
+      <a class="back__tel" href="tel:+70000000000">+7&nbsp;(000) 000-00-00</a>
+      <dl class="back__info">
+        <div><dt>Адрес</dt><dd>[Город, улица, дом]</dd></div>
+        <div><dt>Режим</dt><dd>Ежедневно 9:00–21:00 · <span class="status status--light" id="status2">—</span></dd></div>
+        <div><dt>Мессенджеры</dt><dd><a href="#">Telegram</a> · <a href="#">WhatsApp</a></dd></div>
+      </dl>
+      <button class="btn btn--paper btn--lg" type="button" data-talon>Записаться на приём</button>
+    </div>
+
+    <!-- Схема проезда вместо карты: заглушка, улицы условные -->
+    <figure class="scheme" aria-label="Схема проезда (заглушка)">
+      <svg viewBox="0 0 400 300" id="scheme">
+        <g class="scheme__streets" fill="none" stroke="currentColor" stroke-linecap="round">
+          <path d="M-10 200 L410 150" stroke-width="10"/>
+          <path d="M120 -10 L160 310" stroke-width="7"/>
+          <path d="M300 -10 C280 100 300 200 260 310" stroke-width="5"/>
+          <path d="M-10 70 L410 40" stroke-width="4"/>
+          <path d="M20 310 L60 180 L140 120" stroke-width="3"/>
+        </g>
+        <g class="scheme__labels" font-size="11" fill="currentColor">
+          <text x="18" y="214" transform="rotate(-7 18 214)">[ул. Главная]</text>
+          <text x="132" y="18" transform="rotate(83 132 18)">[пр. Мира]</text>
+        </g>
+        <g class="scheme__pin" transform="translate(212 150)">
+          <circle class="scheme__pulse" r="16"/>
+          <circle r="9"/>
+        </g>
+        <text class="scheme__here" x="228" y="134" font-size="14" font-style="italic">ВетДом</text>
+      </svg>
+      <figcaption>Схема условная&nbsp;— [вставить карту или фото входа]</figcaption>
+    </figure>
+  </div>
+
+  <div class="back__legal">
+    <p>© <span id="year">2026</span> ВетДом · [Юр. лицо, ИНН] · [Лицензия&nbsp;— если работаете с&nbsp;наркотическими и&nbsp;психотропными препаратами]</p>
+    <p>Имеются противопоказания, нужна консультация специалиста. Информация на&nbsp;сайте не&nbsp;является публичной офертой.</p>
+    <p>Концепт сайта&nbsp;— <a href="https://granitweb.github.io/">студия Ingenium</a></p>
+  </div>
+</footer>
+</div><!-- /page -->
+
+<!-- Талон на приём: одна карточка, три шага. Не <dialog> — выезжает из корешка (ПК) / справа (телефон) -->
+<div class="veil" id="veil" hidden></div>
+<div class="talon" id="talon" role="dialog" aria-modal="true" aria-labelledby="talonTitle" hidden>
+  <div class="talon__card">
+    <header class="talon__head">
+      <p class="talon__kicker">Талон № <span id="talonNo">0000</span></p>
+      <h2 id="talonTitle" tabindex="-1">Запись на&nbsp;приём</h2>
+      <button class="talon__close" type="button" aria-label="Закрыть" data-talon-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+
+    <form class="talon__form" id="talonForm" novalidate>
+      <section class="step is-current" data-step="1">
+        <button class="step__sum" type="button" tabindex="-1"><b>1</b><span class="step__label">Кто придёт</span><span class="step__value"></span><small>изменить</small></button>
+        <div class="step__body"><div>
+          <fieldset class="chips">
+            <legend>Питомец</legend>
+            <label><input type="radio" name="kind" value="Собака" checked><span>Собака</span></label>
+            <label><input type="radio" name="kind" value="Кошка"><span>Кошка</span></label>
+            <label><input type="radio" name="kind" value="Другой питомец"><span>Другой</span></label>
+          </fieldset>
+          <div class="stepper">
+            <span class="stepper__label" id="tAgeLabel">Возраст</span>
+            <button type="button" data-age-step="-0.5" aria-label="Меньше">−</button>
+            <output id="tAge" aria-labelledby="tAgeLabel">3 года</output>
+            <button type="button" data-age-step="0.5" aria-label="Больше">+</button>
+          </div>
+          <button class="btn btn--ink" type="button" data-next>Дальше</button>
+        </div></div>
+      </section>
+
+      <section class="step" data-step="2">
+        <button class="step__sum" type="button" tabindex="-1"><b>2</b><span class="step__label">Что нужно</span><span class="step__value"></span><small>изменить</small></button>
+        <div class="step__body"><div>
+          <fieldset class="chips chips--wrap">
+            <legend>Услуга</legend>
+            <label><input type="radio" name="service" value="Приём терапевта" checked><span>Приём терапевта</span></label>
+            <label><input type="radio" name="service" value="Вакцинация"><span>Вакцинация</span></label>
+            <label><input type="radio" name="service" value="Хирургия"><span>Хирургия</span></label>
+            <label><input type="radio" name="service" value="Диагностика"><span>УЗИ, рентген, ЭКГ</span></label>
+            <label><input type="radio" name="service" value="Анализы"><span>Анализы</span></label>
+            <label><input type="radio" name="service" value="Стоматология"><span>Стоматология</span></label>
+            <label><input type="radio" name="service" value="Стационар"><span>Стационар</span></label>
+            <label><input type="radio" name="service" value="Чипирование"><span>Чипирование</span></label>
+            <label><input type="radio" name="service" value="Абонемент «Малыш»"><span>Абонемент «Малыш»</span></label>
+            <label><input type="radio" name="service" value="Абонемент «Здоровье»"><span>Абонемент «Здоровье»</span></label>
+            <label><input type="radio" name="service" value="Абонемент «Забота»"><span>Абонемент «Забота»</span></label>
+            <label><input type="radio" name="service" value="Не знаю"><span>Не&nbsp;знаю&nbsp;— подскажите</span></label>
+          </fieldset>
+          <button class="btn btn--ink" type="button" data-next>Дальше</button>
+        </div></div>
+      </section>
+
+      <section class="step" data-step="3">
+        <button class="step__sum" type="button" tabindex="-1"><b>3</b><span class="step__label">Как связаться</span><span class="step__value"></span><small>изменить</small></button>
+        <div class="step__body"><div>
+          <label class="field"><span>Ваше имя</span><input name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться"></label>
+          <label class="field"><span>Телефон *</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required></label>
+          <label class="check"><input type="checkbox" name="consent" required><span>Согласен на&nbsp;обработку персональных данных по&nbsp;<a href="#">[политике]</a></span></label>
+          <button class="btn btn--red btn--block" type="submit">Отправить талон</button>
+          <p class="talon__status" id="talonStatus" role="alert"></p>
+        </div></div>
+      </section>
+    </form>
+
+    <div class="talon__done" id="talonDone" hidden>
+      <span class="stamp stamp--red stamp--big" id="talonStamp"><b>Принято</b><i id="talonDate">—</i></span>
+      <p role="status">Талон принят. Демо: заявка никуда не&nbsp;ушла. В&nbsp;рабочей версии администратор перезвонит в&nbsp;течение [15&nbsp;минут] в&nbsp;рабочее время и&nbsp;подберёт время.</p>
+      <button class="btn btn--line" type="button" data-talon-close>Закрыть</button>
+    </div>
+
+    <ul class="talon__info">
+      <li><small>Режим</small>Ежедневно 9:00–21:00</li>
+      <li><small>Срочно</small><a href="tel:+70000000000">+7 (000) 000-00-00</a></li>
+    </ul>
+  </div>
+</div>
+
+<script src="script.js?v=2"></script>
+</body>
+</html>

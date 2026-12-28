@@ -1,0 +1,5 @@
+cat.webp, cat-ears.webp — Unsplash, «Grey cat with bright yellow eyes looking attentively»
+  https://unsplash.com/photos/grey-cat-with-bright-yellow-eyes-looking-attentively-4aAkXEmgINI
+  (Unsplash License, бесплатно; обрезано и уменьшено, уши вырезаны tools/ears.py)
+husky.webp, husky-ears.webp — из прошлой версии шаблона (2026-11).
+paper.png, stamp-mask.png — сгенерированы tools/textures.py.
