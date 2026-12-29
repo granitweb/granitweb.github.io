@@ -106,7 +106,17 @@
     return today <= pricing.discountUntil ? d : 0;
   })();
   function priceText(n) { return Number(n) > 0 ? 'от' + NB + money(Number(n)) : 'по запросу'; }
-  function planPrice(p) { var full = Number(p.price) || 0; return discount ? Math.round(full * (100 - discount) / 100) : full; }
+  // скидка одному пакету: sale — цена со скидкой (меньше price); saleUntil — последний день ('ГГГГ-ММ-ДД'), без неё — бессрочно
+  function planSale(p) {
+    var full = Number(p.price) || 0, sale = Number(p.sale) || 0;
+    if (!(sale > 0 && sale < full)) return 0;
+    if (p.saleUntil && (!/^\d{4}-\d{2}-\d{2}$/.test(p.saleUntil) || new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10) > p.saleUntil)) return 0;
+    return sale;
+  }
+  function planPrice(p) {
+    var full = Number(p.price) || 0;
+    return planSale(p) || (discount ? Math.round(full * (100 - discount) / 100) : full);
+  }
   var until = discount && pricing.discountUntil
     ? new Date(pricing.discountUntil + 'T00:00:00Z').toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', timeZone: 'UTC' }).replace(' ', NB)
     : '';
@@ -117,7 +127,14 @@
   }
   // одна формула на сайт — раздел, меню и блок о пункте в меню показывают одно и то же
   function servicePrice(s) { var it = s.priceFrom && findItem(s.priceFrom); return it ? priceText(it.price) : s.price || 'Стоимость обсуждается'; }
-  function dealText(p) { var full = Number(p.price) || 0; return discount && full ? '−' + discount + '%' + (until ? ' до ' + until : '') + ' · без скидки ' + priceText(full) : ''; }
+  function dealText(p) {
+    var full = Number(p.price) || 0;
+    if (planSale(p)) {
+      var u = p.saleUntil ? new Date(p.saleUntil + 'T00:00:00Z').toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', timeZone: 'UTC' }).replace(' ', NB) : '';
+      return 'Скидка' + (u ? ' до ' + u : '') + ' · без скидки ' + priceText(full);
+    }
+    return discount && full ? '−' + discount + '%' + (until ? ' до ' + until : '') + ' · без скидки ' + priceText(full) : '';
+  }
   function listPrice(it) { return priceText(it.price) + (it.unit && Number(it.price) > 0 ? ' / ' + it.unit.replace(/^в\s+/, '') : ''); }
 
   /* ---------- первый экран: цена «от» и строка скидки — той же формулой, что в пакетах ---------- */
