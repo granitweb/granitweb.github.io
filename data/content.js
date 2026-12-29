@@ -88,8 +88,8 @@ window.GRANIT = {
      Пакет: name, for (для кого), price (от), days (срок), features (что входит), popular: true — пометка «Рекомендуем», button, link ('' — в Telegram).
      Прайс: группы позиций; у позиции name, price (от), unit ('' или 'в месяц'), note — мелкая подпись. Скидка на прайс не действует. */
   pricing: {
-    discount: 30,
-    discountUntil: '2026-12-31',
+    discount: 0,
+    discountUntil: '',
     note: 'Цены — ориентир. Точную стоимость и срок называем после брифа.',
     plans: [
       {
