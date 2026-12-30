@@ -222,7 +222,7 @@ window.GRANIT = {
       ],
       tags: ['Схема зубов', 'Смета онлайн', 'Анимации'],
       image: 'assets/img/works/dental.webp?v=2',
-      link: 'https://granitweb.github.io/dental/',   // концепт лежит в папке dental/ репозитория сайта
+      link: 'https://ingenium-agency.ru/dental/',   // концепт лежит в папке dental/ репозитория сайта
       linkLabel: 'Открыть концепт',
     },
     {
@@ -240,7 +240,7 @@ window.GRANIT = {
       ],
       tags: ['Линейка возраста', 'Запись-талон', 'Анимации'],
       image: 'assets/img/works/vet.webp?v=2',
-      link: 'https://granitweb.github.io/vet/',   // концепт будет лежать в папке vet/ репозитория сайта
+      link: 'https://ingenium-agency.ru/vet/',   // концепт будет лежать в папке vet/ репозитория сайта
       linkLabel: 'Открыть концепт',
     },
     {
@@ -257,7 +257,7 @@ window.GRANIT = {
       ],
       tags: ['Подбор занятия', 'Запись на месте', 'Анимации'],
       image: 'assets/img/works/gym.webp?v=2',
-      link: 'https://granitweb.github.io/gym/',   // концепт будет лежать в папке gym/ репозитория сайта
+      link: 'https://ingenium-agency.ru/gym/',   // концепт будет лежать в папке gym/ репозитория сайта
       linkLabel: 'Открыть концепт',
     },
   ],
