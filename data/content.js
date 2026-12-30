@@ -12,7 +12,7 @@ window.GRANIT = {
 
   /* ---------- Контакты ---------- */
   contacts: {
-    telegram: 'https://t.me/AlexeyGranitStudio',   // «Написать», «Обсудить …» в пакетах — личный аккаунт (был бот @granitwebbot)
+    telegram: 'https://t.me/AlexeyIngenium',   // «Написать», «Обсудить …» в пакетах, «Партнёрская программа» — чат с разработчиком (был @AlexeyGranitStudio, до него бот @granitwebbot)
     channel: 'https://t.me/IngeniumWeb',     // Telegram-канал студии (плашка вверху, «Наш канал»); '' — кнопок не будет
     email: '',                               // name@example.ru; '' — не показывается
     phone: '',                               // +7 999 123-45-67; '' — не показывается
