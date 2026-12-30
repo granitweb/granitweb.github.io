@@ -540,13 +540,13 @@ html:not(.js) .back { display: none; }
 /* ---------- зерно поверх всего сайта (по образцу bymonolog.com) ----------
    Плитка шума (tools/make_grain.py) на слое чуть больше экрана (по 128 px с каждой стороны — не вдвое: на iPhone огромный
    слой ронял кадры); слой дёргается 6 шагами за 0,5 с в пределах ±120 px — зерно «живое», как плёнка.
-   Выше всего, даже заставки; нажатия не ловит. Сила — opacity. Без анимаций (?motion=off) и в меню/разделах — неподвижное */
+   Выше всего, даже заставки; нажатия не ловит. Сила — opacity. Без анимаций (?motion=off) — неподвижное.
+   В меню и разделах тоже мерцает (с 2026-12-30, просьба владельца; до этого там останавливали ради кадров дуги) */
 .grain {
   position: fixed; inset: -128px; z-index: 2147483647; pointer-events: none;
   background: url("../img/grain.png") 0 0 / 256px; opacity: .07;
 }
 .motion .grain { will-change: transform; animation: grain .5s steps(6, end) infinite; }
-.js.layer-open .grain { animation: none; will-change: auto; }   /* в меню дуга крутится сама — дрожь зерна только мешала бы кадрам */
 @keyframes grain {
   0%, 100% { transform: translate(0, 0); }
   17% { transform: translate(-40px, -90px); }

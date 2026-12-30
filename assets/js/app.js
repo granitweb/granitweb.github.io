@@ -1019,7 +1019,8 @@
         var rg = document.createRange();
         rg.setStart(node, k); rg.setEnd(node, k + 1);
         var b = rg.getBoundingClientRect();
-        glyphs.push({ ch: node.data.charAt(k), x: b.left - lr.left, y: base - lr.top, font: cs.fontWeight + ' ' + cs.fontSize + ' Unbounded' });
+        // запасные шрифты как в CSS: без них Safari рисует в canvas недогруженный Unbounded шрифтом Times
+        glyphs.push({ ch: node.data.charAt(k), x: b.left - lr.left, y: base - lr.top, font: cs.fontWeight + ' ' + cs.fontSize + ' Unbounded, Onest, sans-serif' });
         x0 = Math.min(x0, b.left); x1 = Math.max(x1, b.right); y0 = Math.min(y0, b.top); y1 = Math.max(y1, b.bottom);
       }
     }
@@ -1107,7 +1108,19 @@
       started = true;
       // пиксели — только когда шрифт уже есть (иначе маска была бы другим шрифтом); нет — обычный текст с проявлением
       var fontOk = !document.fonts || !document.fonts.check || (document.fonts.check('800 1em Unbounded') && document.fonts.check('300 1em Unbounded'));
-      if (fontOk) try { finish = pixelIntro(el.querySelector('.intro__logo')); } catch (e) { finish = null; }
+      // check() в Safari бывает «да», хотя canvas шрифта ещё не видит: сверяем ширину строки Unbounded и запасного шрифта
+      if (fontOk) try {
+        var probe = document.createElement('canvas').getContext('2d'), wFont, wBack;
+        probe.font = '800 40px Unbounded, monospace'; wFont = probe.measureText('INGENIUM').width;
+        probe.font = '800 40px monospace'; wBack = probe.measureText('INGENIUM').width;
+        fontOk = Math.abs(wFont - wBack) > 1;
+      } catch (e) { fontOk = false; }
+      // разметка надписи не готова (iPhone на медленной сети: Times у левого края) — не по центру или нулевой ширины:
+      // прячем надпись, заставка просто чёрная — лучше, чем съехавший логотип
+      var logo = el.querySelector('.intro__logo'), lr = logo.getBoundingClientRect(), wr = logo.firstElementChild.getBoundingClientRect(),
+          sr = logo.lastElementChild.getBoundingClientRect();
+      if (!lr.width || !(sr.right > wr.left) || Math.abs((wr.left + sr.right) / 2 - (lr.left + lr.right) / 2) > lr.width * .1) logo.style.visibility = 'hidden';
+      else if (fontOk) try { finish = pixelIntro(logo); } catch (e) { finish = null; }
       el.classList.add('is-run');
       setTimeout(function () {   // как у референса: страница оживает, пока шторка уезжает (шторка с 2,4 с — здесь 2,85 с)
         el.classList.add('is-done');   // нажатия снова доходят до страницы
